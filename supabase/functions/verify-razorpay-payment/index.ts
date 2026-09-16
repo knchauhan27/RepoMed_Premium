@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
-  assertTestMode,
+  assertRazorpayMode,
   hmacSha256Hex,
   isCapturedPremiumPayment,
   signaturesMatch,
@@ -46,7 +46,7 @@ async function handle(request: Request) {
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   const razorpayKeyId = Deno.env.get("RAZORPAY_KEY_ID") ?? "";
   const razorpayKeySecret = Deno.env.get("RAZORPAY_KEY_SECRET") ?? "";
-  try { assertTestMode(razorpayKeyId, razorpayKeySecret, Deno.env.get("RAZORPAY_MODE")); }
+  try { assertRazorpayMode(razorpayKeyId, razorpayKeySecret, Deno.env.get("RAZORPAY_MODE")); }
   catch (error) { return reply(request, { error: error.message }, 500); }
   if (!supabaseUrl || !serviceRoleKey) return reply(request, { error: "Server configuration error" }, 500);
 

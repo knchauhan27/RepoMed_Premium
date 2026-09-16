@@ -1,9 +1,15 @@
 export const PREMIUM_AMOUNT_PAISE = 5000;
 export const PREMIUM_CURRENCY = "INR";
 
-export function assertTestMode(keyId, keySecret, mode) {
-  if (mode !== "test" || !keyId?.startsWith("rzp_test_") || !keySecret) {
-    throw new Error("Razorpay Test Mode is not configured");
+export function assertRazorpayMode(keyId, keySecret, mode) {
+  const expectedPrefix = mode === "test"
+    ? "rzp_test_"
+    : mode === "live"
+    ? "rzp_live_"
+    : null;
+
+  if (!expectedPrefix || !keyId?.startsWith(expectedPrefix) || !keySecret) {
+    throw new Error(`Razorpay ${mode === "live" ? "Live" : "Test"} Mode is not configured`);
   }
 }
 

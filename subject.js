@@ -201,8 +201,8 @@ const PremiumPayment = (() => {
       ? `Your current plan does not include ${State.get("subject")}.`
       : `Unlock all ${State.get("subject")} PYQs with RepoMed ${product}.`;
     DOM.get("preview-cta-detail").textContent = access?.reason === "subject_not_in_active_plan"
-      ? `Choose RepoMed ${product} for this subject. Includes ${planSubjects[product]} · ₹249/year`
-      : `Includes ${planSubjects[product]} · ₹249/year`;
+      ? `Choose RepoMed ${product} for this subject. Includes ${planSubjects[product]} · ₹200/year`
+      : `Includes ${planSubjects[product]} · ₹200/year`;
     DOM.get("preview-cta-link").href = `checkout.html?product=${encodeURIComponent(product)}`;
     panel.hidden = false;
   }
