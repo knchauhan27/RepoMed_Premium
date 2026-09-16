@@ -1,6 +1,16 @@
 -- Run in the Supabase SQL editor. Replace placeholders before execution.
 select * from public.products order by price_paise;
-update public.products set price_paise=29900 where code='EMBRYO';
+-- Current public prices: ₹200 for each academic bundle; ₹500 for GOLD.
+update public.products
+set price_paise = case code
+  when 'EMBRYO' then 20000
+  when 'SYNAPSE' then 20000
+  when 'NEXUS' then 20000
+  when 'APEX' then 20000
+  when 'GOLD' then 50000
+  else price_paise
+end
+where code in ('EMBRYO', 'SYNAPSE', 'NEXUS', 'APEX', 'GOLD');
 update public.products set active=false where code='EMBRYO';
 select ue.*,p.code,p.name from public.user_entitlements ue join public.products p on p.id=ue.product_id where ue.user_id='USER_UUID';
 select public.grant_product_entitlement('USER_UUID','PRODUCT_UUID','admin',null); -- EMBRYO/GOLD: get PRODUCT_UUID from products
