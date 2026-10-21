@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { reconcilePendingRazorpayPayments } from "../_shared/reconcile-pending-payments.mjs";
 
 const origins = new Set(
   (Deno.env.get("ALLOWED_ORIGINS") ?? "https://knchauhan27.github.io,https://repomed.in,https://www.repomed.in,http://localhost:5500,http://127.0.0.1:5500")
@@ -38,6 +39,11 @@ Deno.serve(async (request) => {
   const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
   const { data: user } = await admin.auth.getUser(authorization.slice(7));
   if (!user.user) return reply(request, { error: "Invalid session" }, 401);
+
+  // A webhook remains the primary reconciliation path. This recovery pass
+  // prevents a captured payment from being stranded if the browser callback
+  // was interrupted or a webhook delivery was unavailable.
+  await reconcilePendingRazorpayPayments(admin, user.user.id);
 
   const { data, error } = await admin
     .from("user_entitlements")

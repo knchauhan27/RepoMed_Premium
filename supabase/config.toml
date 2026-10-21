@@ -30,3 +30,8 @@ verify_jwt = false
 
 [functions.get-my-entitlements]
 verify_jwt = false
+
+# Auth is checked in the function so device replacement can return useful CORS
+# errors while preserving the two-active-device cap.
+[functions.replace-premium-device]
+verify_jwt = false

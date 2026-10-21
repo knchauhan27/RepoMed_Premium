@@ -137,7 +137,17 @@ const DeviceIdentity = (() => {
     localStorage.setItem(storageKey, value);
     return value;
   }
-  return { token };
+  function label() {
+    const userAgent = navigator.userAgent || "";
+    const browser = /Edg\//.test(userAgent) ? "Edge"
+      : /Chrome\//.test(userAgent) ? "Chrome"
+      : /Firefox\//.test(userAgent) ? "Firefox"
+      : /Safari\//.test(userAgent) ? "Safari"
+      : "Browser";
+    const platform = navigator.userAgentData?.platform || navigator.platform || "device";
+    return `${browser} on ${platform}`.slice(0, 80);
+  }
+  return { token, label };
 })();
 
 /* ============================================================
@@ -157,6 +167,28 @@ const DataLoader = (() => {
   }
 
   return { loadData };
+})();
+
+const DeviceAccess = (() => {
+  async function replaceLeastRecentlyUsed() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session?.access_token) throw new Error("Please sign in again before replacing a device");
+    const response = await fetch(`${SUPABASE_URL}/functions/v1/replace-premium-device`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+        apikey: SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+        "x-repomed-device": DeviceIdentity.token(),
+      },
+      body: JSON.stringify({ label: DeviceIdentity.label() }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload?.error || "Unable to replace a registered device");
+    return payload;
+  }
+
+  return { replaceLeastRecentlyUsed };
 })();
 
 async function getFunctionErrorMessage(error, fallback) {
@@ -995,10 +1027,28 @@ async function init() {
   } catch (err) {
     DOM.get("loading-state").hidden = true;
     const message = await getFunctionErrorMessage(err, "Failed to load questions. Please refresh the page.");
+    const deviceLimitReached = message.includes("limited to two registered devices");
     DOM.get("questions-list").innerHTML =
-      `<p style="color:#ef4444;padding:32px 0;text-align:center">
-        ${DOM.escHtml(message)}
-       </p>`;
+      `<div style="color:#ef4444;padding:32px 0;text-align:center">
+        <p>${DOM.escHtml(message)}</p>
+        ${deviceLimitReached ? `<button id="replace-device-button" type="button" style="margin-top:12px;border:0;border-radius:999px;background:#5b4cf5;color:#fff;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer">Replace least-recently-used device</button><p style="color:#64748b;font-size:.9rem;margin-top:12px">Use this if this browser was reset, storage was cleared, or you moved to the new RepoMed domain.</p>` : ""}
+       </div>`;
+    if (deviceLimitReached) {
+      document.getElementById("replace-device-button")?.addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        if (!window.confirm("This will remove access from your least-recently-used registered device and register this browser. Continue?")) return;
+        button.disabled = true;
+        button.textContent = "Replacing device…";
+        try {
+          await DeviceAccess.replaceLeastRecentlyUsed();
+          window.location.reload();
+        } catch (error) {
+          button.disabled = false;
+          button.textContent = "Replace least-recently-used device";
+          alert(error instanceof Error ? error.message : "Unable to replace a registered device");
+        }
+      });
+    }
     console.error("[RepoMed] Data load error:", { message, error: err });
   }
 }
