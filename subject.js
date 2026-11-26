@@ -6,8 +6,8 @@
  * Changes in v3:
  *   • Year, Topic, Subtopic → multi-select chip groups (like Type)
  *   • "Last 5 Years" / "Last 10 Years" quick-select buttons
- *   • Secure server-side PDF export (daily quota enforced)
- *   • CSV export intentionally unavailable to protect the repository
+ *   • PDF export via jsPDF (cover page + watermark + footer)
+ *   • CSV export retained
  *
  * Architecture:
  *   State   → Single source of truth for all filters/sort/search
@@ -20,10 +20,6 @@
 
 "use strict";
 
-// Keep export off by default. Re-enable only alongside the matching Edge
-// Function secret; see supabase/README.md for the two-step release switch.
-const EXPORTS_ENABLED = document.documentElement.dataset.exportsEnabled === "true";
-
 /* ============================================================
    MODULE: App State
    All sets are multi-select; empty set = "All" (no filter).
@@ -32,13 +28,9 @@ const State = (() => {
   let _state = {
     subject: "",
     allQuestions: [],
-    // Total rows in the selected subject before filters are applied.
-    subjectTotal: null,
-    // Total rows matching the current filters/search.
     totalQuestions: 0,
-    pagination: { page: 0, limit: 500, hasMore: false },
+    pagination: { page: 0, limit: 250, hasMore: false },
     filterOptions: { years: [], topics: [], subtopics: [], exams: [], marks: [], types: [] },
-    filterOptionsLoaded: false,
     access: { isPremium: false, previewLimit: 10 },
     searchQuery: "",
     filters: {
@@ -93,20 +85,7 @@ const State = (() => {
   };
 })();
 
-function hasActiveQuestionFilters() {
-  const filters = State.get("filters");
-  return Boolean(
-    State.get("searchQuery").trim() ||
-    filters.years.size ||
-    filters.topics.size ||
-    filters.subtopics.size ||
-    filters.exams.size ||
-    filters.types.size ||
-    filters.marks,
-  );
-}
-
-function buildQuestionRequest({ page = 0, pageSize = 500, includeOptions = false, includeTotal = page === 0 } = {}) {
+function buildQuestionRequest({ page = 0, pageSize = 250, includeOptions = true } = {}) {
   const filters = State.get("filters");
   const sort = State.getSort();
   return {
@@ -123,7 +102,6 @@ function buildQuestionRequest({ page = 0, pageSize = 500, includeOptions = false
     page,
     pageSize,
     includeOptions,
-    includeTotal,
   };
 }
 
@@ -137,17 +115,7 @@ const DeviceIdentity = (() => {
     localStorage.setItem(storageKey, value);
     return value;
   }
-  function label() {
-    const userAgent = navigator.userAgent || "";
-    const browser = /Edg\//.test(userAgent) ? "Edge"
-      : /Chrome\//.test(userAgent) ? "Chrome"
-      : /Firefox\//.test(userAgent) ? "Firefox"
-      : /Safari\//.test(userAgent) ? "Safari"
-      : "Browser";
-    const platform = navigator.userAgentData?.platform || navigator.platform || "device";
-    return `${browser} on ${platform}`.slice(0, 80);
-  }
-  return { token, label };
+  return { token };
 })();
 
 /* ============================================================
@@ -160,35 +128,13 @@ const DataLoader = (() => {
       { body: buildQuestionRequest(paging), headers: { "x-repomed-device": DeviceIdentity.token() } },
     );
     if (error) throw error;
-    if (!data || !Array.isArray(data.questions) || (data.total !== null && typeof data.total !== "number")) {
+    if (!data || !Array.isArray(data.questions) || typeof data.total !== "number") {
       throw new Error("Question service returned an invalid response");
     }
     return data;
   }
 
   return { loadData };
-})();
-
-const DeviceAccess = (() => {
-  async function replaceLeastRecentlyUsed() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (!session?.access_token) throw new Error("Please sign in again before replacing a device");
-    const response = await fetch(`${SUPABASE_URL}/functions/v1/replace-premium-device`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${session.access_token}`,
-        apikey: SUPABASE_ANON_KEY,
-        "Content-Type": "application/json",
-        "x-repomed-device": DeviceIdentity.token(),
-      },
-      body: JSON.stringify({ label: DeviceIdentity.label() }),
-    });
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(payload?.error || "Unable to replace a registered device");
-    return payload;
-  }
-
-  return { replaceLeastRecentlyUsed };
 })();
 
 async function getFunctionErrorMessage(error, fallback) {
@@ -210,6 +156,16 @@ const PremiumPayment = (() => {
     "PSM/CM": "NEXUS", FM: "NEXUS", ENT: "NEXUS", Ophthal: "NEXUS",
     Medicine: "APEX", Surgery: "APEX", Obstetrics: "APEX", Gynaecology: "APEX", Pediatrics: "APEX",
   };
+  async function validateReferral() {
+    const input = DOM.get("referral-code");
+    const code = input?.value.trim();
+    if (!code) return null;
+    const { data, error } = await supabaseClient.functions.invoke("validate-referral-code", { body: { referralCode: code } });
+    if (error || !data?.valid) throw new Error("Referral code is not valid or unavailable");
+    alert(`Referral ${data.code}: -₹${(data.discountAmount / 100).toFixed(2)}. You pay ₹${(data.finalAmount / 100).toFixed(2)}.`);
+    return { code: data.code, finalAmount: data.finalAmount };
+  }
+
   function updateUi(access) {
     const button = DOM.get("btn-get-premium");
     if (!button) return;
@@ -217,6 +173,8 @@ const PremiumPayment = (() => {
     button.hidden = Boolean(access.isPremium) || !product;
     button.disabled = false;
     button.textContent = `View ${product} plan`;
+    const referralControl = DOM.get("referral-control");
+    if (referralControl) referralControl.hidden = Boolean(access.isPremium);
   }
 
   function renderPreviewCta(access) {
@@ -229,22 +187,83 @@ const PremiumPayment = (() => {
       NEXUS: "PSM • FMT • ENT • Ophthalmology",
       APEX: "Medicine • Surgery • OBGY • Pediatrics",
     };
-    DOM.get("preview-cta-title").textContent = access?.reason === "subject_not_in_active_plan"
-      ? `Your current plan does not include ${State.get("subject")}.`
-      : `Unlock all ${State.get("subject")} PYQs with RepoMed ${product}.`;
-    DOM.get("preview-cta-detail").textContent = access?.reason === "subject_not_in_active_plan"
-      ? `Choose RepoMed ${product} for this subject. Includes ${planSubjects[product]} · ₹200/year`
-      : `Includes ${planSubjects[product]} · ₹200/year`;
+    DOM.get("preview-cta-title").textContent = `Unlock all ${State.get("subject")} PYQs with RepoMed ${product}.`;
+    DOM.get("preview-cta-detail").textContent = `Includes ${planSubjects[product]} · ₹249/year`;
     DOM.get("preview-cta-link").href = `checkout.html?product=${encodeURIComponent(product)}`;
     panel.hidden = false;
   }
 
-  function startCheckout() {
+  async function startCheckout() {
     const button = DOM.get("btn-get-premium");
     if (!button || button.disabled) return;
     const product = subjectProducts[State.get("subject")];
-    if (!product) return;
-    window.location.href = `checkout.html?product=${encodeURIComponent(product)}`;
+    if (product) {
+      window.location.href = `checkout.html?product=${encodeURIComponent(product)}`;
+      return;
+    }
+
+    try {
+      button.disabled = true;
+      button.textContent = "Preparing checkout…";
+      const referral = await validateReferral();
+      if (referral?.finalAmount === 0) {
+        const { data, error } = await supabaseClient.functions.invoke("redeem-free-referral", { body: { referralCode: referral.code } });
+        if (error || !data?.premium) throw new Error(await getFunctionErrorMessage(error, "Unable to redeem referral code"));
+        await applyAndRender();
+        alert("Referral redeemed. Premium access is now active.");
+        return;
+      }
+      const { data: order, error: orderError } = await supabaseClient.functions.invoke(
+        "create-razorpay-order",
+        { body: referral ? { referralCode: referral.code } : {} },
+      );
+      if (orderError) throw new Error(await getFunctionErrorMessage(orderError, "Unable to create payment order"));
+      if (!window.Razorpay) throw new Error("Razorpay Checkout did not load. Please refresh and try again.");
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const checkout = new window.Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: "RepoMed",
+        description: "Premium access (Test Mode)",
+        order_id: order.razorpayOrderId,
+        prefill: { email: session?.user?.email || "" },
+        theme: { color: "#5b4cf5" },
+        handler: async (paymentResponse) => {
+          try {
+            button.textContent = "Verifying payment…";
+            const { data: verification, error: verificationError } = await supabaseClient.functions.invoke(
+              "verify-razorpay-payment",
+              {
+                body: {
+                  paymentOrderId: order.paymentOrderId,
+                  razorpayPaymentId: paymentResponse.razorpay_payment_id,
+                  razorpayOrderId: paymentResponse.razorpay_order_id,
+                  razorpaySignature: paymentResponse.razorpay_signature,
+                },
+              },
+            );
+            if (verificationError || !verification?.premium) {
+              throw new Error(await getFunctionErrorMessage(verificationError, "Payment verification failed"));
+            }
+            await applyAndRender();
+            alert("Payment verified. Premium access is now active.");
+          } catch (error) {
+            alert(`Payment could not be verified: ${error.message}`);
+          } finally {
+            const access = State.get("access");
+            updateUi(access);
+          }
+        },
+        modal: { ondismiss: () => updateUi(State.get("access")) },
+      });
+      checkout.on("payment.failed", () => updateUi(State.get("access")));
+      checkout.open();
+    } catch (error) {
+      alert(`Unable to start payment: ${error.message}`);
+      updateUi(State.get("access"));
+    }
   }
 
   function wire() {
@@ -252,6 +271,13 @@ const PremiumPayment = (() => {
     if (button && !button.dataset.listenerAdded) {
       button.dataset.listenerAdded = "true";
       button.addEventListener("click", startCheckout);
+    }
+    const applyButton = DOM.get("btn-apply-referral");
+    if (applyButton && !applyButton.dataset.listenerAdded) {
+      applyButton.dataset.listenerAdded = "true";
+      applyButton.addEventListener("click", async () => {
+        try { await validateReferral(); } catch (error) { alert(error.message); }
+      });
     }
   }
 
@@ -359,15 +385,12 @@ const Renderer = (() => {
     list.innerHTML = "";
     list.appendChild(frag);
 
-    const filteredTotal = State.get("totalQuestions");
-    const subjectTotal = State.get("subjectTotal") ?? filteredTotal;
-    const hasFilters = hasActiveQuestionFilters();
+    const total = State.get("totalQuestions");
     const access = State.get("access");
     const previewMessage = access.isPremium
       ? ""
       : ` · Preview mode: unlock Premium to view more than ${access.previewLimit} questions`;
-    const filterMessage = hasFilters ? ` · <strong>${filteredTotal}</strong> match filters` : "";
-    meta.innerHTML = `Showing <strong>${questions.length}</strong> of <strong>${subjectTotal}</strong> questions${filterMessage}${previewMessage}`;
+    meta.innerHTML = `Showing <strong>${questions.length}</strong> of <strong>${total}</strong> questions${previewMessage}`;
   }
 
   function buildCardHTML(q, searchQuery) {
@@ -571,7 +594,7 @@ const Events = (() => {
         State.set("searchQuery", e.target.value);
         DOM.get("search-clear").hidden = !e.target.value;
         applyAndRender();
-      }, 350),
+      }, 200),
     );
 
     DOM.get("search-clear").addEventListener("click", () => {
@@ -596,26 +619,26 @@ const Events = (() => {
     DOM.get("btn-reset-filters").addEventListener("click", doReset);
     DOM.get("btn-reset-empty").addEventListener("click", doReset);
 
-    // ── Export UI is deliberately disabled until both release switches are on.
-    const exportButton = DOM.get("btn-export");
-    const exportModal = DOM.get("export-modal");
-    exportButton.hidden = !EXPORTS_ENABLED;
-    exportModal.hidden = !EXPORTS_ENABLED;
-    if (EXPORTS_ENABLED) {
-      exportButton.addEventListener("click", () => exportModal.classList.add("open"));
-      DOM.get("modal-close").addEventListener("click", () => exportModal.classList.remove("open"));
-      exportModal.addEventListener("click", (e) => {
-        if (e.target === exportModal) exportModal.classList.remove("open");
-      });
-      DOM.get("btn-export-pdf").addEventListener("click", () => {
-        exportModal.classList.remove("open");
-        triggerPDFExport();
-      });
-      DOM.get("btn-export-csv").addEventListener("click", () => {
-        exportModal.classList.remove("open");
-        triggerCSVExport();
-      });
-    }
+    // ── Export button → shows modal with PDF / CSV choice ──
+    DOM.get("btn-export").addEventListener("click", () => {
+      DOM.get("export-modal").classList.add("open");
+    });
+    DOM.get("modal-close").addEventListener("click", () => {
+      DOM.get("export-modal").classList.remove("open");
+    });
+    DOM.get("export-modal").addEventListener("click", (e) => {
+      if (e.target === DOM.get("export-modal"))
+        DOM.get("export-modal").classList.remove("open");
+    });
+
+    DOM.get("btn-export-pdf").addEventListener("click", () => {
+      DOM.get("export-modal").classList.remove("open");
+      triggerPDFExport();
+    });
+    DOM.get("btn-export-csv").addEventListener("click", () => {
+      DOM.get("export-modal").classList.remove("open");
+      triggerCSVExport();
+    });
   }
 
   function setAllTypes(types) {
@@ -637,10 +660,6 @@ function debounce(fn, delay) {
 }
 
 async function triggerPDFExport() {
-  if (!EXPORTS_ENABLED) {
-    alert("Question downloads are temporarily unavailable.");
-    return;
-  }
   const exportButton = DOM.get("btn-export");
   const pdfButton = DOM.get("btn-export-pdf");
   const originalLabel = pdfButton.querySelector("strong")?.textContent || "Export as PDF";
@@ -712,19 +731,15 @@ function triggerCSVExport() {
    CORE: applyAndRender
    ============================================================ */
 let latestRequest = 0;
-async function applyAndRender({ includeOptions = !State.get("filterOptionsLoaded") } = {}) {
+async function applyAndRender() {
   const requestId = ++latestRequest;
-  const response = await DataLoader.loadData({ page: 0, pageSize: 500, includeOptions });
+  const response = await DataLoader.loadData({ page: 0, pageSize: 250, includeOptions: true });
   if (requestId !== latestRequest) return;
 
   State.set("allQuestions", response.questions);
   State.set("totalQuestions", response.total);
-  if (!hasActiveQuestionFilters()) State.set("subjectTotal", response.total);
-  State.set("pagination", { page: response.page ?? 0, limit: response.limit ?? 500, hasMore: response.hasMore === true });
-  if (response.options) {
-    State.set("filterOptions", response.options);
-    State.set("filterOptionsLoaded", true);
-  }
+  State.set("pagination", { page: response.page ?? 0, limit: response.limit ?? 250, hasMore: response.hasMore === true });
+  if (response.options) State.set("filterOptions", response.options);
   State.set("access", response.access);
 
   // Questions remain paginated at the Edge Function, but premium users should
@@ -738,11 +753,8 @@ async function applyAndRender({ includeOptions = !State.get("filterOptionsLoaded
   PremiumPayment.updateUi(response.access);
   PremiumPayment.renderPreviewCta(response.access);
   const exportButton = DOM.get("btn-export");
-  exportButton.hidden = !EXPORTS_ENABLED;
-  exportButton.disabled = !EXPORTS_ENABLED || !response.access.isPremium;
-  exportButton.title = !EXPORTS_ENABLED
-    ? "Question downloads are temporarily unavailable"
-    : response.access.isPremium
+  exportButton.disabled = !response.access.isPremium;
+  exportButton.title = response.access.isPremium
     ? "Export the current filtered results"
     : "Premium access is required to export questions";
   Renderer.renderCards(State.get("allQuestions"), State.get("searchQuery"));
@@ -751,137 +763,27 @@ async function applyAndRender({ includeOptions = !State.get("filterOptionsLoaded
 }
 
 async function loadRemainingPremiumPages(requestId) {
-  const { limit } = State.get("pagination");
-  const total = State.get("totalQuestions");
-  const remainingPages = Array.from(
-    { length: Math.max(0, Math.ceil(total / limit) - 1) },
-    (_, index) => index + 1,
-  );
+  while (requestId === latestRequest && State.get("pagination").hasMore) {
+    const paging = State.get("pagination");
+    const response = await DataLoader.loadData({
+      page: paging.page + 1,
+      pageSize: paging.limit,
+      includeOptions: false,
+    });
+    if (requestId !== latestRequest) return;
+    if (!response.access?.isPremium) throw new Error("Premium access is required to load more questions");
 
-  // Fetch a small bounded batch in parallel. This preserves server-side
-  // pagination/access enforcement, while removing the serial network wait for
-  // large subjects (for example, 1,600 rows no longer needs seven round trips).
-  const concurrency = 3;
-  const responses = new Array(remainingPages.length);
-  let nextPageIndex = 0;
-  await Promise.all(Array.from({ length: Math.min(concurrency, remainingPages.length) }, async () => {
-    while (nextPageIndex < remainingPages.length && requestId === latestRequest) {
-      const pageIndex = nextPageIndex++;
-      const response = await DataLoader.loadData({
-        page: remainingPages[pageIndex],
-        pageSize: limit,
-        includeOptions: false,
-      });
-      if (!response.access?.isPremium) throw new Error("Premium access is required to load more questions");
-      responses[pageIndex] = response;
-    }
-  }));
-  if (requestId !== latestRequest) return;
-
-  const existingIds = new Set(State.get("allQuestions").map((question) => question.id));
-  const additionalQuestions = responses.flatMap((response) => response.questions)
-    .filter((question) => !existingIds.has(question.id));
-  State.set("allQuestions", [...State.get("allQuestions"), ...additionalQuestions]);
-  State.set("pagination", { page: remainingPages.at(-1) ?? 0, limit, hasMore: false });
+    const existing = State.get("allQuestions");
+    const existingIds = new Set(existing.map((question) => question.id));
+    State.set("allQuestions", [...existing, ...response.questions.filter((question) => !existingIds.has(question.id))]);
+    State.set("totalQuestions", response.total);
+    State.set("pagination", { page: response.page, limit: response.limit, hasMore: response.hasMore === true });
+  }
 }
 
 /* ============================================================
    AUTH UI MANAGEMENT (for subject page)
    ============================================================ */
-let currentEntitlements = [];
-
-function formatAccessDate(value) {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "Not available" : date.toLocaleDateString("en-IN", {
-    day: "numeric", month: "short", year: "numeric",
-  });
-}
-
-function renderAccessDetails(entitlements) {
-  const list = document.getElementById("access-plan-list");
-  if (!list) return;
-  list.replaceChildren();
-
-  entitlements.forEach((entry) => {
-    const product = entry.products || {};
-    const card = document.createElement("article");
-    card.className = "access-plan-card";
-
-    const heading = document.createElement("div");
-    heading.className = "access-plan-heading";
-    const name = document.createElement("strong");
-    name.textContent = product.name || product.code || "RepoMed plan";
-    const status = document.createElement("span");
-    status.className = "access-plan-status";
-    status.textContent = "Active";
-    heading.append(name, status);
-
-    const details = document.createElement("dl");
-    details.className = "access-plan-details";
-    const addDetail = (label, value) => {
-      const term = document.createElement("dt");
-      term.textContent = label;
-      const definition = document.createElement("dd");
-      definition.textContent = value;
-      details.append(term, definition);
-    };
-    addDetail("Plan", product.code || "—");
-    addDetail("Access until", formatAccessDate(entry.expires_at));
-    if (product.academic_year) addDetail("Academic year", product.academic_year);
-
-    const subjects = Array.isArray(product.product_subjects)
-      ? product.product_subjects.map((item) => item.subject_key).filter(Boolean)
-      : [];
-    const scope = document.createElement("p");
-    scope.className = "access-plan-scope";
-    scope.textContent = product.all_access
-      ? "Includes every subject in the RepoMed repository."
-      : subjects.length
-        ? `Includes: ${subjects.join(", ")}.`
-        : "Subject access is included with this plan.";
-
-    card.append(heading, details, scope);
-    list.append(card);
-  });
-}
-
-function closeAccessModal() {
-  const modal = document.getElementById("access-modal");
-  if (!modal) return;
-  modal.classList.remove("active");
-  modal.setAttribute("aria-hidden", "true");
-}
-
-function openAccessModal() {
-  if (!currentEntitlements.length) return;
-  const modal = document.getElementById("access-modal");
-  if (!modal) return;
-  renderAccessDetails(currentEntitlements);
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-  document.getElementById("close-access-modal")?.focus();
-}
-
-function wireAccessModal() {
-  const badge = document.getElementById("access-badge");
-  const modal = document.getElementById("access-modal");
-  const closeButton = document.getElementById("close-access-modal");
-  if (badge && !badge.dataset.accessListenerAdded) {
-    badge.dataset.accessListenerAdded = "true";
-    badge.addEventListener("click", openAccessModal);
-  }
-  if (closeButton && !closeButton.dataset.accessListenerAdded) {
-    closeButton.dataset.accessListenerAdded = "true";
-    closeButton.addEventListener("click", closeAccessModal);
-  }
-  if (modal && !modal.dataset.accessListenerAdded) {
-    modal.dataset.accessListenerAdded = "true";
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) closeAccessModal();
-    });
-  }
-}
-
 async function updateAuthUI() {
   try {
     const {
@@ -921,10 +823,6 @@ async function updateAuthUI() {
             signInBtn.style.display = "block";
             userMenu.classList.add("hidden");
             signInBtn.textContent = "Sign In";
-            currentEntitlements = [];
-            const accessBadge = document.getElementById("access-badge");
-            if (accessBadge) accessBadge.hidden = true;
-            closeAccessModal();
 
             alert("Signed out successfully!");
           } catch (error) {
@@ -941,8 +839,6 @@ async function updateAuthUI() {
       userMenu.classList.add("hidden");
       const accessBadge = document.getElementById("access-badge");
       if (accessBadge) accessBadge.hidden = true;
-      currentEntitlements = [];
-      closeAccessModal();
     }
   } catch (error) {
     console.error("Error updating auth UI:", error);
@@ -958,31 +854,15 @@ async function updateEntitlementBadge(session) {
     });
     const payload = await response.json();
     const entitlements = payload?.entitlements || [];
-    if (!response.ok) throw new Error(payload?.error || "Unable to load access");
-    currentEntitlements = entitlements;
-    if (!entitlements.length) {
-      badge.hidden = false;
-      badge.disabled = true;
-      badge.textContent = "FREE PLAN";
-      badge.title = "Free plan: preview the first 10 questions in each subject";
-      badge.classList.remove("access-badge--gold");
-      badge.classList.add("access-badge--free");
-      return;
-    }
+    if (!entitlements.length) { badge.hidden = true; return; }
     const gold = entitlements.find((entry) => entry.products?.code === "GOLD");
     badge.hidden = false;
-    badge.disabled = false;
     badge.textContent = gold ? "GOLD" : `${entitlements.length} Plan${entitlements.length > 1 ? "s" : ""}`;
-    badge.title = "View active plan details";
-    badge.classList.toggle("access-badge--gold", Boolean(gold));
-    badge.classList.remove("access-badge--free");
+    badge.title = entitlements.map((entry) => `${entry.products?.code || "Plan"}: valid until ${new Date(entry.expires_at).toLocaleDateString("en-IN")}`).join("\n");
+    badge.style.color = gold ? "#9a6700" : "";
   } catch (error) {
     console.warn("Unable to load entitlement badge", error);
-    currentEntitlements = [];
     badge.hidden = true;
-    badge.disabled = false;
-    badge.classList.remove("access-badge--gold");
-    badge.classList.remove("access-badge--free");
   }
 }
 
@@ -1000,8 +880,6 @@ async function init() {
   DOM.get("loading-state").hidden = false;
   DOM.get("questions-list").innerHTML = "";
   DOM.get("empty-state").hidden = true;
-
-  wireAccessModal();
 
   // Check and update authentication status UI
   await updateAuthUI();
@@ -1026,30 +904,11 @@ async function init() {
     DOM.get("loading-state").hidden = true;
   } catch (err) {
     DOM.get("loading-state").hidden = true;
-    const message = await getFunctionErrorMessage(err, "Failed to load questions. Please refresh the page.");
-    const deviceLimitReached = message.includes("limited to two registered devices");
     DOM.get("questions-list").innerHTML =
-      `<div style="color:#ef4444;padding:32px 0;text-align:center">
-        <p>${DOM.escHtml(message)}</p>
-        ${deviceLimitReached ? `<button id="replace-device-button" type="button" style="margin-top:12px;border:0;border-radius:999px;background:#5b4cf5;color:#fff;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer">Replace least-recently-used device</button><p style="color:#64748b;font-size:.9rem;margin-top:12px">Use this if this browser was reset, storage was cleared, or you moved to the new RepoMed domain.</p>` : ""}
-       </div>`;
-    if (deviceLimitReached) {
-      document.getElementById("replace-device-button")?.addEventListener("click", async (event) => {
-        const button = event.currentTarget;
-        if (!window.confirm("This will remove access from your least-recently-used registered device and register this browser. Continue?")) return;
-        button.disabled = true;
-        button.textContent = "Replacing device…";
-        try {
-          await DeviceAccess.replaceLeastRecentlyUsed();
-          window.location.reload();
-        } catch (error) {
-          button.disabled = false;
-          button.textContent = "Replace least-recently-used device";
-          alert(error instanceof Error ? error.message : "Unable to replace a registered device");
-        }
-      });
-    }
-    console.error("[RepoMed] Data load error:", { message, error: err });
+      `<p style="color:#ef4444;padding:32px 0;text-align:center">
+        Failed to load questions. Please refresh the page.
+       </p>`;
+    console.error("[RepoMed] Data load error:", err);
   }
 }
 

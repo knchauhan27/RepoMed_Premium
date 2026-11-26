@@ -41,7 +41,7 @@ function setAuthUi(session) {
   const userEmail = document.getElementById("user-email");
   if (!signInBtn || !userMenu) return;
 
-  if (session?.user) {
+  if (session?.user && session.user.is_anonymous !== true) {
     signInBtn.style.display = "none";
     userMenu.classList.remove("hidden");
     if (userEmail) userEmail.textContent = session.user.email || "Account";
@@ -53,7 +53,7 @@ function setAuthUi(session) {
 }
 
 function finishPendingReturn(session) {
-  if (!session?.user || sessionStorage.getItem(AUTH_PENDING_KEY) !== "true") return;
+  if (!session?.user || session.user.is_anonymous === true || sessionStorage.getItem(AUTH_PENDING_KEY) !== "true") return;
   const returnPath = getReturnPath();
   clearReturnPath();
   if (returnPath && returnPath !== currentRelativePath()) window.location.assign(returnPath);
@@ -194,7 +194,7 @@ function initializeAuth() {
     try {
       const { data: { session } } = await supabaseClient.auth.getSession();
       setAuthUi(session);
-      if (session) finishPendingReturn(session);
+      if (session?.user && session.user.is_anonymous !== true) finishPendingReturn(session);
       else openAuthModalIfRequested(authModal);
     } catch (error) {
       console.error("Unable to read authentication session:", error);
@@ -204,7 +204,7 @@ function initializeAuth() {
 
   supabaseClient.auth.onAuthStateChange((event, session) => {
     setAuthUi(session);
-    if (event === "SIGNED_IN") finishPendingReturn(session);
+    if (event === "SIGNED_IN" && session?.user?.is_anonymous !== true) finishPendingReturn(session);
   });
   refreshSessionUi();
 }
