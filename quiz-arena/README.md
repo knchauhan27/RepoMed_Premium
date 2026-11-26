@@ -18,11 +18,23 @@ Deploy this repository as a static site through Vercel or Netlify with the repos
 
 ## Game behavior
 
-The database selects 15 MCQs and 5 short-answer questions at game start, shuffles them, records shared server timestamps, and accepts answers only before the deadline. SQL functions evaluate exact normalized synonyms and calculate score/speed bonus server side. Correct answers are only included in a response during the review phase. RPC locks make answer submission and state transitions idempotent. Timers are rendered against the database timestamps. Realtime subscriptions refresh room/game state. Final results are written once and global all-time, weekly, and monthly boards read completed games.
+The database selects 15 MCQs and 5 short-answer questions at game start, shuffles them, records shared server timestamps, and accepts answers only before the deadline. All players read the same remaining time from the `arena_game_clock` RPC; client wall clocks are not used for the game timer. SQL functions evaluate exact normalized synonyms and calculate score/speed bonus server side. Correct answers are only included in a response during the review phase. RPC locks make answer submission and state transitions idempotent. Realtime subscriptions refresh room/game state, with clients polling the shared clock once per second as a synchronization fallback. Final results are written once and global all-time, weekly, and monthly boards read completed games.
 
 ## Question format for admin JSON
 
 `arena_questions.answer_key` is the correct option index 1–4 for MCQs. For short answers it is an array such as `[ {"canonical":"Miosis","accepted":["miosis","pupillary constriction"],"marks":1} ]`. The short-answer comparison is deterministic normalized exact matching; no AI service is involved.
+
+## Bulk upload from Excel
+
+The admin page accepts `.csv` and `.json`; it does not read `.xlsx` directly. Download `quiz-arena/question-upload-template.csv`, open it in Excel, add one question per row, then use **Save As → CSV UTF-8 (Comma delimited)**. In `/quiz-arena/admin.html`, choose **Import CSV or JSON** and select the saved CSV.
+
+Use these columns exactly: `subject`, `topic`, `question_type`, `difficulty`, `question`, `option_a`, `option_b`, `option_c`, `option_d`, `correct_option`, `answer_key_json`, `explanation`, `is_active`, `time_limit_seconds`. Subject must match a RepoMed subject name. `question_type` is `mcq` or `short_answer`; difficulty is `Easy`, `Medium`, or `Hard`. MCQs need all four options and `correct_option` as A–D (or 1–4). Leave `answer_key_json` blank for MCQs. Short-answer rows leave the option and correct-option columns blank and use JSON in `answer_key_json`, for example:
+
+```json
+[{"canonical":"Epidemiology","accepted":["epidemiology"],"marks":1},{"canonical":"Biostatistics","accepted":["biostatistics","biometry"],"marks":1}]
+```
+
+`is_active` is optional (defaults to `true`); use `false` for a question you want to keep inactive. `time_limit_seconds` is optional and accepts `20` or `30`; it defaults to 20 for MCQs and 30 for short answers. Keep commas and line breaks in cells normally—Excel will quote those cells when saving CSV. CSV imports create new questions; JSON imports continue to support updates when an item includes an `id`.
 
 ## Limitations / operational notes
 
