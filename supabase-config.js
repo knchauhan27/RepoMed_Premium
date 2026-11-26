@@ -15,5 +15,7 @@ const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   },
 });
 
+
+
 // Export for use in other files
 window.supabaseClient = supabaseClient;

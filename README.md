@@ -4,6 +4,8 @@ RepoMed is a comprehensive web platform providing Previous Year Questions (PYQs)
 
 ## 🎯 Features
 
+- **Quiz Arena**: private multiplayer medical quiz rooms, realtime gameplay, short-answer scoring, and a global leaderboard. See [Quiz Arena setup](./quiz-arena/README.md).
+
 ### User Management
 - **Authentication**: Email/password sign-up and sign-in
 - **OAuth**: Google authentication integration
