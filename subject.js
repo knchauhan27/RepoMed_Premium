@@ -904,10 +904,43 @@ async function init() {
     DOM.get("loading-state").hidden = true;
   } catch (err) {
     DOM.get("loading-state").hidden = true;
-    DOM.get("questions-list").innerHTML =
-      `<p style="color:#ef4444;padding:32px 0;text-align:center">
-        Failed to load questions. Please refresh the page.
-       </p>`;
+    const questionsList = DOM.get("questions-list");
+    questionsList.replaceChildren();
+    const message = await getFunctionErrorMessage(err, "Failed to load questions. Please refresh the page.");
+    const errorText = document.createElement("p");
+    errorText.textContent = message;
+    errorText.style.cssText = "color:#ef4444;padding:24px 0;text-align:center";
+    questionsList.append(errorText);
+
+    const lowerMessage = message.toLowerCase();
+    if (lowerMessage.includes("registered device") || lowerMessage.includes("two registered devices")) {
+      const replaceButton = document.createElement("button");
+      replaceButton.type = "button";
+      replaceButton.className = "btn-dark";
+      replaceButton.textContent = "Replace oldest registered device";
+      replaceButton.style.cssText = "display:block;margin:0 auto 24px";
+      replaceButton.addEventListener("click", async () => {
+        const confirmed = window.confirm(
+          "This will replace the oldest registered device on your RepoMed account. That device will need to register again. Continue?",
+        );
+        if (!confirmed) return;
+        replaceButton.disabled = true;
+        replaceButton.textContent = "Replacing device…";
+        try {
+          const { error: replaceError } = await supabaseClient.functions.invoke("replace-premium-device", {
+            body: { label: navigator.userAgent.slice(0, 80) },
+            headers: { "x-repomed-device": DeviceIdentity.token() },
+          });
+          if (replaceError) throw new Error(await getFunctionErrorMessage(replaceError, "Unable to replace device"));
+          window.location.reload();
+        } catch (replaceFailure) {
+          errorText.textContent = replaceFailure instanceof Error ? replaceFailure.message : "Unable to replace device";
+          replaceButton.disabled = false;
+          replaceButton.textContent = "Try replacing device again";
+        }
+      });
+      questionsList.append(replaceButton);
+    }
     console.error("[RepoMed] Data load error:", err);
   }
 }
