@@ -76,6 +76,24 @@ function json(request: Request, body: unknown, status = 200) {
   });
 }
 
+function getServerApiKey() {
+  // New Supabase secret API keys are not JWTs, avoiding the legacy service-role
+  // JWT validation path that can fail with PGRST303 clock-skew errors.
+  const secretKeysJson = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (secretKeysJson) {
+    try {
+      const secretKeys = JSON.parse(secretKeysJson) as Record<string, unknown>;
+      const secretKey = secretKeys.default ?? Object.values(secretKeys)[0];
+      if (typeof secretKey === "string" && secretKey.trim()) return secretKey;
+    } catch (error) {
+      console.error("Unable to read Supabase secret API keys", {
+        message: error instanceof Error ? error.message : "Invalid secret key configuration",
+      });
+    }
+  }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+}
+
 function requiredString(value: unknown, name: string, maxLength = 120) {
   if (typeof value !== "string" || !value.trim() || value.trim().length > maxLength) {
     throw new Error(`${name} is invalid`);
@@ -193,10 +211,10 @@ async function handleRequest(request: Request) {
   if (!authorization?.startsWith("Bearer ")) return json(request, { error: "Authentication required" }, 401);
 
   const url = Deno.env.get("SUPABASE_URL") ?? "";
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-  if (!url || !serviceRoleKey) return json(request, { error: "Server configuration error" }, 500);
+  const serverApiKey = getServerApiKey();
+  if (!url || !serverApiKey) return json(request, { error: "Server configuration error" }, 500);
 
-  const admin = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
+  const admin = createClient(url, serverApiKey, { auth: { persistSession: false } });
   const token = authorization.slice("Bearer ".length);
   const { data: userData, error: userError } = await admin.auth.getUser(token);
   if (userError || !userData.user) return json(request, { error: "Invalid session" }, 401);
@@ -220,7 +238,13 @@ async function handleRequest(request: Request) {
     .lte("starts_at", now)
     .gt("expires_at", now);
   if (entitlementError) {
-    console.error("Unable to load product entitlements", { userId: userData.user.id, message: entitlementError.message });
+    console.error("Unable to load product entitlements", {
+      userId: userData.user.id,
+      code: entitlementError.code,
+      message: entitlementError.message,
+      details: entitlementError.details,
+      hint: entitlementError.hint,
+    });
     return json(request, { error: "Unable to check access" }, 500);
   }
   const productIds = (entitlementRows ?? []).map((row: { product_id: string }) => row.product_id);
