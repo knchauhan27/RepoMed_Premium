@@ -160,7 +160,10 @@ async function sha256Hex(value: string) {
 }
 
 async function validatePremiumDevice(admin: any, userId: string, deviceToken: string) {
-  if (!/^[A-Za-z0-9_-]{32,128}$/.test(deviceToken)) return { allowed: false, status: 403, error: "This premium account needs a registered device" };
+  if (!/^[A-Za-z0-9_-]{32,128}$/.test(deviceToken)) {
+    console.warn("Premium device denied", { userId, reason: "missing_or_invalid_device_token" });
+    return { allowed: false, status: 403, error: "This premium account needs a registered device" };
+  }
   const tokenHash = await sha256Hex(deviceToken);
   const { data: device, error } = await admin.rpc("bind_premium_device", {
     p_user_id: userId,
@@ -172,6 +175,7 @@ async function validatePremiumDevice(admin: any, userId: string, deviceToken: st
     return { allowed: false, status: 500, error: "Unable to validate this device" };
   }
   if (!device?.allowed) {
+    console.warn("Premium device denied", { userId, reason: device?.reason ?? "device_limit_reached" });
     return { allowed: false, status: 403, error: "Premium access is limited to two registered devices. Replace an existing device to continue." };
   }
   return { allowed: true };
