@@ -249,6 +249,14 @@ body {
   background: rgba(255, 255, 255, 0.14);
 }
 
+.hero-action:disabled,
+.hero-action:disabled:hover {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  background: rgba(29, 24, 110, 0.18);
+}
+
 /* ===========================
    MAIN CONTAINER
    =========================== */
