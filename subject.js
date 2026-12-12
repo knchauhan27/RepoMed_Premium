@@ -522,7 +522,7 @@ const Renderer = (() => {
       </div>
       <p class="q-card-question">${DOM.highlight(q.question, searchQuery.toLowerCase())}</p>
       <div class="q-card-footer">
-        <span class="tag">
+        <span class="tag tag-topic">
           ${DOM.escHtml(q.topic)}
           <span class="tag-arrow">→</span>
           ${DOM.escHtml(q.subtopic)}
