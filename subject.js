@@ -1100,7 +1100,11 @@ async function init() {
   State.set("subject", subject);
 
   applySubjectSeo(subject, info);
-  DOM.get("subject-title").textContent = info.name;
+  const titleEl = DOM.get("subject-title");
+  titleEl.textContent = info.name;
+  // Size the title so its longest word fits on narrow screens.
+  const longestWord = Math.max(...info.name.split(/\s+/).map((w) => w.length));
+  titleEl.style.setProperty("--title-word-chars", String(longestWord));
 
   DOM.get("loading-state").hidden = false;
   DOM.get("questions-list").innerHTML = "";

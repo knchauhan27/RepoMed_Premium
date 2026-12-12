@@ -204,11 +204,17 @@ body {
   font-weight: 500;
   padding: 8px 12px;
   white-space: nowrap;
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: rgba(59, 91, 219, 0.08);
   border-radius: var(--radius-md);
 }
 
 .logout-link {
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--text-primary);
   color: var(--white);
   border: none;
@@ -326,6 +332,8 @@ body {
   line-height: 1;
   margin-bottom: 24px;
   animation: fadeUp 0.5s ease both;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .hero-subtitle {
@@ -973,8 +981,13 @@ body {
   }
 
   .hero-title {
-    font-size: clamp(48px, 12vw, 70px);
-    letter-spacing: -2px;
+    /* Shrink long words (e.g. "(Otorhinolaryngology)") to fit the width. */
+    font-size: min(
+      clamp(48px, 12vw, 70px),
+      calc((100vw - 48px) / (var(--title-word-chars, 8) * 0.66))
+    );
+    letter-spacing: -1px;
+    line-height: 1.1;
   }
   .hero-content {
     padding: 36px 16px 0;
@@ -1029,6 +1042,31 @@ body {
     flex: 0 0 100%;
     justify-content: center;
     gap: 6px;
+  }
+
+  .auth-menu,
+  .user-menu {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .user-menu {
+    gap: 6px;
+  }
+
+  .user-email {
+    flex: 1 1 auto;
+    max-width: none;
+    padding: 6px 8px;
+  }
+
+  #access-badge {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .logout-link {
+    padding: 8px 14px;
   }
 
   .btn-ghost span:not(.filter-badge) {
@@ -1589,6 +1627,7 @@ body {
 .preview-cta-eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .preview-cta h2 { margin: 6px 0; font-family: var(--font-display); font-size: 21px; }
 .preview-cta p:not(.preview-cta-eyebrow) { color: var(--text-secondary); margin-bottom: 16px; }
+.preview-cta .btn-dark { max-width: 100%; white-space: normal; justify-content: center; text-align: center; }
 
 @media (min-width: 761px) and (max-width: 1120px) {
   .nav-pill { flex-wrap: wrap; }

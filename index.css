@@ -724,11 +724,17 @@ body {
   font-weight: 500;
   padding: 8px 12px;
   white-space: nowrap;
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: rgba(59, 91, 219, 0.08);
   border-radius: var(--radius-md);
 }
 
 .logout-link {
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--gray-900);
   color: var(--white);
   border: none;
@@ -933,6 +939,7 @@ body {
     margin: 16px 8px 0 8px;
     padding: 8px 8px;
     gap: 6px;
+    flex-wrap: wrap;
   }
 
   .nav-brand {
@@ -975,8 +982,22 @@ body {
   }
 
   .user-menu {
-    gap: 4px;
-    flex-shrink: 0;
+    gap: 6px;
+    flex: 1 0 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .user-email {
+    flex: 0 1 auto;
+    max-width: none;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .logout-link {
+    font-size: 13px;
+    padding: 7px 16px;
   }
 
   .user-menu-btn {
