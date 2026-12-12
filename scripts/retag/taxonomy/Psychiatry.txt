@@ -1,0 +1,27 @@
+; Psychiatry - chapter order follows Niraj Ahuja and NMC PS competencies. New subject; questions move here from General Medicine.
+# Introduction, Classification & Mental Status Examination
+Classification, History & MSE: psychiatr | ICD | DSM | classification of (mental|psychiatric) | mental status examination | MSE | psychopathology | delusion | hallucination | illusion | thought disorder | insight | defence mechanism | defense mechanism
+* Psychiatry - General: mental illness | mental disorder | psychiatric disorder | mental health
+# Organic & Substance Use Disorders
+Delirium & Dementia: delirium | dementia | alzheimer | organic psych | neurocognitive
+Alcohol Use Disorders: alcohol | delirium tremens | wernicke | korsakoff | withdrawal | de.?addiction | disulfiram | acamprosate | CAGE
+Other Substance Use Disorders: substance (use|abuse) | drug abuse | drug dependence | addiction | opioid dependence | opioid withdrawal | cannabis | nicotine | tobacco dependence | smoking cessation | heroin | cocaine | benzodiazepine dependence
+* Substance Use - Other: dependence | intoxication
+# Psychotic Disorders
+Schizophrenia & Other Psychoses: schizophren | psychosis | psychotic | paranoid | catatoni | first rank symptom | delusional disorder | schizoaffective | acute and transient psychotic
+* Psychoses - Other: psychotic
+# Mood Disorders
+Depression & Bipolar Disorder: depress | mania | manic | bipolar | mood disorder | dysthymia | suicid | lithium | antidepressant | SSRI | electroconvulsive | ECT
+* Mood - Other: mood
+# Anxiety, Stress-related & Somatoform Disorders
+Anxiety & Related Disorders: anxiety | panic | phobi | generalised anxiety | generalized anxiety | GAD | OCD | obsessive | compulsive | PTSD | post.?traumatic | adjustment disorder | acute stress | conversion | dissociati | hysteria | somatoform | somatization | hypochondria
+* Anxiety - Other: neurosis | neurotic | stress
+# Personality, Sleep, Sexual & Childhood Disorders
+Personality Disorders: personality disorder | antisocial | borderline | histrionic | narcissistic | schizoid
+Sleep, Eating & Sexual Disorders: insomnia | sleep disorder | narcolepsy | anorexia nervosa | bulimia | eating disorder | sexual dysfunction | erectile dysfunction | premature ejaculation | paraphilia | gender dysphoria
+Child & Adolescent Psychiatry: ADHD | attention deficit | autism | intellectual disability | mental retardation | enuresis | conduct disorder | learning disability | child psychiatry
+* Other Disorders - Other: disorder
+# Treatment in Psychiatry
+Psychopharmacology & Psychotherapy: antipsychotic | neuroleptic | haloperidol | chlorpromazine | clozapine | olanzapine | risperidone | extrapyramidal | tardive | neuroleptic malignant | anxiolytic | psychotherapy | CBT | cognitive behaviou?r | behaviour therapy | counselling | ECT | electroconvulsive
+Community & Forensic Psychiatry: mental healthcare act | mental health act | NMHP | DMHP | community psychiatry | forensic psychiatry | stigma
+* Treatment - Other: psychiatric treatment | psychiatric emergency

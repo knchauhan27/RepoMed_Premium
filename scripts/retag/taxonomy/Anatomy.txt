@@ -1,0 +1,75 @@
+; Anatomy - regions follow B D Chaurasia; general anatomy, histology, embryology, neuroanatomy and genetics as separate topics (NMC AN competencies).
+# General Anatomy <= General Anatomy | General anatomy
+Bones & Ossification: bone | ossification | epiphys | sesamoid | pneumatic bone | blood supply of (a )?(long )?bone | nutrient artery | osteolog
+Joints: joint | synovial | cartilaginous joint | fibrous joint | synarthros | symphysis | hilton
+Muscles: muscle | skeletal muscle | pennate | spurt | shunt
+Cardiovascular & Lymphatic System (General): anastomos | end artery | portal system | lymphatic | lymph node | arteriovenous | collateral
+Skin, Fascia & Nervous System (General): skin | fascia | dermatome | myotome | nerve fibre | spinal nerve | autonomic | sympathetic | parasympathetic | plexus
+Radiological & Surface Anatomy: radiolog | X.?ray | CT | MRI | surface anatomy | surface marking | imaging
+* General Anatomy - Other: terminolog | anatomical position | planes | nomenclature | general
+# Upper Limb <= Upper Limb | Upper limb
+Pectoral Region & Breast: pector | breast | mammary | axilla | clavipectoral
+Axilla & Brachial Plexus: axill | brachial plexus | erb | klumpke | winging | long thoracic
+Shoulder Region & Scapular Anastomosis: scapul | shoulder | rotator cuff | deltoid | quadrangular | triangular space | scapular anastomosis
+Arm & Cubital Fossa: arm | cubital fossa | biceps | triceps | humerus | radial nerve | musculocutaneous
+Forearm & Hand: forearm | hand | palm | carpal tunnel | flexor retinaculum | extensor retinaculum | lumbrical | interossei | thenar | hypothenar | median nerve | ulnar nerve | claw hand | ape thumb | wrist drop | anatomical snuff
+Joints of Upper Limb: shoulder joint | elbow joint | wrist joint | radio.?ulnar | carpometacarpal | first carpometacarpal | acromioclavicular | sternoclavicular
+* Upper Limb - Other: upper limb | clavicle | radius | ulna
+# Lower Limb <= Lower Limb | Lower limb
+Front & Medial Thigh: femoral triangle | femoral sheath | femoral canal | femoral hernia | adductor canal | subsartorial | great saphenous | saphenous | obturator nerve | femoral nerve | quadriceps | front of thigh | medial (side|compartment) of thigh
+Gluteal Region & Back of Thigh: gluteal | glute | sciatic | hamstring | piriformis | back of thigh | intramuscular injection
+Popliteal Fossa & Leg: popliteal | leg | calf | peroneal | fibular | tibial nerve | foot drop | soleus | peripheral heart | venous drainage of (the )?lower limb | varicose
+Foot & Arches: foot | arch | sole | plantar | dorsalis pedis | flat foot
+Joints of Lower Limb: hip joint | knee joint | ankle joint | menisc | cruciate | locking | unlocking | subtalar | tibiofibular
+* Lower Limb - Other: lower limb | femur | tibia | fibula
+# Thorax <= Thorax
+Thoracic Wall & Diaphragm: thoracic wall | intercostal | rib | sternum | diaphragm | thoracic inlet | thoracic outlet | cervical rib | respiratory movement
+Pleura & Lungs: pleura | lung | bronch | bronchopulmonary | root of lung | hilum
+Mediastinum: mediastin | thymus | superior mediastinum
+Heart & Pericardium: heart | pericardi | coronary | cardiac | atri | ventric | valve | conducting system | SA node | AV node
+Great Vessels, Oesophagus & Thoracic Duct: aorta | arch of aorta | vena cava | azygos | thoracic duct | oesophag | esophag | pulmonary trunk | vagus | phrenic
+* Thorax - Other: thorax | thoracic
+# Abdomen & Pelvis <= Abdomen & Pelvis | Abdomen | Pelvis
+Anterior Abdominal Wall & Inguinal Region: anterior abdominal wall | rectus sheath | inguinal | hernia | spermatic cord | testis | scrotum | conjoint
+Peritoneum: peritone | lesser sac | greater sac | omentum | mesentery | epiploic | hepatorenal pouch | morison
+Stomach, Spleen & Pancreas: stomach | spleen | pancreas | coeliac | celiac
+Intestines & Appendix: duodenum | jejunum | ileum | intestin | appendix | caecum | colon | meckel
+Liver & Extrahepatic Biliary Apparatus: liver | hepat | gall bladder | bile duct | biliary | calot | portal vein | portocaval | porto.?systemic
+Kidney, Ureter & Suprarenal: kidney | renal | ureter | suprarenal | adrenal
+Posterior Abdominal Wall & Diaphragm: posterior abdominal wall | psoas | lumbar plexus | abdominal aorta | IVC | inferior vena cava | cisterna chyli
+Pelvis & Perineum: pelvi | perine | ischiorectal | ischioanal | pudendal | urogenital | anal canal | rectum | urinary bladder | prostate | urethra | uterus | ovary | fallopian | vagina | cervix | broad ligament
+* Abdomen & Pelvis - Other: abdomen | abdominal
+# Head & Neck <= Head and Neck | Head and neck | Head & Neck
+Scalp, Face & Skull: scalp | face | facial | skull | cranial cavity | dangerous area | fontanel | mandible | maxilla | norma
+Neck & Triangles: neck | triangle | cervical fascia | deep cervical | sternocleidomastoid | ansa cervicalis | carotid | subclavian | cervical plexus
+Thyroid, Parathyroid & Salivary Glands: thyroid | parathyroid | parotid | submandibular | sublingual | salivary
+Cranial Nerves: cranial nerve | trigeminal | facial nerve | glossopharyngeal | vagus | accessory | hypoglossal | oculomotor | trochlear | abducent | olfactory nerve | optic nerve
+Orbit & Eye: orbit | eyeball | extraocular | lacrimal | eyelid
+Oral Cavity, Tongue & Pharynx: tongue | palate | tonsil | pharyn | oral cavity | teeth | waldeyer
+Nose, Larynx & Ear: nose | nasal | paranasal | sinus | larynx | laryngeal | ear | tympanic | auditory tube
+Temporomandibular Joint & Infratemporal Fossa: temporomandibular | TMJ | infratemporal | pterygopalatine | muscles of mastication | maxillary artery | otic ganglion
+Cranial Cavity, Meninges & Dural Venous Sinuses: dural | venous sinus | cavernous sinus | meninges | dura | emissary | pituitary | hypophysis
+* Head & Neck - Other: head | cervical | vertebra
+# Neuroanatomy <= Neuroanatomy
+Spinal Cord & Tracts: spinal cord | tract | dorsal column | spinothalamic | corticospinal | pyramidal | lesions of spinal cord
+Brainstem: brainstem | brain stem | medulla | pons | midbrain | cranial nerve nuclei
+Cerebellum: cerebell
+Cerebrum & Cortex: cerebr | cortex | sulcus | gyrus | lobe | white matter | internal capsule | corpus callosum | broca | wernicke | basal ganglia | lentiform | corpus striatum
+Diencephalon & Limbic System: thalam | hypothalam | diencephalon | limbic | hippocamp | epithalamus
+Ventricles, CSF & Blood Supply of Brain: ventricle | CSF | cerebrospinal | circle of willis | blood supply of (the )?brain | middle cerebral | arteries of brain | choroid plexus
+Meninges & Autonomic Nervous System: meninges | autonomic | sympathetic | parasympathetic
+* Neuroanatomy - Other: neuron | neuroglia | nervous system
+# Histology <= Histology
+Epithelium & Glands: epitheli | gland | exocrine | endocrine gland
+Connective Tissue, Cartilage & Bone: connective tissue | cartilage | bone | fibroblast | collagen | elastic | hyaline
+Muscle & Nervous Tissue: muscle | nerve | neuron | ganglion | myelin
+Systemic Histology: micro.?anatom | microscopic | histolog | liver | kidney | lung | trachea | stomach | intestin | appendix | pancreas | thyroid | adrenal | pituitary | spleen | lymph node | tonsil | thymus | skin | tongue | oesophag | testis | ovary | uterus | placenta | umbilical cord | cornea | retina | lip
+Cell & Microscopy: cell | stain | organelle | junction | cilia | microvilli
+* Histology - Other: histolog | tissue | slide
+# Embryology <= Embryology
+General Embryology: spermiogenesis | blastocyst | gametogenesis | spermatogenesis | oogenesis | fertili[sz]ation | cleavage | implantation | bilaminar | trilaminar | gastrulation | notochord | neurulation | neural crest | somite | folding | placenta | umbilical cord | fetal membrane | twin | amnion | chorion | decidua | teratogen
+Systemic Embryology: develop^3 | embryolog^3 | congenital anomal^2 | anomal^2 | cleft^2 | descent of testis^3 | cryptorchid^2 | annular pancreas^2 | lingual thyroid^2 | physiological umbilical hernia^3 | fate of^3 | derivatives? of^3 | origin of^2 | developmental origin^3 | pharyngeal arch | branchial arch | pharyngeal pouch | heart tube | septum primum | foramen ovale | ductus | fetal circulation | gut | midgut | rotation | kidney development | metanephros | gonad | descent of testis | face development | palate | cleft | anomal | congenital
+* Embryology - Other: embryo | develop
+# Genetics <= Genetics
+Genetics & Chromosomes: chromosom | karyotyp | gene | genetic | mitosis | meiosis | down syndrome | turner | klinefelter | inheritance | barr body | pedigree
+* Genetics - Other: heredit

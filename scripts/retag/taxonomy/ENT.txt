@@ -1,0 +1,60 @@
+; ENT (Otorhinolaryngology) - chapter order follows Dhingra / NMC CBME EN competencies.
+# Ear <= Ear | Ear Disorders
+Anatomy & Physiology of Ear: anatom | physiolog | embryolog | temporal bone | middle ear cleft | ossicle | tympanic membrane | eustachian tube | inner ear | cochlea | mechanism of hearing | auditory pathway | organ of corti | labyrinth
+Assessment of Hearing & Audiology: audiolog | audiometr | tuning fork | rinne | weber | hearing test | hearing evaluation | impedance | tympanometr | \bOAE | otoacoustic | BERA | ABR | brainstem evoked
+Hearing Loss & Rehabilitation: hearing loss | deafness | NIHL | noise induced | presbycusis | sudden sensorineural | ototoxic | hearing aid | cochlear implant | rehabilitation | deaf child | pediatric hearing | screening of hearing
+Diseases of External Ear: external ear | pinna | auricle | otitis externa | malignant otitis | furunc | otomycosis | wax | cerumen | keratosis obturans | perichondritis | haematoma auris | foreign bod(y|ies) (in|of) (the )?ear | ear canal
+Otitis Media (ASOM, OME): ASOM | acute (suppurative )?otitis media | otitis media with effusion | \bOME\b | glue ear | serous otitis | secretory otitis | eustachian tube dysfunction | barotrauma | otitis media
+CSOM & Cholesteatoma: CSOM | chronic (suppurative )?otitis | cholesteatoma | tubotympanic | atticoantral | safe ear | unsafe ear | aural polyp | retraction pocket
+Complications of Otitis Media: complication | mastoiditis | bezold | subperiosteal abscess | petrositis | gradenigo | labyrinthitis | lateral sinus thrombo | sigmoid sinus thrombo | otitic | brain abscess | extradural abscess | griesinger | otogenic
+Otosclerosis: otosclerosis | otospongiosis | stapedectomy | stapedotomy | schwartze | carhart
+Facial Nerve & Its Disorders: facial nerve | facial palsy | facial paralysis | bell'?s palsy | ramsay hunt | herpes zoster oticus | schirmer
+Vertigo & Inner Ear Disorders: vertigo | vestibul | meniere | BPPV | positional | nystagmus | vestibular neuronitis | labyrinthine | caloric | fistula test | dix.?hallpike | epley | tinnitus | anti.?vertig
+Tumours of Ear & Acoustic Neuroma: acoustic neuroma | vestibular schwannoma | glomus | tumou?rs? of (the )?ear | carcinoma of (the )?(middle )?ear | cerebellopontine
+Ear Surgery: myringotomy | grommet | tympanoplasty | myringoplasty | mastoidectomy | ossiculoplasty | ear surgery | cortical mastoid | radical mastoid
+* Otalgia & Other Ear Topics: otalgia | ear ache | referred pain | otorrh | symptom
+# Nose & Paranasal Sinuses <= Nose & Paranasal Sinuses | Nose
+Anatomy & Physiology of Nose and PNS: anatom | physiolog | lateral wall | osteomeatal | ostiomeatal | olfact | functions of nose | nasal cycle | little'?s area | kiesselbach | sinuses? development | blood supply of nose
+External Nose & Nasal Trauma: external nose | nasal trauma | fracture of nas | nasal bone fracture | rhinophyma | dorsum | saddle nose | septal haematoma | septal abscess | CSF rhinorrh | trauma
+Nasal Septum: septum | septal | DNS | deviated nasal | septoplasty | SMR | submucous resection | perforation
+Rhinitis & Allergy: rhinitis | allerg | vasomotor | atrophic | ozaena | rhinitis medicamentosa | hay fever | young'?s operation | nasal obstruction
+Granulomatous & Fungal Diseases of Nose: granulomat | rhinosporidi | rhinoscleroma | lupus | leprosy | tuberculosis of nose | wegener | mucormycosis | fung | aspergill | syphilis
+Sinusitis & Its Complications: sinusitis | rhinosinusitis | maxillary sinus | frontal sinus | ethmoid | sphenoid | antral | mucocele | pyocele | orbital cellulitis | cavernous sinus | caldwell | proetz | sinus
+Nasal Polyps: polyp | antrochoanal | ethmoidal polyp | samter
+Epistaxis: epistaxis | bleeding from (the )?nose | nasal packing | anterior nasal pack | posterior nasal pack
+Tumours of Nose & PNS: tumou?r | papilloma | inverted papilloma | carcinoma (of )?(the )?maxill | malignan | angiofibroma | haemangioma | osteoma
+Foreign Bodies & Rhinolith: foreign bod | rhinolith | maggot | myiasis
+Nasal Surgery & Procedures: FESS | endoscopic sinus | functional endoscopic | surgery | rhinoplasty | antral wash | caldwell.?luc | diagnostic nasal endoscopy
+* Nasal Symptoms & Examination: symptom | nasal discharge | examination | rhinoscopy | nasal mass | headache | neuralgia
+# Pharynx & Oral Cavity <= Pharynx & Oral Cavity | Pharynx | Oral Cavity
+Anatomy & Physiology of Pharynx: anatom | physiolog | waldeyer | pharyngeal wall | spaces? of neck | deglutition | swallowing
+Diseases of Oral Cavity: oral cavity | stomatitis | ulcers? (of|in) (the )?(mouth|oral) | aphthous | leukoplakia | erythroplakia | submucous fibrosis | oral cancer | tongue | ranula | lip | precancerous | lichen planus | mouth
+Adenoids & Nasopharynx: adenoid | nasopharyn | angiofibroma | adenoid facies | adenoid face | thornwaldt
+Tonsils & Tonsillectomy: tonsil | quinsy | peritonsillar | tonsillectomy | tonsillitis
+Pharyngitis & Pharyngeal Infections: pharyngitis | diphtheria | vincent | infectious mononucleosis | membranous | sore throat | infection
+Deep Neck Space Infections: deep neck | ludwig | retropharyngeal | parapharyngeal | neck space | neck abscess
+Tumours of Pharynx: carcinoma (of )?(the )?(naso|oro|hypo)pharyn | tumou?rs? of (the )?pharynx | post.?cricoid | pyriform | oncology
+Dysphagia & Oesophagus: dysphag | oesophag | esophag | plummer | zenker | pharyngeal pouch | achalasia | globus | foreign body in (food|gullet)
+Sleep Apnoea & Snoring: sleep apn | OSA | snoring | UPPP | polysomno
+* Other Pharyngeal Topics: styloid | eagle | symptom
+# Larynx & Trachea <= Larynx & Airway | Larynx
+Anatomy & Physiology of Larynx: anatom | physiolog | laryngeal cartilage | functions of larynx | phonation | laryngeal muscle
+Laryngeal Examination & Endoscopy: examination | laryngoscop | stroboscop | endoscop | bronchoscop | oesophagoscop | indirect laryngoscop
+Congenital Lesions & Stridor: congenital | laryngomalacia | stridor | web | subglottic stenosis
+Laryngitis & Laryngeal Infections: laryngitis | epiglottitis | croup | laryngotracheobronch | infection | tuberculosis of larynx
+Vocal Cord Lesions & Voice Disorders: vocal cord | vocal fold | nodule | singer | polyp of (the )?vocal | reinke | voice | dysphonia | hoarseness | keratosis
+Vocal Cord Paralysis: palsy | paralysis | recurrent laryngeal | superior laryngeal | abductor | adductor
+Tumours of Larynx: tumou?r | carcinoma | cancer | malignan | papilloma | laryngectomy | oncology
+Foreign Bodies of Air Passages: foreign bod
+Tracheostomy & Airway Management: tracheostomy | tracheotomy | cricothyro | airway | intubation | decannulation
+* Other Laryngeal Topics: symptom | management | indication
+# Head & Neck <= Head & Neck Surgery | ENT Oncology | Head and Neck
+Neck Swellings & Congenital Lesions: neck swelling | branchial | thyroglossal | cystic hygroma | congenital | cyst | fistula | sinus
+Salivary Glands: salivary | parotid | submandibular | pleomorphic | warthin | sialadenitis | frey
+Lymph Nodes & Neck Dissection: lymph node | neck dissection | metastasis | nodal | neck levels
+Head & Neck Cancers: carcinoma | cancer | malignan | TNM | oncology | radiotherapy
+* Other Head & Neck Topics: trauma | nerve | general | surgery | anatom
+# General ENT & Miscellaneous <= General ENT | Miscellaneous
+ENT Pharmacology: drug | pharmacolog | antibiotic | steroid | decongestant | ototoxic
+ENT Instruments & Technology: instrument | technology | laser | microscope | endoscope | coblation
+* Miscellaneous ENT: ethics | cranial nerve | systemic | sign | rehabilitation

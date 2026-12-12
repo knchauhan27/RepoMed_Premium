@@ -1,0 +1,67 @@
+; General Surgery - chapter order follows Bailey & Love / S Das / SRB and NMC SU competencies.
+; Orthopaedics and Anaesthesia questions move to their own subjects.
+# General Surgical Principles <= General Surgery
+Wound Healing, Ulcers & Sinuses: wound | healing | ulcer | sinus | fistula | scar | keloid | hypertrophic scar | suture | bedsore | pressure sore
+Surgical Infections: infection | abscess | cellulitis | carbuncle | gangrene | necrotising fasciitis | tetanus | gas gangrene | SSI | surgical site | antibiotic prophylaxis | boil | erysipelas | pyogenic | HIV in surgery | universal precaution
+Shock, Haemorrhage, Fluids & Nutrition: shock | haemorrhage | hemorrhage | blood transfusion | transfusion | fluid | electrolyte | nutrition | TPN | parenteral | enteral | metabolic response | acid base
+Trauma & ATLS: trauma | polytrauma | ATLS | primary survey | triage | head injur | chest injur | abdominal injur | blunt | penetrating | FAST | splenic injur | liver injur | GCS | glasgow
+Burns: burn | scald | rule of nines | parkland | fluid resuscitation in burn | contracture | inhalation injur
+Cysts, Swellings & Skin Tumours: cyst | sebaceous | dermoid | lipoma | swelling | lump | neurofibroma | haemangioma | hemangioma | lymphangioma | cystic hygroma | ganglion | basal cell | rodent ulcer | squamous cell carcinoma | marjolin | melanoma | skin tumou?r | papilloma | wart
+Preoperative Care, Asepsis & Surgical Techniques: preoperative | pre.?operative | postoperative | post.?operative | asepsis | antisepsis | sterili[sz] | diathermy | surgical instrument | day care | minimal access | laparoscop | robotic | informed consent | ethics | AETCOM | drain | suture material
+* General Surgery - Other: surgery | surgical
+# Arterial, Venous & Lymphatic Disorders <= Vascular Surgery
+Arterial Disorders: arterial | ischaemia | ischemia | limb ischaemia | buerger | TAO | thromboangiitis | atherosclerosis | claudication | aneurysm | embolism | raynaud | gangrene | amputation | vascular injur | AV fistula | arteriovenous
+Venous Disorders: varicose | vein | venous | DVT | deep vein | thrombophlebitis | trendelenburg | perthes test | venous ulcer | SFJ | saphen | sclerotherapy | pulmonary embolism
+Lymphatic Disorders: lymphoedema | lymphedema | lymphangitis | lymphadenitis | lymph node | filarial | cervical lymphadenopathy
+* Vascular - Other: vascular | doppler
+# Head, Neck & Endocrine Surgery <= Head & Neck Surgery | Endocrine Surgery
+Oral Cavity, Lip & Salivary Glands: cleft lip | cleft palate | oral cancer | carcinoma (of )?(the )?(tongue|lip|cheek|buccal) | leukoplakia | ranula | salivary | parotid | submandibular | pleomorphic | warthin | frey | sialolith | mandible | jaw
+Neck Swellings: neck swelling | thyroglossal | branchial | cystic hygroma | carotid body | cold abscess | neck dissection | cervical
+Thyroid: thyroid | goitre | goiter | thyrotoxicosis | graves | hashimoto | papillary | follicular | medullary carcinoma | anaplastic | thyroidectomy | solitary nodule | MNG | recurrent laryngeal
+Parathyroid & Adrenal: parathyroid | hyperparathyroidism | adrenal | pheochromocytoma | cushing | conn | MEN | multiple endocrine | neuroendocrine | insulinoma | gastrinoma | zollinger
+* Head & Neck - Other: head and neck | head & neck
+# Breast <= Breast
+Benign Breast Disease: fibroadenoma | ANDI | fibroadenosis | mastalgia | breast abscess | mastitis | nipple discharge | gynaecomastia | gynecomastia | galactocele | phyllodes | duct ectasia | duct papilloma
+Carcinoma Breast: carcinoma (of )?(the )?breast | breast cancer | breast carcinoma | mastectomy | MRM | BCS | sentinel | triple assessment | mammograph | paget'?s disease of (the )?nipple | inflammatory carcinoma | hormone receptor | tamoxifen
+* Breast - Other: breast
+# Thorax & Cardiothoracic Surgery <= Cardiothoracic Surgery
+Chest & Lung Surgery: empyema | pneumothorax | haemothorax | hemothorax | flail chest | intercostal drain | ICD | chest tube | lung abscess | bronchiectasis | lung cancer | thoracotomy | mediastin
+Cardiac Surgery: cardiac surgery | CABG | valve replacement | congenital heart | tetralogy | pericardi | cardiac tamponade
+* Thoracic - Other: thorac | chest
+# Oesophagus & Stomach <= GI Surgery
+Oesophagus: oesophag | esophag | achalasia | GERD | reflux | hiatus hernia | barrett | dysphagia | corrosive | varices
+Stomach & Duodenum: stomach | gastric | duodenal | peptic ulcer | perforation | GOO | gastric outlet | pyloric stenosis | haematemesis | hematemesis | upper GI bleed | gastrectomy | vagotomy | gastrojejunostomy | H.?pylori | bariatric
+* Upper GI - Other: upper GI | endoscopy
+# Small & Large Intestine <= GI Surgery
+Intestinal Obstruction: intestinal obstruction | obstruction | volvulus | intussusception | adhesion | strangulat | ileus | paralytic ileus | pseudo.?obstruction
+Small Intestine & Appendix: small intestine | small bowel | meckel | ileocaecal | ileocecal | tuberculosis of (the )?(intestine|abdomen) | abdominal tuberculosis | crohn | typhoid perforation | appendic | appendix | appendicectomy | alvarado | mesenteric
+Colon & Rectum: colon | colorectal | carcinoma (of )?(the )?(colon|rectum|caecum) | rectum | rectal | ulcerative colitis | polyp | FAP | diverticul | stoma | colostomy | ileostomy | lower GI bleed | hirschsprung
+Anal Canal: anal | anus | haemorrhoid | hemorrhoid | piles | fissure | fistula.?in.?ano | perianal | ischiorectal | pilonidal | prolapse
+* Intestine - Other: bowel | intestin | GI Surgery
+# Hepatobiliary, Pancreas & Spleen <= Hepatobiliary & Pancreatic Surgery
+Liver: liver | hepat | amoebic liver abscess | liver abscess | hydatid | hepatoma | HCC | portal hypertension | variceal | budd.?chiari
+Gall Bladder & Bile Ducts: gall ?bladder | gallstone | cholecyst | cholelith | choledoch | CBD | bile duct | obstructive jaundice | surgical jaundice | cholangi | ERCP | MRCP | courvoisier | mirizzi | periampullary | biliary
+Pancreas: pancrea | whipple | pseudocyst
+Spleen: spleen | splen | splenectomy | OPSI
+* Hepatobiliary - Other: jaundice | hepatobiliary
+# Abdominal Wall, Hernia & Peritoneum <= Abdominal Wall & Hernia
+Hernia: hernia | inguinal | femoral hernia | umbilical | paraumbilical | incisional | epigastric | spigelian | obturator | richter | littre | sliding hernia | herniotomy | herniorrhaphy | hernioplasty | lichtenstein | mesh
+Abdominal Wall, Peritoneum & Retroperitoneum: abdominal wall | rectus sheath | burst abdomen | peritonitis | peritoneum | intra.?abdominal abscess | subphrenic | pelvic abscess | retroperitoneal | acute abdomen | abdominal compartment
+* Abdominal Wall - Other: abdomen | abdominal
+# Urology <= Urology
+Kidney & Ureter: kidney | renal | hydronephrosis | PUJ | pelviureteric | polycystic | renal cell | hypernephroma | wilms | renal calculus | ureteric | ureter | renal colic | stone | urolithiasis | calculi | lithotripsy | ESWL | PCNL | nephrectomy
+Urinary Bladder: bladder | cystitis | vesical calculus | carcinoma (of )?(the )?bladder | haematuria | hematuria | retention of urine | urinary retention | neurogenic bladder | ectopia vesicae
+Prostate: prostate | BPH | benign prostatic | TURP | PSA | carcinoma (of )?(the )?prostate | LUTS
+Urethra & Penis: urethra | stricture | hypospadias | epispadias | phimosis | paraphimosis | circumcision | penis | penile | priapism | urethral injur
+Testis & Scrotum: testis | testicular | scrotum | scrotal | hydrocele | varicocele | torsion | undescended | cryptorchidism | orchitis | epididym | seminoma | teratoma | fournier
+* Urology - Other: urolog | urinary | kidney
+# Paediatric Surgery <= Pediatric Surgery
+Paediatric Surgical Conditions: congenital | infant | neonat | child | pyloric stenosis | CHPS | hirschsprung | intussusception | atresia | tracheo.?oesophageal | TEF | anorectal malformation | imperforate | omphalocele | gastroschisis | diaphragmatic hernia | hypospadias | undescended | wilms | neuroblastoma | cleft
+* Paediatric Surgery - Other: paediatric | pediatric
+# Neurosurgery <= Neurosurgery
+Neurosurgery: head injur | extradural | subdural | intracranial | brain tumou?r | hydrocephalus | spina bifida | meningocele | brain abscess | raised ICP | glasgow | GCS | craniotomy | burr hole | lucid interval
+* Neurosurgery - Other: neuro | brain | skull
+# Plastic Surgery & Surgical Oncology <= Plastic & Reconstructive Surgery | Surgical Oncology | Dermatology
+Plastic & Reconstructive Surgery: skin graft | graft | flap | split skin | thiersch | wolfe | reconstruct | plastic surgery | cleft lip | contracture | pressure sore | hand infection | hand injur
+Principles of Surgical Oncology: oncolog | cancer | malignan | metastas | TNM | staging | tumou?r marker | biopsy | FNAC | chemotherapy | radiotherapy | palliative | neoadjuvant | adjuvant
+* Plastic & Oncology - Other: tumou?r

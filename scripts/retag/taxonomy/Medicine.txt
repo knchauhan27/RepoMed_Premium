@@ -1,0 +1,83 @@
+; General Medicine - systems follow Davidson / Harrison and NMC IM competencies.
+; Psychiatry and Dermatology questions move to their own subjects (see Psychiatry.txt, Dermatology.txt).
+# Cardiovascular System <= Cardiology
+Hypertension: hypertension | hypertensive | blood pressure | BP | malignant hypertension
+Ischaemic Heart Disease: ischaemic heart | ischemic heart | IHD | coronary | angina | myocardial infarction | MI | STEMI | NSTEMI | acute coronary | ACS | thromboly | PCI | troponin
+Heart Failure: heart failure | CHF | cardiac failure | LVF | left ventricular failure | pulmonary oedema | pulmonary edema | cardiogenic shock | cor pulmonale
+Rheumatic Fever & Valvular Heart Disease: rheumatic | jones criteria | mitral | aortic stenosis | aortic regurgitation | valvular | murmur
+Infective Endocarditis: endocarditis | duke | vegetation
+Arrhythmias & ECG: arrhythmi | atrial fibrillation | AF | flutter | heart block | tachycardia | bradycardia | WPW | ECG | QT | extrasystole | palpitation | cardiac arrest | CPR | resuscitation | BLS | ACLS
+Cardiomyopathy, Pericardial & Congenital Heart Disease: cardiomyopathy | myocarditis | pericard | tamponade | congenital heart | ASD | VSD | PDA | tetralogy | eisenmenger | coarctation
+Vascular & Aortic Disease: aortic dissection | aneurysm | peripheral vascular | DVT | deep vein | pulmonary embolism | syncope
+* Cardiology - Other: heart | cardiac | cardio | chest pain | JVP
+# Respiratory System <= Respiratory Medicine
+Asthma & COPD: asthma | COPD | chronic obstructive | emphysema | chronic bronchitis | status asthmaticus | bronchodilat | spirometr | PFT | pulmonary function
+Pneumonia & Lung Abscess: pneumonia | lung abscess | aspiration | CAP | community acquired
+Tuberculosis: tubercul | TB | koch | DOTS | NTEP | RNTCP | MDR | antitubercular | ATT | miliary
+Bronchiectasis & Interstitial Lung Disease: bronchiectasis | interstitial lung | ILD | pulmonary fibrosis | sarcoid | pneumoconios | silicosis | occupational lung | hypersensitivity pneumonitis
+Pleural Diseases: pleural effusion | pleura | empyema | pneumothorax | light'?s criteria | hydropneumothorax
+Lung Cancer: lung cancer | bronchogenic | carcinoma (of )?(the )?lung | pancoast | SVC syndrome | superior vena cava
+Respiratory Failure, ARDS & Pulmonary Vascular Disease: respiratory failure | ARDS | type (1|2|i|ii) respiratory | ABG | arterial blood gas | ventilat | oxygen therapy | pulmonary hypertension | pulmonary embolism | sleep apnoea | OSA
+* Respiratory - Other: lung | respirat | haemoptysis | hemoptysis | cough | dyspnoea | dyspnea | clubbing | cyanosis
+# Gastroenterology & Hepatology <= Gastroenterology | Hepatology
+Oesophagus & Stomach: oesophag | esophag | GERD | reflux | dysphagia | achalasia | peptic ulcer | gastritis | H.?pylori | dyspepsia | upper GI bleed | haematemesis | hematemesis | gastric
+Intestinal Disorders: diarrh | malabsorption | celiac | coeliac | IBD | inflammatory bowel | ulcerative colitis | crohn | irritable bowel | IBS | constipation | lower GI bleed | colorectal | dysentery | amoebic colitis
+Pancreatic Disorders: pancreatitis | pancrea
+Jaundice & Hepatitis: jaundice | hepatitis | HBV | HCV | HBsAg | hyperbilirubin | gilbert | acute liver failure | fulminant
+Cirrhosis & Portal Hypertension: cirrhosis | portal hypertension | ascites | SBP | spontaneous bacterial | varic | hepatic encephalopathy | hepatorenal | chronic liver disease | CLD | NAFLD | fatty liver | alcoholic liver | wilson | haemochromatosis | hemochromatosis | liver abscess
+* GI & Liver - Other: liver | hepat | gastro | abdomen | abdominal | GI bleed | vomiting
+# Nephrology <= Nephrology
+Acute Kidney Injury: acute kidney | AKI | acute renal failure | ARF | ATN | oliguria | anuria
+Chronic Kidney Disease & Dialysis: chronic kidney | CKD | chronic renal failure | CRF | dialysis | haemodialysis | hemodialysis | peritoneal dialysis | renal transplant | uraemia | uremia
+Glomerular Diseases: nephrotic | nephritic | glomerulonephritis | GN | proteinuria | haematuria | hematuria | IgA nephropathy | post.?streptococcal
+Electrolyte & Acid-Base Disorders: hyponatr | hypernatr | hypokal | hyperkal | electrolyte | acidosis | alkalosis | acid.?base | anion gap | fluid therapy | IV fluid | dehydration | calcium disorder | hypercalc | hypocalc | SIADH
+Urinary Tract Infection & Renal Vascular Disease: urinary tract infection | UTI | pyelonephritis | renal artery stenosis | polycystic | renal stone | urolithiasis | diabetic nephropathy
+* Nephrology - Other: kidney | renal | urine
+# Endocrinology & Metabolism <= Endocrinology & Metabolic Diseases | Endocrinology
+Diabetes Mellitus: diabet | DM | insulin | oral hypoglyc | metformin | sulfonylurea | HbA1c | DKA | ketoacidosis | hyperosmolar | HHS | hypoglyc | neuropathy | retinopathy | nephropathy | diabetic foot
+Thyroid Disorders: thyroid | hypothyroid | hyperthyroid | thyrotoxicosis | graves | hashimoto | myxoedema | myxedema | goitre | goiter | thyroid storm
+Pituitary & Adrenal Disorders: pituitary | acromegaly | prolactin | diabetes insipidus | SIADH | adrenal | cushing | addison | pheochromocytoma | conn | hyperaldosteronism | hypopituitar | sheehan
+Calcium, Bone & Metabolic Disorders: osteoporosis | osteomalacia | rickets | parathyroid | hyperparathyroid | vitamin d | obesity | metabolic syndrome | dyslipid | hyperlipid | gout | hyperuricemia | porphyria
+* Endocrine - Other: endocrin | hormone | gland
+# Haematology <= Hematology
+Anaemias: anaemia | anemia | iron deficiency | megaloblastic | B12 | folate | haemoly | hemoly | sickle | thalass | G6PD | aplastic | spherocytosis | transfusion
+Haematological Malignancies: leuk(a)?emia | lymphoma | hodgkin | myeloma | myeloproliferative | polycythaemia | polycythemia | myelodysplas | CML | CLL | AML | ALL
+Bleeding & Thrombotic Disorders: bleeding | haemophilia | hemophilia | von willebrand | ITP | thrombocytopenia | purpura | DIC | disseminated intravascular | coagul | anticoagul | warfarin | heparin | thrombophilia | TTP | HUS
+* Haematology - Other: blood | haemat | hemat | splenomegaly | lymphadenopathy | pancytopenia
+# Neurology <= Neurology
+Cerebrovascular Disease: stroke | CVA | cerebrovascular | TIA | transient ischaemic | hemiplegia | hemiparesis | subarachnoid | intracerebral haemorrhage | cerebral infarct | thrombolysis in stroke
+Epilepsy & Headache: epilep | seizure | convulsion | status epilepticus | headache | migraine | cluster | trigeminal neuralgia
+CNS Infections: meningitis | encephalitis | brain abscess | neurocysticercosis | tuberculous meningitis | TBM | neurosyphilis | cerebral malaria | tetanus | rabies
+Movement Disorders & Dementia: parkinson | chorea | tremor | dystonia | wilson | movement disorder | dementia | alzheimer | cerebellar
+Spinal Cord, Peripheral Nerve & Muscle Disorders: spinal cord | paraplegia | quadriplegia | compressive myelopathy | transverse myelitis | syringomyelia | SACD | MND | motor neuron | ALS | neuropathy | guillain | GBS | myasthenia | myopathy | muscular dystrophy | periodic paralysis | multiple sclerosis | demyelinat | bell'?s palsy | facial palsy | cranial nerve
+Coma & Raised ICP: coma | unconscious | GCS | glasgow | raised intracranial | ICP | papilloedema | brain death
+* Neurology - Other: neuro | brain | nerve | weakness | paralysis
+# Rheumatology & Immunology <= Rheumatology | Immunology | Allergy
+Arthritis: rheumatoid | RA | osteoarthritis | ankylosing | spondyloarthr | psoriatic arthritis | reactive arthritis | reiter | gout | septic arthritis | arthritis | joint pain
+Connective Tissue Diseases & Vasculitis: SLE | lupus | scleroderma | systemic sclerosis | sjogren | dermatomyositis | polymyositis | vasculitis | polyarteritis | wegener | GPA | takayasu | giant cell arteritis | behcet | antiphospholipid | ANA
+Allergy & Immunodeficiency: anaphylaxis | allergy | urticaria | angioedema | immunodeficiency
+* Rheumatology - Other: rheumat | autoimmun | connective tissue
+# Infectious Diseases <= Infectious Diseases
+Fever & Tropical Infections: malaria | dengue | chikungunya | typhoid | enteric fever | leptospir | scrub typhus | rickettsi | kala.?azar | leishmania | filaria | brucell | PUO | pyrexia of unknown | fever
+HIV & Opportunistic Infections: HIV | AIDS | antiretroviral | ART | HAART | opportunistic | PCP | pneumocystis | cryptococc | CD4
+Sepsis & Hospital Infections: sepsis | septic shock | septicaemia | SIRS | hospital acquired | nosocomial | antibiotic stewardship | MRSA
+Viral & Other Infections: influenza | H1N1 | COVID | corona | measles | chickenpox | varicella | herpes | mumps | infectious mononucleosis | cholera | amoeb | helminth | tetanus | diphtheria | leprosy | syphilis | STD | zoonos
+* Infectious Diseases - Other: infection | infectious | antibiotic
+# Nutrition, Toxicology & Environmental Medicine <= Nutrition | Toxicology
+Nutritional Disorders: nutrition | malnutrition | vitamin | deficiency | beri.?beri | pellagra | scurvy | obesity | BMI | diet | enteral | parenteral | refeeding
+Poisoning & Envenomation: poison | organophosphate | OP | paracetamol | snake | viper | cobra | krait | scorpion | antivenom | alcohol | methanol | kerosene | aluminium phosphide | overdose | antidote
+Environmental Disorders: heat stroke | hypothermia | drowning | high altitude | electric | radiation | decompression
+* Nutrition & Toxicology - Other: toxic | environmental
+# Geriatrics, Oncology & General Medicine <= General Medicine | Oncology | Miscellaneous
+Clinical Methods & Symptoms: history taking | clinical examination | clinical method | sign | symptom | oedema | edema | fatigue | weight loss | syncope | vertigo | anasarca
+Oncology & Palliative Care: cancer | oncolog | malignan | tumou?r | chemotherapy | paraneoplastic | palliative | pain management | tumou?r lysis
+Geriatrics, Genetics & Preventive Medicine: geriatric | elderly | old age | falls | genetic | vaccination | immunisation | adult immunization | screening
+Critical Care & Emergencies: shock | emergency | ICU | critical care | anaphylactic shock | cardiopulmonary | mechanical ventilation
+Medical Ethics & AETCOM: ethic | AETCOM | consent | communication | breaking bad news | professionalism | doctor.?patient
+* General Medicine - Other: medicine | case | clinical | management
+# Clinical Pharmacology & Therapeutics <= Pharmacology
+Cardiovascular & Renal Drugs: statin | HMG | lipid lowering | amiodarone | digoxin | diuretic | furosemide | frusemide | beta blocker | ACE inhibitor | ARB | calcium channel | nitrate | antiarrhythmic | antihypertensive | anticoagulant | antiplatelet | aspirin | clopidogrel | heparin | warfarin
+Antimicrobial & Antiviral Drugs: antibiotic | antimicrobial | quinolone | levofloxacin | ciprofloxacin | penicillin | cephalosporin | aminoglycoside | macrolide | zidovudine | antiretroviral | antiviral | antifungal | antimalarial | artesunate | chloroquine | antitubercular
+CNS Drugs: carbamazepine | phenytoin | valproate | antiepileptic | levodopa | benzodiazepine | opioid | morphine | antipsychotic | antidepressant
+Endocrine, GI & Other Drugs: insulin | metformin | sulfonylurea | steroid | corticosteroid | prednisolone | PPI | proton pump | omeprazole | pantoprazole | antiemetic | ondansetron | NSAID | methotrexate | immunosuppress
+* Clinical Pharmacology - Other: drug | pharmacolog | adverse drug | drug interaction | prescription | dose | indication | contraindication | side effect | mechanism of action

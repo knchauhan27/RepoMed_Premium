@@ -1,0 +1,59 @@
+; Ophthalmology - chapter order follows A K Khurana / Parsons and NMC OP competencies.
+# Anatomy, Physiology & Examination of Eye <= General Ophthalmology
+Anatomy & Development of Eye: anatom | development | embryolog | layers | angle of anterior chamber | blood supply
+Physiology of Vision: physiolog | visual acuity | colour vision | color vision | dark adaptation | light reflex | accommodation | aqueous humour formation | binocular vision
+Examination & Investigations: examination | slit lamp | ophthalmoscop | fundoscop | tonometr | gonioscop | perimetr | visual field | keratometr | A.?scan | B.?scan | OCT | FFA | fluorescein angiography | ERG | electroretinogra | snellen
+* General Ophthalmology - Other: eye | ocular | instrument | ethics | community ophthalmology | blindness | NPCB | vision 2020 | eye donation | eye bank
+# Optics & Refraction <= Optics & Refraction
+Errors of Refraction: myopia | hypermetropia | hyperopia | astigmatism | anisometropia | presbyopia | aphakia | pseudophakia | refractive error | error of refraction
+Optics, Correction & Refractive Surgery: optics | retinoscop | refraction | lens power | spectacle | contact lens | LASIK | PRK | refractive surgery | keratoconus correction | low vision aid | accommodation | convergence
+* Refraction - Other: refract | vision
+# Eyelids, Lacrimal Apparatus & Orbit <= Eyelids & Lacrimal Apparatus | Orbit & Ocular Trauma
+Eyelids: eyelid | lid | blephar | stye | hordeolum | chalazion | trichiasis | entropion | ectropion | ptosis | lagophthalmos | xanthelasma | distichiasis | symblepharon | ankyloblepharon
+Lacrimal Apparatus: lacrimal | dacryo | epiphora | watering | dry eye | keratoconjunctivitis sicca | schirmer | nasolacrimal | DCR | DCT | punctum
+Orbit: orbit | proptosis | exophthalmos | enophthalmos | orbital cellulitis | thyroid eye | graves | cavernous sinus thrombosis | orbital tumou?r
+* Adnexa - Other: adnexa
+# Conjunctiva <= Conjunctiva
+Conjunctivitis: conjunctivitis | ophthalmia neonatorum | trachoma | inclusion conjunctivitis | follicle | papillae | vernal | VKC | spring catarrh | allergic conjunctivitis | phlycten | EKC | epidemic keratoconjunctivitis | membranous | pseudomembranous | swimming pool
+Degenerations & Other Conjunctival Lesions: pterygium | pinguecula | concretion | xerosis | bitot | subconjunctival haemorrhage | subconjunctival hemorrhage | symblepharon | conjunctival tumou?r | ocular surface squamous
+* Conjunctiva - Other: conjunctiv | red eye
+# Cornea & Sclera <= Cornea & Sclera
+Corneal Ulcer & Keratitis: corneal ulcer | keratitis | bacterial ulcer | fungal ulcer | mycotic | acanthamoeba | herpes | dendritic | hypopyon | perforation | descemetocele | keratomalacia | exposure keratitis | neuroparalytic | mooren
+Corneal Degenerations, Dystrophies & Ectasias: degeneration | dystrophy | keratoconus | arcus | band keratopathy | corneal opacity | nebula | macula | leucoma | staphyloma | ectasia
+Keratoplasty & Corneal Procedures: keratoplasty | corneal graft | corneal transplant | eye donation | eye bank | tattooing | collagen cross
+Sclera: sclera | episcleritis | scleritis | blue sclera | scleromalacia
+* Cornea - Other: cornea
+# Uveal Tract <= Uveal Tract
+Uveitis: uveitis | iritis | iridocyclitis | anterior uveitis | posterior uveitis | choroiditis | panuveitis | KP | keratic precipitate | synechia | sympathetic ophthalmitis | endophthalmitis | panophthalmitis | vogt | behcet
+* Uveal Tract - Other: uvea | iris | choroid | ciliary
+# Lens & Cataract <= Lens (Cataract) | Lens
+Cataract: cataract | lens opacity | senile cataract | congenital cataract | complicated cataract | traumatic cataract | diabetic cataract | morgagnian | phacolytic | phacomorphic | after cataract | PCO | posterior capsular opacification
+Cataract Surgery & IOL: ECCE | ICCE | SICS | phaco | phacoemulsification | IOL | intraocular lens | cataract surgery | complications of cataract surgery | aphakia | YAG capsulotomy
+Displacement of Lens: ectopia lentis | subluxation | dislocation of lens | marfan | homocystinuria
+* Lens - Other: lens
+# Glaucoma <= Glaucoma
+Primary Glaucomas: open angle | POAG | angle closure | PACG | acute congestive | normal tension | ocular hypertension | congenital glaucoma | buphthalmos | developmental glaucoma
+Secondary Glaucomas: secondary glaucoma | neovascular | lens induced | phacolytic | phacomorphic | steroid induced | inflammatory glaucoma | traumatic glaucoma | absolute glaucoma
+Management of Glaucoma: antiglaucoma | trabeculectomy | iridotomy | iridectomy | laser trabeculoplasty | timolol | latanoprost | pilocarpine | acetazolamide | mannitol | glaucoma surgery
+* Glaucoma - Other: glaucoma | IOP | intraocular pressure | aqueous | cupping | optic disc
+# Retina & Vitreous <= Retina & Vitreous
+Vascular Retinopathies: diabetic retinopathy | hypertensive retinopathy | CRAO | CRVO | central retinal artery | central retinal vein | retinopathy of prematurity | ROP | sickle | eales | vasculitis | cotton wool | macular oedema
+Retinal Detachment & Degenerations: retinal detachment | RD | retinitis pigmentosa | macular degeneration | ARMD | AMD | macular hole | CSR | central serous | lattice
+Vitreous & Retinal Tumours: vitreous | floaters | vitreous haemorrhage | retinoblastoma | leukocoria | white reflex | choroidal melanoma
+* Retina - Other: retina | fundus | macula
+# Neuro-ophthalmology <= Neuro-ophthalmology
+Optic Nerve & Visual Pathway: optic neuritis | papilloedema | papilledema | optic atrophy | ischaemic optic | visual pathway | hemianopia | field defect | chiasma | cortical blindness | amaurosis
+Pupil & Ocular Motor Nerves: pupil | marcus gunn | RAPD | argyll robertson | horner | adie | anisocoria | third nerve | oculomotor | sixth nerve | abducens | fourth nerve | nystagmus
+* Neuro-ophthalmology - Other: neuro | nerve
+# Strabismus <= Squint
+Squint & Amblyopia: squint | strabismus | esotropia | exotropia | heterophoria | heterotropia | paralytic squint | concomitant | diplopia | amblyopia | cover test | hirschberg
+* Squint - Other: ocular motility | extraocular
+# Ocular Trauma
+Ocular Injuries: injur | trauma | foreign body | blunt | perforating | penetrating | chemical injur | acid injur | alkali burn | hyphaema | hyphema | commotio | berlin | siderosis | chalcosis | sympathetic ophthalmia
+* Trauma - Other: burn
+# Systemic, Community & Paediatric Ophthalmology <= Systemic & Nutritional Eye Diseases | Pediatric Ophthalmology | Ocular Pharmacology
+Nutritional & Systemic Eye Disease: vitamin a | xerophthalmia | night blindness | bitot | keratomalacia | diabetes | hypertension | AIDS | HIV | systemic disease | tuberculosis | thyroid
+Community Ophthalmology & Blindness: blindness | visual impairment | NPCB | NPCBVI | vision 2020 | eye camp | community | school screening
+Ocular Pharmacology: drug | mydriatic | cycloplegic | atropine | tropicamide | homatropine | miotic | steroid | antibiotic | antiviral | antifungal | anaesthe | anesthe | ocular pharmacolog
+Paediatric Ophthalmology: paediatric | pediatric | child | congenital | leukocoria | ROP
+* Systemic & Community - Other: systemic

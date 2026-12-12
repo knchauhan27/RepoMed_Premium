@@ -1,0 +1,56 @@
+; Microbiology - sections follow Ananthanarayan & Paniker / Apurba Sastry and NMC MI competencies.
+# General Microbiology <= General Microbiology | Laboratory Diagnosis
+History & Morphology of Bacteria: history | koch | pasteur | lister | leeuwenhoek | morphology | cell wall | capsule | flagella | fimbriae | pili | spore | L.?form | gram stain | acid.?fast stain | ziehl | staining | microscop | biofilm
+Growth, Culture & Identification: growth curve | culture media | media | enriched | selective | anaerob | culture method | biochemical reaction | identification | blood culture | specimen collection | transport media | automation | MALDI | colony
+Bacterial Genetics: plasmid | transformation | transduction | conjugation | transposon | mutation | bacterial genetics | gene transfer | drug resistance | antimicrobial resistance | AMR | beta.?lactamase | ESBL | MRSA | VRE | MIC | antibiotic sensitivity | kirby | susceptibility testing
+Normal Flora & Host-Parasite Relationship: normal flora | microbiota | host.?parasite | virulence | toxin | exotoxin | endotoxin | pathogenesis | invasiveness | adhesin
+Molecular & Rapid Diagnostic Methods: PCR | molecular | nucleic acid | real.?time | GeneXpert | CBNAAT | LAMP | rapid diagnostic | point of care
+* General Microbiology - Other: microbiolog | microorganism | bacteria
+# Sterilisation, Disinfection & Infection Control <= Sterilization, Disinfection & Infection Control | Sterilization
+Sterilisation: sterili[sz] | autoclave | hot air oven | dry heat | moist heat | tyndal | inspissation | radiation | filtration | ethylene oxide | plasma steril | sterilization control | biological indicator
+Disinfection & Antiseptics: disinfect | antiseptic | phenol | alcohol | chlorhexidine | glutaraldehyde | formaldehyde | hypochlorite | halogen | phenol coefficient | rideal | chick martin
+Hospital Infection Control & Biomedical Waste: hospital infection | hospital acquired | nosocomial | HAI | healthcare associated | HICC | infection control | hand hygiene | hand wash | universal precaution | standard precaution | needle stick | NSI | PEP | biomedical waste | BMW | CAUTI | CLABSI | VAP | SSI | surgical site
+* Sterilisation - Other: sterile
+# Immunology <= Immunology
+Immunity & Cells of Immune System: immunity | innate | acquired | active immunity | passive immunity | herd | cells of immune | T cell | B cell | lymphocyte | macrophage | NK cell | dendritic | lymphoid organ | thymus
+Antigens, Antibodies & Complement: antigen | hapten | superantigen | adjuvant | antibod | immunoglobulin | IgG | IgM | IgA | IgE | monoclonal | complement | classical pathway | alternative pathway
+Antigen-Antibody Reactions: antigen.?antibody reaction | precipitation | agglutination | widal | VDRL | coombs | ELISA | immunofluorescence | western blot | RIA | CFT | complement fixation | flocculation | immunochromatograph | neutralisation
+Immune Response & MHC: immune response | humoral | cell.?mediated | CMI | cytokine | interleukin | interferon | MHC | HLA | antigen processing | antigen presentation | tolerance
+Hypersensitivity: hypersensitivity | anaphyla | arthus | serum sickness | type (i|ii|iii|iv|1|2|3|4) | delayed type | tuberculin | mantoux | contact dermatitis | atopy
+Autoimmunity, Immunodeficiency & Transplant Immunology: autoimmun | immunodeficien | SCID | digeorge | bruton | transplant | graft | rejection | tumou?r immunity | immunoprophylaxis | vaccine | vaccination | immunisation | immunization
+* Immunology - Other: immun
+# Systemic Bacteriology <= Bacteriology
+Gram-positive Cocci: staphylococ | streptococ | pneumococ | S\.? aureus | enterococ | MRSA | toxic shock | rheumatic | ASO
+Gram-negative Cocci: neisseria | gonococ | meningococ | gonorrh | moraxella
+Gram-positive Bacilli: elek^2 | schick^2 | corynebacter | diphtheri | bacillus | anthrax | cereus | listeria | clostridi | tetanus | botulism | gas gangrene | perfringens | difficile | actinomyc | nocardia
+Enterobacteriaceae: enterobacter | E\.? coli | escherichia | klebsiella | proteus | shigella | salmonella | typhoid | enteric fever | widal | yersinia | plague
+Vibrio, Pseudomonas & Other Gram-negative Bacilli: vibrio | cholera | pseudomonas | acinetobacter | haemophilus | bordetella | pertussis | brucella | campylobacter | helicobacter | h\.? pylori | legionella | burkholderia | melioid
+Mycobacteria: mycobacter | tubercul | \bTB\b | leprosy | lepra | hansen | M\.? leprae | NTM | atypical mycobacteria | AFB | lowenstein | LJ medium | mantoux | IGRA | BCG
+Spirochaetes: spirochaet | spirochet | treponema | syphilis | VDRL | leptospir | weil | borrelia | lyme
+Rickettsia, Chlamydia & Mycoplasma: rickettsi | scrub typhus | weil.?felix | chlamydia | trachoma | LGV | lymphogranuloma | mycoplasma | ureaplasma | coxiella
+* Bacteriology - Other: bacteri | gram
+# Virology <= Virology
+General Virology: virus structure | general properties of virus | viral replication | cultivation of virus | interferon | bacteriophage | viral morphology | virion | capsid | inclusion bod | cytopathic | prion | oncogenic virus | classification of virus
+DNA Viruses: herpes | HSV | varicella | zoster | CMV | cytomegalo | EBV | epstein | pox | smallpox | adenovirus | papilloma | HPV | parvovirus
+RNA Viruses (Respiratory & Others): influenza | H1N1 | parainfluenza | RSV | measles | mumps | rubella | corona | SARS | COVID | rhinovirus
+Picornaviruses & Enteric Viruses: polio | enterovirus | coxsackie | rotavirus | norovirus | hepatitis a | HAV
+Arboviruses & Rabies: arbo | dengue | chikungunya | japanese encephalitis | KFD | kyasanur | yellow fever | zika | west nile | rabies | negri | rhabdo | hanta | ebola | nipah
+Hepatitis Viruses: hepatitis | HBV | HCV | HDV | HEV | HBsAg | australia antigen
+HIV & AIDS: HIV | AIDS | retrovirus | ART | antiretroviral | CD4 | NACO | opportunistic infection
+* Virology - Other: viral | virus
+# Mycology <= Mycology
+General Mycology: classification of fungi | dimorphic | yeast | mould | mold | KOH | sabouraud | SDA | lab diagnosis of fung | germ tube
+Superficial & Subcutaneous Mycoses: dermatophyt | tinea | ringworm | pityriasis | malassezia | mycetoma | madura | sporotrich | chromoblasto | rhinosporid
+Systemic & Opportunistic Mycoses: candid | aspergill | cryptococ | mucor | zygomycosis | histoplasm | blastomyc | coccidioid | pneumocystis | penicillium | talaromyces | opportunistic fung
+* Mycology - Other: fung | mycos
+# Parasitology <= Parasitology
+Protozoa - Intestinal & Genital: entamoeba | amoeb | giardia | cryptosporid | cyclospora | isospora | balantidium | trichomonas
+Protozoa - Blood & Tissue: plasmodium | malaria | leishmania | kala.?azar | trypanosom | toxoplasm | babesia | naegleria | acanthamoeba | free.?living amoeba
+Cestodes & Trematodes: cestode | taenia | tapeworm | echinococc | hydatid | hymenolepis | diphyllobothrium | cysticerc | trematode | schistosom | fasciola | fluke | clonorchis | paragonimus
+Nematodes: nematode | ascaris | roundworm | hookworm | ancylostom | necator | strongyloid | enterobius | pinworm | trichuris | whipworm | trichinella | filari | wuchereria | brugia | loa loa | onchocerc | dracuncul | guinea worm | larva migrans | toxocara
+Medical Entomology: arthropod | mosquito | entomolog | vector | louse | flea | tick | mite | sandfly
+* Parasitology - Other: parasit | helminth | protozo | ova | stool examination
+# Clinical & Applied Microbiology <= Infection & Infectious Diseases | Organ System Infections | Public Health Microbiology | Miscellaneous
+Infections of Systems (Syndromic Approach): meningitis | encephalitis | pneumonia | respiratory tract infection | URTI | LRTI | urinary tract infection | UTI | diarrh | dysentery | food poisoning | gastroenteritis | sexually transmitted | STI | STD | genital ulcer | urethritis | vaginal discharge | pyrexia of unknown | PUO | fever | septicaemia | sepsis | bacteraemia | endocarditis | wound infection | skin and soft tissue | osteomyelitis | ocular infection | conjunctivitis | congenital infection | TORCH | zoonos | emerging
+Public Health Microbiology: water | milk | air | bacteriological examination | coliform | presumptive | public health | bioterrorism | biosafety | outbreak
+* Clinical Microbiology - Other: infection | case | AETCOM | ethic | clinical

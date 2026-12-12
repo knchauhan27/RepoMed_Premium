@@ -1,0 +1,115 @@
+; Community Medicine (PSM) - topics follow Park's Textbook of Preventive & Social Medicine chapter order.
+# Man & Medicine, Concept of Health & Disease <= Concepts of Health & Preventive Medicine | Man and Medicine
+History of Medicine & Public Health: history | hippocrat | john snow | edward jenner | florence | alma.?ata | bhore | mudaliar | evolution of medicine
+Concept & Determinants of Health: concept of health | definition of health | determinants of health | dimensions? of health | spectrum of health | positive health | wellbeing | well.?being | quality of life | PQLI | HDI | human development index | indicators? of health | health indicator | spiritual health
+Natural History & Levels of Prevention: natural history | iceberg | chemoprophylaxis | disability | impairment | handicap | levels of prevention | primordial | primary prevention | secondary prevention | tertiary prevention | modes of intervention | disability limitation | rehabilitation | health promotion | specific protection | risk factor
+Concept of Disease Causation & Control: notifiable | universal precaution | causation | web of causation | multifactorial | epidemiological triad | agent.{0,10}host | disease control | elimination | eradication | monitoring | surveillance
+* Health & Disease - General: dimension | chemoprophylaxis | disability | handicap | impairment | sullivan | health expectancy | gender | appropriate technology
+# Principles of Epidemiology & Screening <= Epidemiology | Principles of Epidemiology
+Measurements in Epidemiology: rate | ratio | proportion | incidence | prevalence | morbidity | mortality | crude death | standardi[sz]ed | attributable risk | relative risk | odds ratio | DALY | QALY
+Descriptive Epidemiology: descriptive | time distribution | secular trend | cyclic | epidemic | common source | propagated | point source | place distribution | person distribution
+Analytical Studies (Case-control & Cohort): case.?control | cohort | analytical | prospective | retrospective | matching | recall bias | ecological | cross.?sectional
+Experimental Studies & Trials: randomi[sz]ed | RCT | clinical trial | blinding | double blind | experimental | field trial | community trial | phases of (clinical )?trial | placebo
+Association, Causation & Bias: association | causation | causal | bradford hill | confound | bias | spurious
+Investigation of an Epidemic: investigation of (an )?epidemic | outbreak | epidemic investigation
+Screening for Disease: screening | sensitivity | specificity | predictive value | false positive | false negative | lead time | yield | mass screening | multiphasic
+Infectious Disease Epidemiology: transmission | vector | transovarial | infectious disease epidemiology | dynamics of disease transmission | reservoir | carrier | incubation period | serial interval | herd immunity | secondary attack | generation time | quarantine | isolation | notification | disinfection
+* Epidemiology - General: epidemiolog | uses of epidemiology | definition of epidemiology
+# Immunization & Vaccines <= Immunization | Immunisation
+Immunizing Agents & Vaccines: vaccine | vaccination | toxoid | immunoglobulin | antisera | live attenuated | killed vaccine | adjuvant
+National Immunization Schedule & UIP: schedule | universal immunization | UIP | mission indradhanush | intensified | national immunization | EPI | catch.?up | pulse polio
+Cold Chain: cold chain | ILR | deep freezer | vaccine carrier | VVM | vaccine vial monitor | shake test | open vial | cold box | day carrier
+Adverse Events Following Immunization: AEFI | adverse event | adverse effects? following | contraindication(s)? (to|of|for) (vaccination|immuni)
+* Immunization - General: immuni[sz]ation | immunity | immunisation
+# Epidemiology of Communicable Diseases <= Communicable Diseases | HIV/AIDS | Vector & Zoonotic Diseases | Infectious Diseases
+Respiratory Infections: smallpox | chickenpox | varicella | measles | rubella | mumps | influenza | diphtheria | pertussis | whooping | meningococc | ARI | acute respiratory | pneumonia | tuberculosis | \bTB\b | DOTS | NTEP | RNTCP | BCG | covid | SARS | corona
+Intestinal Infections: polio | hepatitis | diarrh | cholera | ORS | oral rehydration | typhoid | enteric fever | food poisoning | amoebiasis | ascariasis | hookworm | dracuncul | guinea worm | worm | helminth | acute flaccid
+Arthropod-borne Infections: malaria | dengue | chikungunya | filaria | lymphatic filariasis | japanese encephalitis | \bJE\b | kala.?azar | leishmania | yellow fever | KFD | kyasanur | zika | anopheles | aedes | culex | API | annual parasite
+Zoonoses: rabies | anti.?rabies | dog bite | animal bite | brucell | leptospir | plague | anthrax | human salmonell | toxoplasm | taeniasis | hydatid | zoono | rickettsia | scrub typhus
+Surface Infections: trachoma | tetanus | leprosy | yaws | STD | STI | sexually transmitted | syphilis | gonorr | HIV | AIDS | ART | PPTCT | NACO | NACP | ICTC | scabies
+Emerging & Re-emerging Infections: emerging | re.?emerging | nipah | ebola | bird flu | avian | swine flu | H1N1 | hospital acquired | nosocomial
+* Communicable Diseases - General: communicable | infectious | infection | epidemiology of
+# Non-Communicable Diseases <= Non-Communicable Diseases | Geriatrics
+Cardiovascular Diseases & Hypertension: coronary | CHD | IHD | hypertension | stroke | rheumatic heart | cardiovascular | CVD
+Cancer: cancer | oral cancer | cervical cancer | breast cancer | malignan | tumou?r | carcinoma
+Diabetes & Obesity: diabet | obesity | overweight | BMI | waist
+Blindness & Visual Impairment: blind | visual impairment | NPCB | cataract | refractive error | vision 2020
+Accidents & Injuries: accident | injur | road traffic | RTA
+Other NCDs: rheumatic fever | NPCDCS | NPCDCS | NCD | lifestyle | tobacco | smoking | alcohol | COTPA | geriatric | elderly | aged | old age
+* NCDs - General: non.?communicable | chronic disease
+# National Health Programmes <= Health Programs | National Health Programmes
+National Health Mission & RCH: NHM | NRHM | NUHM | national health mission | RCH | reproductive and child health | RMNCH | JSY | janani | JSSK | ASHA | LaQshya | PMSMA
+Communicable Disease Programmes: NVBDCP | NLEP | NACP | NTEP | RNTCP | IDSP | integrated disease surveillance | national programme for (the )?control | eradication programme | NPSP
+NCD & Other Programmes: NPCDCS | NPCB | NMHP | national mental health | NPHCE | NPPCD | NTCP | iodine deficiency | NIDDCP | NPCBVI | national programme
+Health Schemes & Policies: ABHA | digital | PCPNDT | PNDT | act\b | anemia mukt | mamta | ayushman | PMJAY | RSBY | national health policy | national population policy | NHP | schemes? | millennium development | MDG | SDG | sustainable development | health for all | universal health coverage
+* National Health Programmes - General: programme | program | mission
+# Demography & Family Planning <= Demography | Family Planning
+Demographic Cycle & Indicators: demograph | census | population pyramid | sex ratio | dependency ratio | growth rate | demographic cycle | demographic transition | literacy | urbani[sz]ation | life expectancy | fertility | GFR | TFR | NRR | GRR | birth rate | CBR
+Contraceptive Methods: contracepti | IUD | IUCD | copper.?T | CuT | oral pill | OCP | condom | barrier | vasectomy | tubectomy | sterili[sz]ation | DMPA | injectable | emergency contracepti | centchroman | chhaya | spacing | terminal method | natural family planning | eligible couple
+Family Planning & MTP: family planning | MTP | medical termination | small family | couple protection | CPR | unmet need | NFHS
+* Demography - General: population | demography
+# Preventive Medicine in Obstetrics, Paediatrics & Geriatrics <= Maternal, Child & Reproductive Health | MCH | Maternal & Child Health
+Antenatal, Intranatal & Postnatal Care: antenatal | ANC | intranatal | postnatal | PNC | high risk pregnan | risk approach | maternal mortality | MMR | maternal death | institutional deliver | anaemia in pregnancy | dai | TBA | birth spacing | pregnan | mother
+Neonatal & Infant Care: neonat | newborn | low birth weight | LBW | IMR | infant mortality | perinatal | PMR | still birth | breast feed | IMNCI | NSSK | home based newborn | kangaroo | SNCU | NBCC | under.?five | U5MR | child mortality | growth chart | growth monitoring
+School Health & Adolescent Health: school health | adolescent | RKSK | juvenile | child labour | child abuse | street children | handicapped child | behavioural problems
+ICDS & Child Welfare: ICDS | anganwadi | integrated child development | child welfare | supplementary nutrition | RBSK
+Geriatrics: geriatric | elderly | old age | aged | ageing | NPHCE
+* MCH - General: maternal | child | MCH | reproductive health | infant
+# Nutrition & Health <= Nutrition
+Nutrients & Dietary Requirements: protein | carbohydrate | fat | fatty acid | vitamin | mineral | iron | iodine | calcium | fluorine | zinc | trace element | nutrient | RDA | dietary requirement | balanced diet | energy requirement | calorie | dietary fibre | NPU | biological value | PER | amino acid score
+Nutritional Problems & Deficiencies: iodine deficiency | deficiency disorder | malnutrition | PEM | protein energy | kwashiorkor | marasmus | xerophthalmia | vitamin a deficiency | anaemia | goitre | IDD | lathyrism | endemic ascites | fluorosis | rickets | beri.?beri | pellagra | obesity | stunting | wasting | SAM
+Nutritional Assessment & Surveillance: assessment of nutritional | nutritional status | anthropometr | MUAC | weight for | nutritional surveillance | diet survey
+Food Hygiene & Food Adulteration: food hygiene | milk | pasteuri[sz] | food adulteration | food fortification | fortif | food toxicant | food poisoning | meat hygiene | FSSA | PFA | toxin
+Nutrition Programmes: nutrition programme | mid.?day meal | special nutrition | ICDS | balwadi | applied nutrition | vitamin a prophylaxis | national nutritional anaemia | POSHAN
+* Nutrition - General: nutrition
+# Medicine & Social Sciences <= Social Sciences | Sociology
+Sociology & Social Factors: sociolog | social class | socio.?economic | kuppuswamy | prasad | family | culture | customs | taboo | social security | social stress | social problem | poverty | caste
+Psychology & Behaviour: psycholog | behaviou?r | attitude | belief | motivation | intelligence | personality | learning | perception | emotion
+Health Economics & Hospital Sociology: health economics | cost.?benefit | cost.?effective | hospital sociology | medical social worker | doctor.?patient
+* Social Sciences - General: acculturation | norms | society
+# Environment & Health <= Environmental Health | Environment
+Water: water | well | chlorin | residual chlorine | horrock | break.?point | purification | slow sand | rapid sand | hardness | waterborne | coliform | bacteriological examination of water | safe water
+Air, Ventilation & Climate: air pollution | air | ventilation | lighting | noise | radiation | heat | thermal comfort | climate | global warming | greenhouse | ozone | smog | indoor
+Housing: housing | overcrowding
+Excreta & Waste Disposal: excreta | sanitary latrine | latrine | sewage | sewer | oxidation pond | septic tank | sullage | refuse | solid waste | composting | incineration | sanitation barrier
+Medical Entomology & Vector Control: mosquito | flies | fly | louse | lice | flea | sandfly | tick | mite | cyclops | rat | rodent | insecticide | DDT | malathion | larvicid | vector control | IRS | entomolog | arthropod
+* Environment - General: environment | sanitation | pollution | humidity | meteorolog | temperature | disposal of (the )?dead | crematori
+# Hospital Waste Management <= Hospital Waste Management | Biomedical Waste
+Biomedical Waste Management: biomedical | bio.?medical | hospital waste | waste management | colour cod | color cod | segregation | sharps | needle
+* Hospital Waste - General: waste
+# Disaster Management <= Disaster Management
+Disaster Management & Triage: disaster | triage | earthquake | flood | cyclone | tsunami | mass casualty | preparedness | mitigation | bhopal
+* Disaster - General: emergency
+# Occupational Health <= Occupational Health
+Occupational Hazards & Diseases: hazard | pneumoconios | silicosis | asbestosis | anthracosis | byssinosis | bagassosis | farmer'?s lung | lead poisoning | plumbism | occupational cancer | occupational dermatitis | radiation hazard | noise induced
+Prevention & Ergonomics: ergonomic | pre.?placement | periodic examination | medical examination of worker | engineering measures | prevention of occupational
+Social Security & Legislation: ESI | employee'?s state insurance | factories act | workmen | compensation | sickness absenteeism | social security | legislation
+* Occupational Health - General: occupational | industrial | worker
+# Genetics & Health <= Genetics
+Genetics & Genetic Disorders: Rh | erythroblastosis | klinefelter | turner | gene | genetic | chromosom | down syndrome | mendelian | inheritance | karyotyp | eugenics | euthenics | counselling | consanguin | sickle | thalassemia
+* Genetics - General: heredit
+# Mental Health <= Mental Health
+Mental Health & Disorders: mental health | mental illness | psychiatric | alcohol | drug abuse | drug dependence | addiction | suicide | stress | NMHP | DMHP | substance
+* Mental Health - General: mental
+# Health Information & Biostatistics <= Biostatistics | Health Information
+Sources of Health Information: sources of health information | census | registration of births | vital statistics | SRS | sample registration | notification | hospital records | health information system | HMIS | NFHS
+Data Presentation: presentation of data | tabulation | histogram | frequency polygon | bar (chart|diagram) | pie (chart|diagram) | line diagram | scatter | pictogram | ogive | graph | chart
+Measures of Central Tendency & Dispersion: mean | median | mode | central tendency | dispersion | standard deviation | range | variance | coefficient of variation | percentile | quartile
+Normal Distribution & Sampling: normal (curve|distribution) | sampling | sample size | random sampl | stratified | systematic sampl | cluster sampl | probability
+Tests of Significance: test of significance | tests of significance | chi.?square | t.?test | p.?value | null hypothesis | type (i|1|ii|2) error | standard error | confidence interval | correlation | regression | ANOVA
+* Biostatistics - General: statistic | data
+# Communication for Health Education <= Health Education | Communication
+Communication & Health Education: communication | health education | IEC | BCC | behaviour change | counsel | audio.?visual | group discussion | panel discussion | symposium | workshop | role play | demonstration | lecture | mass media | barriers of communication
+* Health Education - General: education
+# Health Planning & Management <= Health Planning | Hospital Administration | Health Management
+Health Planning & Committees: health planning | planning cycle | five year plan | committee | bhore | mudaliar | kartar | srivastava | shrivastava | NITI | planning commission
+Management Techniques: management technique | PERT | CPM | network analysis | cost.?benefit | cost.?effective | input.?output | system analysis | MBO | PPBS | work sampling | SWOT | decision making
+Hospital Administration: hospital administration | hospital | quality | accreditation | NABH | audit | medical record
+* Health Planning - General: planning | management | administration
+# Health Care of the Community <= Health Care Delivery | Health Care of the Community
+Health Care Delivery System: primary health care | primary health cent | PHC | appropriate technology | CHC | sub.?centre | subcentre | health and wellness | HWC | first referral | FRU | district hospital | levels of health care | referral | IPHS | village health | VHSNC
+Health Workers & Voluntary Agencies: ASHA | anganwadi worker | ANM | MPW | health worker | village health guide | voluntary | NGO | indian red cross | AYUSH | private sector | indigenous
+* Health Care - General: health care | health system | delivery
+# International Health <= International Health
+International Health Agencies: WHO | UNICEF | world health | international health | international health regulations | UNDP | FAO | ILO | world bank | rockefeller | CARE | USAID | red cross
+* International Health - General: international

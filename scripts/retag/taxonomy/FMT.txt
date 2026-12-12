@@ -1,0 +1,44 @@
+; Forensic Medicine & Toxicology - chapter order follows Reddy / Narayan Reddy and NMC FM competencies.
+# Legal Procedures & Medical Jurisprudence <= Medical Jurisprudence | Legal Procedures | Forensic Psychiatry and Jurisprudence
+Legal Procedures & Courts: inquest | court | summons | conduct money | subpoena | evidence | witness | expert witness | oath | dying declaration | dying deposition | perjury | cognizable | IPC | CrPC | BNS | BNSS | BSA | section | police | magistrate | punishment | offence
+Medical Ethics & Law: ethic | medical council | NMC | MCI | state medical council | code of conduct | professional misconduct | infamous conduct | privileged communication | professional secrecy | red cross | declaration of (geneva|helsinki|oslo|tokyo|sydney) | AETCOM
+Consent, Negligence & Medical Malpractice: consent | negligence | malpractice | res ipsa | contributory negligence | vicarious | therapeutic privilege | medical indemnity | consumer protection | COPRA | CPA | euthanasia | organ transplant | THOA | transplantation of human organs
+Laws Related to Medical Practice: MTP act | PCPNDT | PNDT | NDPS | mental healthcare act | human organ | ART act | surrogacy | POCSO | PWDV | domestic violence | bio.?medical waste rules | clinical establishment
+* Jurisprudence - Other: legal | law | jurisprudence | medicolegal | medico.?legal
+# Identification <= Identification | Forensic Anthropology
+Identification of the Living & Dead: identification | identity | age estimation | age determination | ossification | epiphyseal union | teeth | dental | dentition | gustafson | sex determination | race | stature | dactylography | fingerprint | poroscopy | DNA fingerprint | tattoo | scar | anthropometry | bertillon | superimposition | forensic odontology | mixed dentition | skull | pelvis
+* Identification - Other: bone | skeleton
+# Forensic Thanatology <= Forensic Pathology | forensic pathology | Thanatology
+Death & Its Causes: death | brain death | somatic death | molecular death | sudden death | mode of death | cause of death | manner of death | suspended animation
+Postmortem Changes & Time Since Death: postmortem change | post.?mortem change | algor mortis | livor mortis | rigor mortis | hypostasis | postmortem lividity | cadaveric spasm | heat stiffening | cold stiffening | decomposition | putrefaction | adipocere | mummification | maceration | time since death | entomology | marbling | cooling of body
+Autopsy: autopsy | post.?mortem examination | medicolegal autopsy | exhumation | obscure autopsy | negative autopsy | psychological autopsy | virtopsy | preservation of viscera | viscera | embalming
+* Thanatology - Other: postmortem | post.?mortem | dead body | corpse
+# Forensic Traumatology <= Forensic Traumatology | Traumatology | Injuries
+Mechanical Injuries: abrasion | contusion | bruise | laceration | incised | stab | chop | defence wound | defense wound | fabricated | hesitation cut | tentative | injury | injuries | wound
+Regional Injuries: head injur | skull fracture | intracranial | extradural | subdural | subarachnoid | coup | contrecoup | spinal injur | whiplash | chest injur | abdominal injur | fracture
+Firearm & Explosive Injuries: firearm | gunshot | bullet | rifl | shotgun | entry wound | exit wound | tattooing | blackening | smudging | blast | explosive | bomb
+Thermal, Electrical & Other Injuries: burn | scald | heat stroke | hypothermia | frostbite | lightning | electric | electrocution | joule burn | radiation injur | road traffic | RTA | railway | bumper | transportation | fall from height
+Medicolegal Aspects of Injuries: grievous hurt | hurt | dangerous weapon | simple injury | medicolegal aspects | injury report | wound certificate | homicide | suicide | accident | dowry death
+* Traumatology - Other: trauma | violence
+# Asphyxial Deaths
+Hanging, Strangulation & Suffocation: asphyxi | hanging | ligature | strangulation | throttling | garrotting | mugging | smothering | gagging | choking | suffocation | traumatic asphyxia | autoerotic | lynching | bansdola
+Drowning: drowning | diatom | washerwoman | cutis anserina | froth | wet drowning | dry drowning
+* Asphyxia - Other: asphyx
+# Sexual Jurisprudence & Infanticide <= Sexual Jurisprudence
+Virginity, Pregnancy & Delivery: virgin | hymen | pregnan | delivery | signs of pregnancy | superfecundation | superfoetation | legitimacy | paternity | artificial insemination | surrogacy
+Sexual Offences: rape | sexual assault | sexual offence | sodomy | unnatural sexual | incest | POCSO | perversion | paraphilia | sadism | masochism | fetishism | necrophilia | voyeur | exhibitionism | lesbianism | bestiality
+Impotence & Sterility: impotence | sterility | frigidity | quoad hanc
+Abortion, Infanticide & Child Abuse: abortion | MTP | criminal abortion | infanticide | live birth | still birth | still born | dead born | hydrostatic test | battered baby | child abuse | sudden infant | SIDS | foeticide
+* Sexual Jurisprudence - Other: sexual | sex
+# Forensic Psychiatry <= Psychiatry
+Forensic Psychiatry: insanity | insane | mental illness | lucid interval | delusion | hallucination | illusion | McNaghten | M.?naghten | durham | testamentary capacity | civil responsibility | criminal responsibility | restraint | malingering | feigned | true insanity | mental healthcare act | psychopath | somnambulism | hypnotism | drunkenness | intoxication
+* Forensic Psychiatry - Other: psychiatr | mental
+# Forensic Science & Laboratory Methods <= Forensic Science
+Blood, Stains & Trace Evidence: blood stain | seminal stain | semen | saliva | hair | fibre | trace evidence | Locard | precipitin | benzidine | Takayama | Teichmann | florence | barberio | acid phosphatase | DNA profiling | polygraph | lie detector | narco.?analysis | brain mapping | forensic science laboratory | FSL
+* Forensic Science - Other: forensic
+# General Toxicology <= Toxicology
+General Toxicology & Management of Poisoning: poison | toxicology | general toxicology | classification of poison | diagnosis of poisoning | management of poisoning | gastric lavage | stomach wash | antidote | universal antidote | activated charcoal | emesis | duties of (a )?doctor in (case of )?poisoning | chelation
+Corrosives & Irritants: corrosive | sulphuric acid | vitriol | nitric acid | hydrochloric acid | carbolic | phenol | oxalic | alkali | inorganic irritant | phosphorus | arsenic | lead | mercury | copper | thallium | organic irritant | abrus | ricinus | castor | croton | semecarpus | marking nut | calotropis | capsicum | snake | viper | cobra | krait | antivenom | scorpion | insect bite | cantharides | mechanical irritant
+Neurotoxic & Cardiac Poisons: opium | morphine | barbiturate | alcohol | ethanol | methanol | ethylene glycol | dhatura | datura | cannabis | cocaine | strychnine | nux vomica | kerosene | organophosphate | OP compound | carbamate | aluminium phosphide | celphos | zinc phosphide | paraquat | organochlorine | digitalis | oleander | cerbera | aconite | nicotine | hydrocyanic | cyanide | carbon monoxide | asphyxiant | sedative | hypnotic | snake bite | benzodiazepine
+Drugs of Abuse & Food Poisoning: drug abuse | drug dependence | NDPS | food poisoning | mushroom | argemone | lathyrus | ergot | botulism | aflatoxin | date rape
+* Toxicology - Other: toxic | toxin

@@ -1,0 +1,62 @@
+; Biochemistry - chapter order follows Vasudevan / Satyanarayana and NMC BI competencies.
+# Cell, Biomolecules & Enzymes <= General & Molecular Biochemistry | Enzymology & Bioenergetics | Laboratory Techniques
+Cell & Subcellular Organelles: cell membrane | organelle | mitochondri | lysosom | peroxisom | golgi | endoplasmic | membrane transport | fluid mosaic | marker enzyme
+Enzymes: enzyme | isoenzyme | isozyme | coenzyme | cofactor | km | michaelis | lineweaver | inhibition | allosteric | zymogen | ribozyme | active site | enzyme kinetics | catalys
+Clinical Enzymology: clinical enzymology | diagnostic enzyme | serum enzyme | CK.?MB | LDH | AST | ALT | ALP | amylase | lipase | troponin | myocardial infarction
+Bioenergetics & Biological Oxidation: bioenergetic | high energy | ATP | electron transport | ETC | respiratory chain | oxidative phosphorylation | uncoupler | chemiosmotic | redox | free energy | shuttle
+Laboratory Techniques: chromatography | electrophoresis | ELISA | RIA | spectrophotomet | colorimet | centrifug | PCR | blotting | quality control | automation | flame photomet | laboratory technique
+* General Biochemistry - Other: biochemistry | biomolecule | pH | buffer
+# Carbohydrates & Their Metabolism <= Carbohydrate & Metabolism | Carbohydrates
+Chemistry of Carbohydrates: classification of carbohydrate | monosaccharide | disaccharide | polysaccharide | mucopolysaccharide | glycosaminoglycan | GAG | epimer | anomer | isomer | reducing sugar | glycogen structure | starch | cellulose | dietary fib(re|er) | lactose | sucrose
+Glycolysis & TCA Cycle: glycolysis | pyruvate | TCA | citric acid cycle | krebs | lactate | cori cycle | rapoport | PDH
+Gluconeogenesis & Glycogen Metabolism: gluconeogenesis | glycogen | glycogenesis | glycogenolysis | glycogen storage | von gierke | pompe | mcardle
+HMP Shunt & Minor Pathways: HMP | pentose phosphate | G6PD | uronic acid | galactos | fructos | polyol | sorbitol | essential pentosuria
+Regulation of Blood Glucose & Diabetes: blood glucose | blood sugar | diabetes | insulin | glucagon | hypoglyc | hyperglyc | GTT | glucose tolerance | HbA1c | glycated | ketoacidosis
+* Carbohydrates - Other: carbohydrate | glucose | sugar
+# Lipids & Their Metabolism <= Lipids & Metabolism | Lipids
+Chemistry of Lipids: classification of lipid | fatty acid | essential fatty acid | PUFA | trans fat | phospholipid | sphingolipid | glycolipid | prostaglandin | eicosanoid | lecithin | cholesterol structure | rancidity | iodine number | saponification
+Fatty Acid Oxidation & Synthesis: beta.?oxidation | β.?oxidation | carnitine | fatty acid synthesis | fatty acid synthase | omega oxidation | alpha oxidation | refsum | zellweger
+Ketone Bodies: ketone | ketosis | ketogenesis | ketolysis | ketoacidosis
+Cholesterol & Lipoproteins: lipid profile | cholesterol | lipoprotein | LDL | HDL | VLDL | chylomicron | apolipoprotein | hyperlipid | dyslipid | atherosclerosis | statin | familial hypercholesterol | bile acid
+Fatty Liver & Lipid Storage Disorders: fatty liver | lipotropic | lipid storage | gaucher | niemann | tay.?sachs | sphingolipidos | adipose | obesity | leptin
+* Lipids - Other: lipid | fat
+# Proteins & Amino Acids <= Proteins & Metabolism | Proteins | Plasma Proteins
+Chemistry of Amino Acids & Proteins: amino acid classification | essential amino acid | structure of protein | primary structure | secondary structure | tertiary | quaternary | denaturation | peptide bond | collagen | elastin | isoelectric | biologically important peptide | glutathione
+Plasma Proteins: plasma protein | albumin | globulin | A/G ratio | acute phase | transferrin | ceruloplasmin | haptoglobin | electrophoresis of serum | immunoglobulin | myeloma | bence
+Amino Acid Metabolism & Urea Cycle: transamination | deamination | urea cycle | ammonia | hyperammon | glutamine | creatine | one carbon | glycine | phenylalanine | tyrosine | tryptophan | methionine | homocyst | melanin | catecholamine | serotonin | nitric oxide | polyamine
+Inborn Errors of Amino Acid Metabolism: inborn error | phenylketonuria | PKU | alkaptonuria | albinism | maple syrup | homocystinuria | cystinuria | hartnup | tyrosinemia
+* Proteins - Other: protein | amino acid
+# Nucleotides & Molecular Biology <= Nucleotides & Metabolism | Molecular Biology
+Nucleotide Metabolism: nucleotide | purine | pyrimidine | uric acid | gout | lesch.?nyhan | orotic | salvage | de novo synthesis | ADA deficiency
+DNA Structure & Replication: DNA | replication | watson | double helix | nucleosome | chromatin | telomer | DNA repair | mutation | xeroderma
+Transcription & Translation: transcription | RNA | mRNA | tRNA | rRNA | post.?transcription | splicing | translation | genetic code | codon | protein synthesis | post.?translation | operon | lac operon | gene expression | regulation of gene
+Recombinant DNA Technology & Genetics: recombinant | gene therapy | cloning | vector | restriction endonuclease | PCR | blotting | DNA fingerprint | microarray | CRISPR | genomics | human genome | karyotyp | oncogene | tumou?r suppressor | cancer | apoptosis | cell cycle | p53
+* Molecular Biology - Other: molecular | gene | genetic
+# Vitamins & Nutrition <= Vitamins & Nutrition | Nutrition | Vitamins
+Fat-soluble Vitamins: vitamin a | retinol | rhodopsin | night blindness | vitamin d | calcitriol | rickets | osteomalacia | vitamin e | tocopherol | vitamin k | gamma.?carboxyl
+Water-soluble Vitamins: vitamin b | thiamine | riboflavin | niacin | pellagra | pyridoxine | biotin | pantothenic | folic acid | folate | cobalamin | B12 | pernicious | vitamin c | ascorbic | scurvy | beri.?beri | wernicke
+Nutrition & Energy Metabolism: nutrition | BMR | basal metabolic | SDA | specific dynamic | balanced diet | dietary | calorie | protein energy malnutrition | PEM | kwashiorkor | marasmus | glycemic index | NPU | biological value | protein quality | obesity | starvation | well fed
+* Vitamins & Nutrition - Other: vitamin | diet
+# Minerals, Water & Acid-Base Balance <= Minerals, Electrolyte & Acid-Base Balance | Minerals
+Minerals & Trace Elements: calcium | phosphorus | iron | copper | wilson | menkes | zinc | iodine | selenium | fluorine | magnesium | manganese | trace element | haemochromatosis | hemochromatosis | ferritin
+Water & Electrolyte Balance: water balance | electrolyte | sodium | potassium | chloride | dehydration | ORS | osmolality | hyponatr | hyperkal
+Acid-Base Balance: acid.?base | acidosis | alkalosis | buffer | pH | anion gap | henderson | bicarbonate | ABG | blood gas
+* Minerals - Other: mineral
+# Haemoglobin, Heme & Blood <= Hemoglobin, Heme & Blood Biochemistry
+Heme Synthesis & Porphyrias: heme synthesis | haem synthesis | porphyri | ALA synthase | lead poisoning
+Haemoglobin & Haemoglobinopathies: haemoglobin | hemoglobin | HbA | HbF | HbS | sickle | thalass | oxygen dissociation | methaemoglobin | methemoglobin | carboxyhaemoglobin | 2,3.?BPG | 2,3.?DPG | myoglobin
+Heme Catabolism & Jaundice: bilirubin | jaundice | heme catabolism | haem degradation | van den bergh | crigler | gilbert | dubin | rotor | hyperbilirubinemia
+* Blood Biochemistry - Other: blood | erythrocyte
+# Organ Function Tests & Clinical Biochemistry <= Clinical & Applied Biochemistry | Liver & Detoxification | Gastrointestinal System
+Liver Function Tests: liver function | LFT | hepatic function | serum bilirubin | prothrombin
+Kidney Function Tests: kidney function | renal function | KFT | RFT | creatinine | urea clearance | GFR | proteinuria | microalbuminuria | urine analysis
+Thyroid, Adrenal & Other Function Tests: thyroid function | TFT | adrenal function | gastric function | pancreatic function | function test
+Detoxification & Xenobiotics: detoxification | xenobiotic | cytochrome P450 | conjugation | biotransformation | free radical | antioxidant | reactive oxygen
+Digestion & Absorption: digestion | absorption | malabsorption | lactose intolerance | gastric juice | pancreatic juice
+Tumour Markers & Cancer Biochemistry: tumou?r marker | AFP | CEA | PSA | CA.?125 | hCG
+* Clinical Biochemistry - Other: clinical | case | applied | laboratory
+# Hormones, Immunology & Miscellaneous <= Endocrinology | Immunology & Defense | Pharmacology | Toxicology | Miscellaneous
+Hormones & Signal Transduction: hormone | receptor | second messenger | cAMP | G.?protein | signal transduction | insulin receptor | thyroid hormone | steroid hormone
+Immunology: immun | antibod | antigen | immunoglobulin | complement | MHC | HLA | vaccine | AIDS | HIV
+Metabolic Integration: integration of metabolism | fed state | fasting | starvation | well fed | metabolic adaptation
+* Miscellaneous Biochemistry - Other: drug | pharmac | toxic | AETCOM | ethic

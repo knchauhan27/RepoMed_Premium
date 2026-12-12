@@ -1,0 +1,89 @@
+; Pathology - chapter order follows Robbins / Harsh Mohan and NMC PA competencies.
+# General Pathology: Cell Injury & Adaptation <= General Pathology
+Cell Injury, Necrosis & Apoptosis: cell injury | reversible injury | irreversible | necrosis | apoptosis | free radical | reperfusion | autolysis | gangrene | fatty change | steatosis | hyaline | intracellular accumulation | pigment | lipofuscin | melanin | calcification | dystrophic | metastatic calcification
+Cellular Adaptations: adaptation | hypertrophy | hyperplasia | atrophy | metaplasia | dysplasia
+Amyloidosis: amyloid
+* Cell Injury - Other: ageing | aging | cell
+# General Pathology: Inflammation & Repair <= Inflammation
+Acute Inflammation: acute inflammation | inflammation | vascular events | cellular events | chemotaxis | phagocytosis | chemical mediators | mediators of inflammation | cytokine | complement | leukocyte | margination | pavementing | diapedesis
+Chronic & Granulomatous Inflammation: chronic inflammation | granuloma | granulomatous | giant cell | epithelioid | tuberculosis | sarcoid | leprosy | syphilis
+Healing & Repair: healing | repair | regeneration | wound | granulation tissue | fracture healing | keloid | scar
+* Inflammation - Other: inflammat
+# General Pathology: Haemodynamic Disorders <= Hemodynamic Disorders | Haemodynamics
+Oedema, Hyperaemia & Haemorrhage: oedema | edema | hyperaemia | congestion | nutmeg liver | CVC | chronic venous congestion | haemorrhage | hemorrhage
+Thrombosis, Embolism & Infarction: thromb | embol | infarct | virchow | DIC | disseminated intravascular
+Shock: shock
+* Haemodynamics - Other: haemodynamic | hemodynamic
+# General Pathology: Immunopathology & Genetics <= Immunology | Immunopathology
+Hypersensitivity & Autoimmunity: hypersensitivity | anaphyla | autoimmun | SLE | lupus | rheumatoid | scleroderma | sjogren | transplant | rejection | graft | HLA | MHC
+Immunodeficiency & AIDS: immunodeficien | HIV | AIDS | SCID | digeorge | bruton
+Genetic & Paediatric Disorders: genetic | chromosom | down syndrome | turner | klinefelter | mendelian | lysosomal storage | gaucher | niemann | glycogen storage | cystic fibrosis | marfan | ehlers | karyotyp | paediatric tumou?r | pediatric tumou?r | neuroblastoma | wilms | retinoblastoma | birth injur
+Environmental & Nutritional Pathology: environmental | nutritional | smoking | alcohol | radiation | obesity | vitamin | kwashiorkor | marasmus | occupational
+* Immunopathology - Other: immun
+# General Pathology: Neoplasia <= Neoplasia | Oncology
+Nomenclature & Characteristics of Tumours: neoplas | benign | malignant | tumou?r | nomenclature | differentiation | anaplasia | metastas | spread | invasion
+Carcinogenesis & Molecular Basis: carcinogen | oncogene | proto.?oncogene | tumou?r suppressor | p53 | RB gene | oncovirus | oncogenic virus | HPV | EBV | hallmarks | two.?hit | knudson
+Tumour Immunity, Grading & Diagnosis: grading | staging | TNM | tumou?r marker | paraneoplastic | cachexia | tumou?r immunity | laboratory diagnosis of cancer | FNAC | biopsy
+* Neoplasia - Other: cancer | carcinoma | sarcoma
+# Infectious Diseases <= Infectious Disease
+Infectious Diseases Pathology: tuberculosis | leprosy | syphilis | typhoid | malaria | fungal | rhinosporidiosis | mycetoma | actinomycosis | infection | infectious
+* Infectious Diseases - Other: infect
+# Haematology: Red Cell Disorders <= Hematology & Lymphoreticular System | Hematology
+Anaemias - General & Nutritional: anaemia | anemia | iron deficiency | microcytic | megaloblastic | macrocytic | pernicious | B12 | folate | sideroblastic
+Haemolytic Anaemias: haemoly | hemoly | spherocytosis | G6PD | sickle | thalass | autoimmune haemolytic | PNH | coombs | erythroblastosis
+Aplastic Anaemia & Marrow Failure: aplastic | pancytopenia | bone marrow failure | myelophthisic
+Polycythaemia: polycythaemia | polycythemia | erythrocytosis
+* Red Cell Disorders - Other: RBC | red cell | haemoglobin | hemoglobin | reticulocyte
+# Haematology: White Cell & Lymphoid Disorders
+Leukaemias: leuk(a)?emia | leukaemoid | leukemoid | ALL | AML | CML | CLL | philadelphia | myelodysplas | MDS | blast
+Lymphomas: lymphoma | hodgkin | reed.?sternberg | non.?hodgkin | burkitt
+Plasma Cell Disorders: myeloma | plasma cell | bence jones | waldenstrom | M.?band
+Myeloproliferative Disorders: myeloproliferative | myelofibrosis | essential thrombocyth
+Benign WBC Disorders & Lymph Nodes: leucocytosis | leukocytosis | leucopenia | neutropenia | agranulocytosis | eosinophilia | lymphadenitis | lymph node | infectious mononucleosis | spleen | splenomegaly
+* White Cell Disorders - Other: WBC | white cell
+# Haematology: Haemostasis & Transfusion
+Bleeding & Platelet Disorders: bleeding disorder | platelet | thrombocytopenia | ITP | purpura | haemophilia | hemophilia | von willebrand | coagulation | clotting factor | bleeding time | PT | APTT | INR
+Blood Banking & Transfusion: blood bank | transfusion | blood group | ABO | Rh | cross.?match | component therapy | FFP | cryoprecipitate | donor | coombs
+* Haemostasis - Other: haemostasis | hemostasis
+# Systemic Pathology: Cardiovascular System <= Cardiovascular System
+Blood Vessels & Atherosclerosis: atheroscler | atheroma | arteriosclerosis | aneurysm | vasculitis | polyarteritis | buerger | takayasu | hypertension | varicose | vascular tumou?r | haemangioma
+Ischaemic Heart Disease: ischaemic heart | ischemic heart | IHD | myocardial infarction | MI | angina | sudden cardiac death
+Rheumatic & Valvular Heart Disease: rheumatic | aschoff | valvular | mitral | aortic stenosis | endocarditis | vegetation
+Cardiomyopathy, Pericardial & Congenital Heart Disease: cardiomyopathy | myocarditis | pericard | congenital heart | ASD | VSD | PDA | tetralogy | heart failure | cardiac tumou?r | myxoma
+* CVS - Other: heart | cardiac
+# Systemic Pathology: Respiratory System <= Respiratory System
+Obstructive & Restrictive Lung Disease: COPD | emphysema | chronic bronchitis | asthma | bronchiectasis | interstitial | pneumoconios | silicosis | asbestosis | sarcoid | ARDS | atelectasis
+Pulmonary Infections: pneumonia | lobar | bronchopneumonia | lung abscess | tuberculosis | ghon | primary complex
+Lung Tumours: lung (cancer|carcinoma|tumou?r) | bronchogenic | small cell | carcinoid | mesothelioma | pleura
+* Respiratory - Other: lung | pulmonary
+# Systemic Pathology: Gastrointestinal & Hepatobiliary System <= Gastrointestinal System | Hepatobiliary System
+Oral Cavity, Oesophagus & Stomach: oral | salivary | pleomorphic adenoma | warthin | oesophag | esophag | barrett | stomach | gastric | peptic ulcer | gastritis | h.?pylori
+Intestine & Appendix: intestin | colon | colorectal | polyp | crohn | ulcerative colitis | inflammatory bowel | IBD | malabsorption | celiac | coeliac | appendi | carcinoid | typhoid ulcer | tuberculous ulcer
+Liver Pathology: liver | hepat | cirrhosis | jaundice | alcoholic liver | portal hypertension | HCC | hepatocellular | wilson | haemochromatosis
+Gall Bladder & Pancreas: gall bladder | gallstone | cholecyst | cholelith | pancrea
+* GI & Hepatobiliary - Other: gastrointestinal | GIT
+# Systemic Pathology: Renal & Urinary System <= Renal System
+Glomerular Diseases: glomerul | nephrotic | nephritic | minimal change | membranous | IgA | crescent | post.?streptococcal
+Tubular, Interstitial & Vascular Diseases: tubul | ATN | acute tubular | pyelonephritis | interstitial nephritis | renal failure | acute kidney | chronic kidney | CKD | nephrosclerosis | polycystic | renal stone | urolithiasis | hydronephrosis
+Renal & Urinary Tumours: renal cell | RCC | wilms | urothelial | transitional cell | bladder (cancer|carcinoma|tumou?r)
+Urinalysis & Kidney Function: urine | urinalysis | casts | proteinuria | renal function
+* Renal - Other: kidney | renal
+# Systemic Pathology: Reproductive System & Breast <= Reproductive System | Breast Pathology
+Male Genital Tract: testis | testicular | seminoma | prostate | BPH | penis | scrotum | germ cell tumou?r
+Female Genital Tract: cervix | cervical | CIN | pap smear | uterus | endometri | leiomyoma | fibroid | ovary | ovarian | dermoid | teratoma | krukenberg | hydatidiform | mole | choriocarcinoma | placenta | vulva
+Breast: breast | fibroadenoma | phyllodes | mammary | gynaecomastia
+* Reproductive - Other: genital | reproductive
+# Systemic Pathology: Endocrine System <= Endocrine System
+Thyroid & Parathyroid: thyroid | goitre | goiter | hashimoto | graves | papillary | follicular | medullary | parathyroid
+Diabetes, Adrenal & Pituitary: diabet | adrenal | pheochromocytoma | cushing | addison | pituitary | MEN | multiple endocrine
+* Endocrine - Other: endocrin
+# Systemic Pathology: Musculoskeletal, Skin & CNS <= Musculoskeletal System | Nervous System | Dermatology
+Bone & Soft Tissue: bone | osteo | osteomyelitis | osteosarcoma | ewing | giant cell tumou?r | chondro | paget | rickets | soft tissue | lipoma | liposarcoma | rhabdo | gout | arthritis | muscular dystrophy
+Central Nervous System: brain | CNS | meningitis | encephalitis | CSF | glioma | astrocytoma | meningioma | glioblastoma | hydrocephalus | cerebral | alzheimer | demyelinat | multiple sclerosis
+Skin: skin | melanoma | naevus | nevus | squamous cell carcinoma | basal cell | psoriasis | pemphigus | wart
+* Musculoskeletal, Skin & CNS - Other: musculoskeletal | eye | retinoblastoma
+# Clinical Pathology & Laboratory Techniques <= Laboratory & Diagnostic Pathology | Miscellaneous | Clinical Pathology
+Body Fluids & Urine Examination: CSF examination | body fluid | semen analysis | urine examination | sputum | pleural fluid | ascitic fluid | exudate | transudate | stool
+Haematology Techniques: anticoagulant | EDTA | ESR | PCV | haematocrit | peripheral smear | blood smear | bone marrow aspirat | bone marrow biopsy | reticulocyte count | haemoglobin estimation | cell counter | stain
+Histopathology & Cytology Techniques: fixation | fixative | formalin | frozen section | tissue processing | special stain | PAS | immunohisto | IHC | cytology | FNAC | exfoliative | pap stain | autopsy | museum | electron microscop | flow cytometry | quality
+* Clinical Pathology - Other: laboratory | lab | technique | AETCOM | ethic

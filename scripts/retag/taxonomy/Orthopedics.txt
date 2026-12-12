@@ -1,0 +1,34 @@
+; Orthopaedics - chapter order follows Maheshwari / Apley and NMC OR competencies. Questions move here from General Surgery.
+# Fractures - General Principles
+Fracture Healing & Classification: fracture healing | healing of fracture | classification of fracture | types of fracture | pathological fracture | stress fracture | open fracture | compound fracture | gustilo
+Complications of Fractures: malunion | non.?union | delayed union | compartment syndrome | volkmann | fat embolism | sudeck | CRPS | myositis ossificans | avascular necrosis | AVN | crush syndrome
+Management of Fractures & Polytrauma: traction | plaster | POP | cast | splint | internal fixation | external fixation | ORIF | intramedullary | K.?wire | bone graft | polytrauma | ATLS | damage control | first aid in fracture | immobili[sz]ation
+* Fractures - General: fracture | bone injury
+# Injuries of Upper Limb
+Shoulder, Arm & Elbow Injuries: dislocation of (the )?(elbow|shoulder) | clavicle | dislocation of shoulder | shoulder dislocation | bankart | hill.?sachs | humerus | supracondylar | lateral condyle | elbow dislocation | monteggia | olecranon | side swipe
+Forearm, Wrist & Hand Injuries: forearm | galeazzi | colles | smith'?s fracture | barton | scaphoid | radius | ulna | metacarpal | bennett | mallet finger | boxer'?s | wrist
+* Upper Limb Injuries - Other: upper limb
+# Injuries of Lower Limb, Pelvis & Spine
+Pelvis & Hip Injuries: pelvic fracture | pelvis fracture | acetabul | hip dislocation | dislocation of hip | neck of femur | femoral neck | intertrochanteric | trochanter
+Thigh, Knee & Leg Injuries: shaft of femur | femur fracture | patella | menisc | cruciate | ACL | PCL | knee injur | tibia | fibula | tibial plateau
+Ankle & Foot Injuries: ankle | pott'?s fracture | calcaneus | talus | metatarsal | lisfranc
+Spinal Injuries: spinal injur | spine injur | vertebral fracture | cervical spine | paraplegia | quadriplegia | spinal cord injur | burst fracture | chance fracture | hangman | jefferson
+* Lower Limb Injuries - Other: lower limb
+# Peripheral Nerve Injuries
+Nerve Injuries: nerve injur | brachial plexus | erb | klumpke | radial nerve | wrist drop | ulnar nerve | claw hand | median nerve | ape thumb | sciatic | common peroneal | foot drop | neurapraxia | axonotmesis | neurotmesis | seddon | tinel | nerve repair | tendon transfer
+* Nerve Injuries - Other: nerve palsy
+# Infections of Bones & Joints
+Osteomyelitis & Septic Arthritis: osteomyelitis | sequestrum | involucrum | brodie | septic arthritis | pyogenic arthritis | garre
+Tuberculosis of Bones & Joints: tuberculosis of (the )?(spine|hip|knee|bone|joint) | pott'?s (disease|spine|paraplegia) | caries spine | spinal tuberculosis | TB spine | TB hip | cold abscess
+* Bone Infection - Other: bone infection
+# Bone Tumours & Metabolic Bone Disease
+Bone Tumours: bone tumou?r | osteosarcoma | ewing | giant cell tumou?r | osteoclastoma | osteochondroma | exostosis | enchondroma | chondrosarcoma | multiple myeloma | bone cyst | aneurysmal bone cyst | osteoid osteoma | metastatic bone
+Metabolic Bone Disease: osteoporosis | rickets | osteomalacia | paget | hyperparathyroidism | renal osteodystrophy | scurvy | osteogenesis imperfecta | achondroplasia
+* Tumours - Other: bone lesion
+# Joint, Spine & Regional Disorders
+Arthritis & Degenerative Disorders: osteoarthritis | rheumatoid arthritis | ankylosing spondylitis | gout | hemophilic arthropathy | arthroplasty | joint replacement | total hip | total knee
+Spine Disorders: low back(ache| pain) | backache | prolapsed (intervertebral )?disc | PIVD | disc prolapse | sciatica | spondylosis | spondylolisthesis | spinal stenosis | scoliosis | kyphosis
+Regional Conditions & Soft Tissue Disorders: frozen shoulder | periarthritis | tennis elbow | golfer'?s elbow | de quervain | trigger finger | carpal tunnel | dupuytren | ganglion | bursitis | plantar fasciitis | tendinitis | perthes | SCFE | slipped capital
+Congenital & Paediatric Orthopaedics: CTEV | club ?foot | DDH | developmental dysplasia | congenital dislocation of hip | CDH | cerebral palsy | polio | poliomyelitis | genu valgum | genu varum | torticollis | flat foot | spina bifida
+Amputations & Rehabilitation: amputation | prosthes | orthosis | rehabilitation | physiotherapy | crutch
+* Orthopaedics - General: orthop | joint | bone | limb | arthroscopy

@@ -1,0 +1,91 @@
+; Pharmacology - sections follow K D Tripathi and NMC PH competencies.
+# General Pharmacology <= General Pharmacology | AETCOM
+Routes of Administration & Pharmacokinetics: route | absorption | bioavailability | distribution | plasma protein binding | volume of distribution | metabolism | biotransformation | enzyme induc | enzyme inhibit | first.?pass | excretion | half.?life | clearance | kinetics | loading dose | maintenance dose | steady state | prodrug | TDM | therapeutic drug monitoring | sustained release | transdermal | depot
+Pharmacodynamics & Receptors: therapeutic window | hit and run | factors modifying | modification of drug action | antagonism | mechanism of (drug )?action | pharmacodynamic | receptor | agonist | antagonist | inverse agonist | dose.?response | potency | efficacy | therapeutic index | combined effect | synerg | additive | potentiation | tolerance | tachyphylaxis | down.?regulation | second messenger | G.?protein
+Adverse Drug Reactions & Pharmacovigilance: hypersensitivity | drug dependence | adverse drug | ADR | side effect | toxicity | teratogen | idiosyncrasy | drug allergy | pharmacovigilance | iatrogenic | drug interaction | thalidomide
+Drug Development, Regulation & Rational Use: bioethic | prescription | clinical trial | phase | drug development | new drug | essential medicine | essential drug | orphan drug | rational | prescription | generic | P.?drug | OTC | schedule | pharmacoeconomic | pharmacogenetic | pharmacogenomic | fixed dose combination | FDC | placebo | nocebo | AETCOM | ethic | informed consent | bioequivalence | drug nomenclature
+* General Pharmacology - Other: drug | pharmacology | dose | dosage form
+# Autonomic Nervous System <= ANS | Autonomic Nervous System
+Cholinergic Drugs & Anticholinesterases: cholinergic | acetylcholine | muscarinic agonist | pilocarpine | bethanechol | neostigmine | physostigmine | pyridostigmine | anticholinesterase | organophosphate | OP poisoning | myasthenia | edrophonium | pralidoxime | oximes?
+Anticholinergic Drugs: anticholinergic | antimuscarinic | atropine | hyoscine | scopolamine | glycopyrrolate | ipratropium | tiotropium | tropicamide | dicyclomine
+Adrenergic Drugs: adrenergic | sympathomimetic | adrenaline | epinephrine | noradrenaline | dopamine | dobutamine | isoprenaline | ephedrine | phenylephrine | salbutamol | vasopressor | catecholamine | alpha.?2 agonist | clonidine
+Adrenergic Blockers: alpha blocker | α.?blocker | prazosin | phentolamine | tamsulosin | beta blocker | β.?blocker | propranolol | atenolol | metoprolol | carvedilol | labetalol | timolol | esmolol
+Skeletal Muscle Relaxants: skeletal muscle relaxant | neuromuscular block | succinylcholine | suxamethonium | d.?tubocurarine | pancuronium | vecuronium | atracurium | rocuronium | dantrolene | baclofen | centrally acting muscle relaxant
+* ANS - Other: autonomic | ganglion | ganglionic
+# Autacoids & Anti-inflammatory Drugs <= Autacoids | Analgesics & Anti-inflammatory Drugs | Antihistamines | Musculoskeletal System
+Histamine & Antihistamines: histamine | antihistamin | H1 | cetirizine | fexofenadine | chlorpheniramine | promethazine | betahistine
+5-HT, Prostaglandins & Antimigraine Drugs: serotonin | 5.?HT | ondansetron | sumatriptan | triptan | migraine | ergot | prostaglandin | misoprostol | PG | leukotriene | montelukast | PAF
+NSAIDs & Paracetamol: NSAID | non.?steroidal | aspirin | salicylate | ibuprofen | diclofenac | paracetamol | acetaminophen | COX | cyclooxygenase | celecoxib | etoricoxib | nimesulide | piroxicam | indomethacin | Reye
+Drugs for Rheumatoid Arthritis & Gout: rheumatoid | DMARD | methotrexate | hydroxychloroquine | sulfasalazine | leflunomide | gout | uric acid | allopurinol | febuxostat | colchicine | probenecid | rasburicase
+* Autacoids - Other: autacoid | analgesic | anti.?inflammatory
+# Respiratory System Drugs <= Respiratory System
+Drugs for Bronchial Asthma & COPD: asthma | bronchodilat | COPD | theophylline | aminophylline | inhaled | corticosteroid inhal | beclomethasone | budesonide | salmeterol | formoterol | omalizumab | sodium cromoglycate | mast cell stabili[sz]
+Drugs for Cough: cough | antitussive | expectorant | mucolytic | codeine | dextromethorphan | bromhexine | ambroxol | N.?acetylcysteine
+* Respiratory Drugs - Other: respiratory
+# Hormones & Related Drugs <= Endocrine System | Reproductive Pharmacology
+Pituitary & Hypothalamic Hormones: pituitary | hypothalamic | growth hormone | somatostatin | octreotide | prolactin | bromocriptine | cabergoline | GnRH | oxytocin | vasopressin | desmopressin | ADH
+Thyroid & Antithyroid Drugs: thyroid | thyroxine | levothyroxine | antithyroid | carbimazole | methimazole | propylthiouracil | radioactive iodine | iodide | lugol
+Insulin & Oral Antidiabetic Drugs: insulin | diabet | oral hypoglyc | antidiabetic | sulfonylurea | glibenclamide | glimepiride | metformin | biguanide | pioglitazone | glitazone | DPP.?4 | gliptin | SGLT.?2 | gliflozin | GLP.?1 | acarbose | glucagon | hypoglycaemia
+Corticosteroids: corticosteroid | glucocorticoid | steroid | prednisolone | dexamethasone | hydrocortisone | betamethasone | cortisol | mineralocorticoid | fludrocortisone | ACTH | cushing
+Sex Hormones & Contraceptives: infertility | ovulation induc | fertility drug | abortifacient | induce abortion | gynaecomastia | estrogen | oestrogen | progest | contracepti | oral pill | emergency pill | SERM | clomiphene | tamoxifen | raloxifene | androgen | testosterone | anabolic | finasteride | antiandrogen | HRT | hormone replacement | mifepristone | ormeloxifene | letrozole
+Drugs Acting on Uterus: uterine stimulant | oxytocic | ergometrine | methylergometrine | tocolytic | uterine relaxant | ritodrine | carboprost | dinoprostone | PPH | labour induc
+Drugs Affecting Calcium Balance & Bone: calcium | vitamin d | calcitriol | bisphosphonate | alendronate | zoledron | PTH | teriparatide | calcitonin | osteoporosis | denosumab
+* Hormones - Other: hormone | endocrine
+# Central Nervous System Drugs <= CNS | Central Nervous System
+Sedative-Hypnotics: sedative | hypnotic | benzodiazepine | diazepam | lorazepam | midazolam | alprazolam | barbiturate | phenobarbit | zolpidem | insomnia | flumazenil
+Antiepileptic Drugs: antiepileptic | anticonvulsant | epilep | seizure | phenytoin | carbamazepine | valproate | sodium valproate | ethosuximide | lamotrigine | levetiracetam | status epilepticus | gabapentin | topiramate
+Antiparkinsonian Drugs: parkinson | levodopa | carbidopa | MAO.?B | selegiline | ropinirole | pramipexole | amantadine | trihexyphenidyl | entacapone
+Antipsychotics: antipsychotic | neuroleptic | schizophren | chlorpromazine | haloperidol | clozapine | olanzapine | risperidone | aripiprazole | extrapyramidal | tardive | neuroleptic malignant
+Antidepressants & Mood Stabilisers: antidepressant | depression | tricyclic | TCA | imipramine | amitriptyline | SSRI | fluoxetine | sertraline | escitalopram | MAO inhibitor | MAOI | lithium | mania | bipolar | mood stabili | anxiolytic | buspirone
+Opioid Analgesics & Antagonists: opioid | morphine | pethidine | fentanyl | tramadol | methadone | buprenorphine | pentazocine | naloxone | naltrexone | heroin | opiate
+Drug Dependence & Alcohol: alcohol | ethanol | methanol | disulfiram | acamprosate | drug abuse | drug addiction | dependence | de.?addiction | nicotine | cannabis | CNS stimulant | caffeine | amphetamine | modafinil | nootropic | alzheimer | donepezil | ADHD | methylphenidate
+* CNS - Other: CNS | central nervous
+# Anaesthetics <= Anesthesia | Anaesthesia
+General Anaesthetics: general anaesthe | general anesthe | inhalational | halothane | isoflurane | sevoflurane | desflurane | nitrous oxide | ether | thiopentone | thiopental | propofol | ketamine | etomidate | MAC | minimum alveolar | pre.?anaesthetic | preanesthetic medication | stages of anaesthesia | dissociative | malignant hyperthermia
+Local Anaesthetics: local anaesthe | local anesthe | lignocaine | lidocaine | bupivacaine | ropivacaine | procaine | spinal anaesthe | epidural | nerve block | EMLA | adrenaline with
+* Anaesthetics - Other: anaesthe | anesthe
+# Cardiovascular Drugs <= CVS | Cardiovascular System
+Antihypertensive Drugs: antihypertensive | hypertension | ACE inhibitor | captopril | enalapril | ramipril | ARB | losartan | telmisartan | calcium channel blocker | amlodipine | nifedipine | verapamil | diltiazem | hypertensive emergency | hypertensive crisis | sodium nitroprusside | methyldopa | hydralazine | minoxidil | renin inhibitor | aliskiren
+Drugs for Angina & Myocardial Infarction: angina | antianginal | nitrate | nitroglycerin | glyceryl trinitrate | isosorbide | nicorandil | ranolazine | trimetazidine | ivabradine | myocardial infarction | MI
+Drugs for Heart Failure: heart failure | CHF | cardiac glycoside | digoxin | digitalis | inotrope | sacubitril | spironolactone | nesiritide
+Antiarrhythmic Drugs: antiarrhythmic | arrhythmi | amiodarone | quinidine | procainamide | lignocaine as | adenosine | atrial fibrillation | PSVT
+Hypolipidaemic Drugs: hypolipid | lipid.?lowering | dyslipid | hyperlipid | statin | atorvastatin | rosuvastatin | fibrate | fenofibrate | gemfibrozil | ezetimibe | niacin | nicotinic acid | PCSK9 | cholestyramine
+* CVS Drugs - Other: cardiovascular | cardiac | vasodilat
+# Drugs Acting on Kidney <= Renal Pharmacology
+Diuretics & Antidiuretics: diuretic | furosemide | frusemide | loop | thiazide | hydrochlorothiazide | chlorthalidone | spironolactone | amiloride | triamterene | potassium.?sparing | acetazolamide | carbonic anhydrase | mannitol | osmotic | antidiuretic | vasopressin | desmopressin | diabetes insipidus
+Drugs for Urinary Tract: urinary | BPH | benign prostatic | overactive bladder | oxybutynin | urinary antiseptic | nitrofurantoin | urinary alkali | erectile dysfunction | sildenafil | PDE.?5
+* Renal Drugs - Other: kidney | renal
+# Blood & Haematinics <= Hematology | Blood
+Haematinics & Erythropoietin: haematinic | hematinic | iron | ferrous | iron dextran | iron sucrose | folic acid | vitamin b12 | cyanocobalamin | erythropoietin | EPO | anaemia | anemia | desferrioxamine | deferasirox
+Anticoagulants: anticoagulant | heparin | LMWH | enoxaparin | warfarin | coumarin | dabigatran | rivaroxaban | apixaban | protamine | vitamin k | coagulant
+Antiplatelet & Fibrinolytic Drugs: antiplatelet | aspirin as | clopidogrel | ticagrelor | prasugrel | abciximab | dipyridamole | fibrinolytic | thrombolytic | streptokinase | alteplase | urokinase | tenecteplase | antifibrinolytic | tranexamic acid | epsilon amino
+Plasma Expanders: plasma expander | dextran | hetastarch | gelatin | albumin infusion
+* Blood Drugs - Other: blood | haematology | hematology
+# Gastrointestinal Drugs <= GIT | Gastrointestinal Tract
+Drugs for Peptic Ulcer & GERD: peptic ulcer | GERD | reflux | antacid | proton pump | PPI | omeprazole | pantoprazole | H2 blocker | ranitidine | famotidine | sucralfate | misoprostol | H.?pylori | bismuth
+Antiemetics & Prokinetics: antiemetic | emesis | vomiting | ondansetron | domperidone | metoclopramide | prokinetic | aprepitant | motion sickness | chemotherapy.?induced
+Drugs for Constipation & Diarrhoea: laxative | purgative | constipation | lactulose | bisacodyl | senna | ispaghula | diarrh | ORS | oral rehydration | loperamide | racecadotril | inflammatory bowel | IBD | ulcerative colitis | crohn | mesalamine | sulfasalazine for
+* GI Drugs - Other: gastrointestinal | GIT | gastric | liver | gall
+# Antimicrobial Drugs <= Chemotherapy (Antimicrobial Drugs) | Antimicrobials
+General Principles of Antimicrobial Therapy: antimicrobial resistance | AMR | resistance | superinfection | chemoprophylaxis | combination of antimicrobial | principles of antimicrobial | antimicrobial stewardship | classification of antimicrobial | MIC | post.?antibiotic effect | PAE | bactericidal | bacteriostatic | empirical
+Sulfonamides, Cotrimoxazole & Quinolones: sulfonamide | sulphonamide | cotrimoxazole | co.?trimoxazole | trimethoprim | quinolone | fluoroquinolone | ciprofloxacin | levofloxacin | ofloxacin | moxifloxacin | norfloxacin | nalidixic
+Beta-lactam Antibiotics: beta.?lactam | β.?lactam | penicillin | amoxicillin | ampicillin | cloxacillin | piperacillin | clavulan | sulbactam | tazobactam | cephalosporin | ceftriaxone | cefotaxime | cefixime | ceftazidime | cefepime | carbapenem | imipenem | meropenem | monobactam | aztreonam
+Aminoglycosides, Tetracyclines, Macrolides & Others: aminoglycoside | gentamicin | amikacin | streptomycin | neomycin | tetracycline | doxycycline | minocycline | tigecycline | chloramphenicol | gray baby | grey baby | macrolide | erythromycin | azithromycin | clarithromycin | clindamycin | vancomycin | linezolid | glycopeptide | polymyxin | colistin | daptomycin | teicoplanin
+Antitubercular & Antileprotic Drugs: tubercul | antitubercular | anti.?TB | isoniazid | INH | rifampicin | rifampin | pyrazinamide | ethambutol | DOTS | MDR.?TB | XDR | bedaquiline | leprosy | dapsone | clofazimine | MDT | multidrug therapy
+Antifungal Drugs: antifungal | amphotericin | fluconazole | ketoconazole | itraconazole | voriconazole | azole | griseofulvin | terbinafine | nystatin | clotrimazole | echinocandin | caspofungin | flucytosine
+Antiviral Drugs: antiviral | acyclovir | aciclovir | valacyclovir | ganciclovir | oseltamivir | amantadine as | ribavirin | interferon | antiretroviral | HAART | ART | zidovudine | tenofovir | lamivudine | efavirenz | nevirapine | protease inhibitor | integrase | dolutegravir | PEP | post.?exposure | sofosbuvir | hepatitis
+Antimalarial Drugs: antimalarial | malaria | chloroquine | primaquine | quinine | artemisinin | artesunate | ACT | mefloquine | lumefantrine | pyrimethamine | proguanil
+Antiamoebic & Anthelmintic Drugs: worm | helminth | taeni | infestation | antiamoebic | amoeb | metronidazole | tinidazole | diloxanide | giardia | trichomon | anthelmintic | albendazole | mebendazole | ivermectin | praziquantel | DEC | diethylcarbamazine | pyrantel | niclosamide | kala.?azar | leishmania | miltefosine | sodium stibogluconate | pneumocystis
+Treatment of Specific Infections: typhoid | enteric fever | UTI | urinary tract infection | MRSA | methicillin | pseudomonas | trachoma | pelvic infection | syphilis | gonorrh | chancroid | cholera | meningitis | pneumonia | endocarditis | rheumatic fever | candid | filaria | sexually transmitted | STD | infection
+Urinary Antiseptics & Topical Antimicrobials: urinary antiseptic | nitrofurantoin | methenamine | antiseptic | disinfectant | topical antimicrobial | mupirocin | fusidic | povidone | chlorhexidine
+* Antimicrobials - Other: antibiotic | antimicrobial | antibacterial | chemotherapy
+# Anticancer & Immunomodulators <= Immunopharmacolgy | Immunopharmacology | Anticancer Drugs
+Anticancer Drugs: anticancer | antineoplastic | cancer chemotherapy | cytotoxic | alkylating | cyclophosphamide | cisplatin | carboplatin | methotrexate | 5.?FU | fluorouracil | vincristine | vinblastine | paclitaxel | doxorubicin | anthracycline | bleomycin | imatinib | tyrosine kinase | targeted therapy | monoclonal | rituximab | trastuzumab | bevacizumab | mesna | leucovorin | folinic
+Immunosuppressants & Immunomodulators: immunosuppress | cyclosporine | ciclosporin | tacrolimus | sirolimus | azathioprine | mycophenolate | anti.?TNF | infliximab | etanercept | adalimumab | biologic | immunomodulat | levamisole | vaccine | immunoglobulin | antisera | antivenom | anti.?snake
+* Immunopharmacology - Other: immun
+# Miscellaneous Drugs <= Toxicology | Ophthalmology | Dermatology | Miscellaneous
+Chelating Agents & Poisoning Management: chelat | dimercaprol | BAL | EDTA | penicillamine | desferrioxamine | antidote | poisoning | toxicology | heavy metal | lead | arsenic | mercury | iron poisoning | paracetamol poisoning | gastric lavage | activated charcoal
+Ocular Pharmacology: ocular | eye | glaucoma | mydriatic | miotic | cycloplegic | timolol for | latanoprost | intraocular
+Dermatological Drugs: dermatolog | skin | acne | psoriasis | retinoid | isotretinoin | keratolytic | sunscreen | scabies | permethrin | topical steroid | vitiligo | alopecia
+Vitamins, Enzymes & Miscellaneous Agents: vitamin | enzyme | antioxidant | gene therapy | drug delivery | chelation | obesity | anti.?obesity | orlistat | smoking cessation | varenicline
+* Miscellaneous Drugs - Other: miscellaneous

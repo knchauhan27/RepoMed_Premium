@@ -20,7 +20,8 @@ const subjectMap: Record<string, string> = {
   Anatomy: "Anatomy", Physiology: "Physiology", Biochemistry: "Biochemistry", Patho: "Pathology",
   Pharmac: "Pharmacology", Micro: "Microbiology", "PSM/CM": "PSM", FM: "FMT", ENT: "ENT",
   Ophthal: "Ophthalmology", Pediatrics: "Pediatrics", Medicine: "Medicine", Surgery: "Surgery",
-  Obstetrics: "Obstetrics", Gynaecology: "Gynaecology",
+  Obstetrics: "Obstetrics", Gynaecology: "Gynaecology", Orthopedics: "Orthopedics",
+  Anesthesia: "Anesthesia", Dermatology: "Dermatology", Psychiatry: "Psychiatry", Radiology: "Radiology",
 };
 
 function corsHeaders(request: Request) {

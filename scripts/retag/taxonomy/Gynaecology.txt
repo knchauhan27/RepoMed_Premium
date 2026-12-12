@@ -1,0 +1,52 @@
+; Gynaecology - chapter order follows D C Dutta's / Shaw's Textbook of Gynaecology and NMC OG competencies.
+# Anatomy, Physiology & Development <= Basic Anatomy | Basic Gynaecology | Anatomy
+Anatomy of Female Genital Tract: anatomy | supports of uterus | pelvic floor | ligament | blood supply | lymphatic drainage | ureter | pelvic diaphragm | perineal body
+Menstruation & Puberty: menstrual cycle | menstruation | ovulation | puberty | precocious puberty | delayed puberty | hypothalamo.?pituitary | HPO axis | hormone
+Congenital Malformations & Intersex: mullerian | malformation | congenital | uterine anomal | bicornuate | septate | MRKH | vaginal agenesis | imperforate hymen | intersex | DSD | turner | testicular feminization | androgen insensitivity | hermaphrodit
+Gynaecological Examination & Investigations: history taking | examination | speculum | bimanual | pap smear | colposcop | biopsy | D&C | dilatation and curettage | hysteroscop | laparoscop | ultrasound | TVS | endometrial sampling | VIA | VILI
+* Basic Gynaecology - Other: gynaecolog | gynecolog
+# Menstrual Disorders <= Menstrual disorders | Menstrual Disorders
+Amenorrhoea: amenorrh | primary amenorrhoea | secondary amenorrhoea | sheehan | asherman | hyperprolactin
+Abnormal Uterine Bleeding: AUB | abnormal uterine bleeding | DUB | dysfunctional uterine | menorrhagia | heavy menstrual | metrorrhagia | polymenorrhoea | oligomenorrhoea | PALM.?COEIN | post.?menopausal bleeding | PMB
+Dysmenorrhoea & PMS: dysmenorrh | premenstrual | PMS | PMDD | pelvic pain | chronic pelvic pain
+PCOS & Hirsutism: PCOS | PCOD | polycystic ovar | hirsutism | hyperandrogen | rotterdam
+* Menstrual Disorders - Other: menstrual | menses
+# Infections of Genital Tract <= Pelvic Infections
+Vaginal Discharge & Lower Genital Tract Infections: vaginal discharge | leucorrh | leukorrh | vaginitis | vaginosis | trichomon | candid | monilia | cervicitis | bartholin | vulvitis
+Pelvic Inflammatory Disease & Genital Tuberculosis: PID | pelvic inflammatory | salpingitis | tubo.?ovarian | TO mass | genital tuberculosis | genital TB | pelvic abscess
+Sexually Transmitted Infections: STI | STD | sexually transmitted | syphilis | gonorrh | chlamydia | HPV | genital wart | herpes genitalis | HIV | syndromic
+* Pelvic Infections - Other: infection
+# Displacements & Pelvic Floor Disorders <= Benign Uterine & Pelvic Disorders
+Genital Prolapse: prolapse | procidentia | cystocele | rectocele | enterocele | vault prolapse | POP.?Q | fothergill | manchester | le fort
+Urinary Incontinence & Genital Fistulae: incontinence | stress incontinence | urge | VVF | vesicovaginal | fistula | RVF | rectovaginal | urinary problems
+Retroversion & Inversion: retroversion | retroverted | inversion | displacement
+* Pelvic Floor - Other: pelvic floor
+# Benign Diseases of Uterus, Ovary & Tubes <= Benign Uterine & Pelvic Disorders
+Fibroid Uterus: fibroid | leiomyoma | myoma | myomectomy | red degeneration
+Endometriosis & Adenomyosis: endometrio | adenomyo | chocolate cyst
+Benign Ovarian Tumours: ovarian cyst | benign ovarian | dermoid | mature teratoma | functional cyst | corpus luteum cyst | follicular cyst | ovarian torsion | mucinous cystadenoma | serous cystadenoma | meig
+Benign Lesions of Cervix, Vulva & Endometrium: cervical erosion | ectropion | cervical polyp | endometrial polyp | endometrial hyperplasia | nabothian | vulval | leukoplakia | lichen sclerosus
+* Benign Diseases - Other: benign | uterus | ovary
+# Gynaecological Oncology <= Gynecologic Oncology | Gynaecological Oncology
+Cervical Cancer & Screening: carcinoma (of )?(the )?cervix | cervical cancer | CIN | cervical intraepithelial | pap smear | VIA | HPV vaccine | screening for cervical | wertheim | radical hysterectomy | FIGO staging of (the )?(carcinoma )?cervix
+Endometrial Cancer: endometrial carcinoma | carcinoma (of )?(the )?endometrium | endometrial cancer | carcinoma (of )?(the )?(body of )?uterus | uterine sarcoma
+Ovarian Cancer: ovarian cancer | ovarian carcinoma | malignant ovarian | germ cell tumou?r | dysgerminoma | granulosa | krukenberg | CA.?125 | epithelial ovarian
+Vulval & Vaginal Cancer: vulval cancer | carcinoma (of )?(the )?vulva | vaginal cancer | carcinoma (of )?(the )?vagina
+* Gynaecological Oncology - Other: cancer | malignan | carcinoma | oncolog | tumou?r | chemotherapy | radiotherapy
+# Infertility & Reproductive Endocrinology <= Infertility & Reproductive Endocrinology
+Infertility: infertility | sterility | subfertility | semen analysis | tubal patency | HSG | hysterosalpingograph | tubal factor | male factor | ovulation induction | clomiphene | letrozole
+Assisted Reproductive Techniques: ART | IVF | in vitro | ICSI | IUI | intrauterine insemination | assisted reproduct | OHSS | ovarian hyperstimulation | surrogacy
+* Infertility - Other: fertility
+# Menopause <= Menopause
+Menopause & HRT: menopause | menopausal | climacteric | HRT | hormone replacement | postmenopausal | osteoporosis | hot flush
+* Menopause - Other: ageing
+# Contraception & Family Planning <= Contraception & Family Planning
+Hormonal Contraception: oral contracepti | OCP | combined pill | COC | mini pill | POP | progestogen only | DMPA | injectable | implant | emergency contracepti | centchroman | ormeloxifene | patch | vaginal ring
+Intrauterine Devices & Barrier Methods: IUCD | IUD | copper.?T | Cu.?T | LNG.?IUS | mirena | multiload | PPIUCD | barrier | condom | diaphragm | spermicid
+Sterilisation: sterili[sz]ation | tubectomy | tubal ligation | pomeroy | laparoscopic sterili[sz]ation | vasectomy | minilap | falope
+* Contraception - Other: contracepti | family planning
+# Operative Gynaecology & Drugs <= Operative Gynaecology | Drugs Gynaecology | Abortion & MTP
+Gynaecological Operations: hysterectomy | TAH | VH | vaginal hysterectomy | myomectomy | laparotomy | laparoscop | hysteroscop | D&C | conization | LEEP | cryotherapy | pre.?operative | post.?operative | operative
+Drugs in Gynaecology: drug | GnRH | danazol | progestogen | tranexamic | estrogen | oestrogen | progesterone | mifepristone | misoprostol
+MTP in Gynaecology: MTP | medical termination | abortion
+* Operative & Drugs - Other: procedure | complications

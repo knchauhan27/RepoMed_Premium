@@ -68,3 +68,8 @@ logs/
 .Trashes
 ehthumbs.db
 
+
+# Retag: full retagged records are derived; regenerate with scripts/retag/retag.py
+supabase/retag/questions.json
+# Contains paid question text; never commit (the repository is public)
+supabase/retag/diff-with-questions.csv

@@ -1,0 +1,82 @@
+; Physiology - chapter order follows Guyton / A K Jain and NMC PY competencies.
+# General Physiology <= General Physiology
+Cell & Membrane Transport: cell membrane | membrane transport | transport across | carrier.?mediated | diffusion | osmosis | active transport | sodium.?potassium pump | Na.?K | carrier | endocytosis | exocytosis | apoptosis | cell junction | organelle | channel | homeostasis | feedback | body fluid | compartment | starling forces? | oedema | edema | donnan
+* General Physiology - Other: physiology | general
+# Nerve & Muscle Physiology <= Nerve & Muscle Physiology
+Nerve Physiology: resting membrane potential | RMP | action potential | nerve fib(re|er) | conduction | saltatory | myelin | refractory | nerve injury | degeneration | regeneration | wallerian | classification of nerve
+Neuromuscular Junction: neuromuscular | NMJ | myasthenia | end plate | acetylcholine
+Skeletal Muscle: skeletal muscle | excitation.?contraction | sliding filament | sarcomere | tetanus | twitch | rigor | motor unit | length.?tension | isometric | isotonic | muscle fatigue
+Smooth Muscle: smooth muscle | visceral muscle
+* Nerve & Muscle - Other: muscle | nerve
+# Blood & Immunity <= Hematology | Blood
+Plasma Proteins & Blood Composition: plasma protein | albumin | composition of blood | ESR | PCV | haematocrit | hematocrit | viscosity
+Red Blood Cells & Anaemia: RBC | red blood cell | erythro | haemoglobin | hemoglobin | anaemia | anemia | jaundice | iron | reticulocyte | fragility
+White Blood Cells & Immunity: WBC | leucocyte | leukocyte | neutrophil | eosinophil | basophil | lymphocyte | monocyte | macrophage | immunity | immunoglobulin | antibod | antigen | complement | T cell | B cell
+Platelets & Haemostasis: platelet | haemostasis | hemostasis | coagulation | clotting | anticoagulant | bleeding time | clotting time | fibrinolysis | haemophilia | hemophilia | thrombo | vitamin k
+Blood Groups & Transfusion: blood group | ABO | Rh | transfusion | erythroblastosis | cross.?match | blood bank | landsteiner
+Lymph & Reticuloendothelial System: lymph | reticuloendothelial | spleen | tissue fluid
+* Blood - Other: blood | haematology | hematology
+# Cardiovascular System <= Cardiovascular System | CVS
+Properties of Cardiac Muscle & Conducting System: cardiac muscle | properties of | conducting system | pacemaker | SA node | AV node | automaticity | rhythmicity | excitability | refractory period
+Cardiac Cycle & Heart Sounds: cardiac cycle | heart sound | murmur | pressure.?volume | JVP | jugular venous | atrial pressure
+ECG: ECG | electrocardiogra | lead | einthoven | arrhythmi | heart block
+Cardiac Output & Heart Rate: cardiac output | stroke volume | heart rate | starling'?s law | frank.?starling | venous return | preload | afterload | ejection fraction
+Blood Pressure & Its Regulation: blood pressure | arterial pressure | baroreceptor | chemoreceptor | vasomotor | hypertension | regulation of BP | renin
+Regional Circulation & Haemodynamics: coronary | cerebral circulation | cutaneous | splanchnic | fetal circulation | haemodynamic | hemodynamic | poiseuille | laminar | microcirculation | capillar
+Shock & Cardiovascular Adjustments: shock | haemorrhage | hemorrhage | exercise | syncope | heart failure
+* CVS - Other: heart | cardiac | cardiovascular
+# Respiratory System <= Respiratory System
+Mechanics of Respiration: mechanics | compliance | surfactant | intrapleural | intra.?alveolar | airway resistance | work of breathing | muscles of respiration | lung volume | lung capacit | spirometr | vital capacity | FEV | dead space | timed vital | residual volume
+Gas Exchange & Transport: diffusion | respiratory membrane | ventilation.?perfusion | V/Q | oxygen transport | oxygen dissociation | ODC | bohr | haldane | chloride shift | carbon dioxide transport | CO2 transport | hamburger
+Regulation of Respiration: regulation of respiration | respiratory cent(re|er) | chemoreceptor | hering.?breuer | apneusis | pneumotaxic | periodic breathing | cheyne
+Hypoxia & Applied Respiratory Physiology: hypoxia | cyanosis | asphyxia | high altitude | acclimati | deep sea | decompression | caisson | dysbaric | oxygen therapy | oxygen toxicity | apnoea | dyspnoea | artificial respiration
+* Respiratory - Other: respirat | lung | breath
+# Gastrointestinal System <= Gastrointestinal System | GIT
+Saliva & Mastication: saliva | mastication | swallowing | deglutition
+Gastric Secretion & Motility: gastric | stomach | HCl | parietal cell | peptic | vomiting | gastrin
+Pancreatic & Biliary Secretion: pancrea | bile | gall bladder | CCK | secretin | liver | hepat
+Intestinal Function & Motility: intestin | small intestine | large intestine | motility | peristalsis | defecation | absorption | digestion | MMC | migrating motor | dietary fibre | villi
+GI Hormones: GI hormone | gastrointestinal hormone | ghrelin | GIP | VIP | motilin | enteric nervous
+* GIT - Other: gastrointestinal | digestive | gut
+# Renal Physiology & Body Fluids <= Renal System | Renal Physiology
+Glomerular Filtration & Renal Blood Flow: glomerul | GFR | filtration | renal blood flow | autoregulation | juxtaglomerular | JG apparatus | nephron
+Tubular Function & Concentration of Urine: tubul | reabsorption | secretion | counter.?current | concentration of urine | dilute | vasa recta | loop of henle | ADH | aldosterone
+Renal Clearance & Function Tests: clearance | inulin | PAH | creatinine | renal function test | tubular maximum | Tm
+Micturition: micturition | bladder | cystometr
+Acid-Base & Electrolyte Balance: acid.?base | acidosis | alkalosis | buffer | pH | bicarbonate | anion gap | electrolyte | potassium | sodium
+* Renal - Other: kidney | renal | urine
+# Endocrine System <= Endocrine System | Endocrinology
+General Endocrinology & Hormone Action: hormone (action|receptor) | mechanism of (hormone )?action | second messenger | cAMP | feedback | classification of hormones
+Pituitary & Hypothalamus: pituitary | hypothalam | growth hormone | GH | gigantism | acromegaly | dwarf | prolactin | ADH | vasopressin | oxytocin | diabetes insipidus | ACTH | TSH
+Thyroid: thyroid | thyroxine | T3 | T4 | goitre | hypothyroid | hyperthyroid | myxoedema | cretinism | grave
+Adrenal Cortex & Medulla: adrenal | cortisol | glucocorticoid | mineralocorticoid | aldosterone | cushing | addison | catecholamine | adrenaline | pheochromocytoma
+Pancreatic Hormones & Diabetes: insulin | glucagon | diabetes | islet | blood sugar | blood glucose | hypoglyc | somatostatin
+Calcium Metabolism & Parathyroid: calcium | parathyroid | PTH | parathormone | calcitonin | vitamin d | tetany | rickets
+Pineal, Thymus & Local Hormones: pineal | melatonin | thymus | prostaglandin | local hormone
+* Endocrine - Other: endocrin | hormone | gland
+# Reproductive Physiology <= Reproductive System | Reproductive Physiology
+Male Reproductive Physiology: spermatogenesis | testis | testosterone | semen | male reproductive | sertoli | leydig | erection | ejaculation
+Female Reproductive Physiology: menstrual | ovulation | ovary | oestrogen | estrogen | progesterone | female reproductive | menopause | puberty | uterine cycle | ovarian cycle | FSH | LH
+Pregnancy, Lactation & Contraception: pregnan | placenta | hCG | lactation | milk ejection | parturition | contracepti | fertility | infertility
+* Reproduction - Other: reproduct | sex
+# Nervous System <= Neurophysiology | Nervous System
+Synapse & Receptors: synap | neurotransmitter | receptor | sensory receptor | adaptation | reflex | reflex arc
+Sensory System & Pain: sensation | sensory | pain | dorsal column | spinothalamic | referred pain | gate control | analgesi | touch | proprioception | tract
+Motor System & Spinal Cord: motor | pyramidal | extrapyramidal | upper motor neuron | lower motor neuron | UMN | LMN | spinal cord | hemisection | brown.?sequard | muscle tone | muscle spindle | golgi tendon | stretch reflex | spinal shock | posture | decerebrate | decorticate
+Cerebellum & Basal Ganglia: cerebell | basal ganglia | parkinson | chorea | athetosis | ataxia
+Hypothalamus, Limbic System & Thalamus: hypothalam | limbic | thalam | temperature regulation | body temperature | thermoregulat | fever | hunger | satiety | thirst | emotion
+Higher Functions, Sleep & EEG: learning | memory | speech | aphasia | sleep | EEG | electroencephalo | conditioned reflex | cortex | cerebral cortex | consciousness | REM
+Autonomic Nervous System: autonomic | sympathetic | parasympathetic | ANS
+CSF & Blood-Brain Barrier: CSF | cerebrospinal | blood.?brain barrier
+* Nervous System - Other: neuro | nervous | brain
+# Special Senses <= Special Senses
+Vision: eye | vision | visual | retina | rhodopsin | colour vision | color vision | accommodation | refract | myopia | hypermetropia | light reflex | pupil | dark adaptation | photoreceptor | night blindness | optic | intraocular
+Hearing: ear | hearing | cochlea | organ of corti | deafness | auditory | sound | tuning fork | audiometr
+Vestibular Apparatus: vestibul | equilibrium | semicircular | otolith | nystagmus | motion sickness
+Taste & Smell: taste | gustat | smell | olfact
+* Special Senses - Other: special sense
+# Integrated & Applied Physiology <= Miscellaneous | Integumentary System | Applied Physiology
+Skin & Temperature Regulation: skin | sweat | integument | heat (gain|loss|balance)
+AETCOM & Professionalism: AETCOM | doctor | patient | communication | ethic | consent | empathy
+Exercise & Environmental Physiology: dysbarism | SCUBA | growth | exercise | sports | yoga | space | high altitude | aging | ageing
+* Applied Physiology - Other: miscellaneous | clinical | experiment

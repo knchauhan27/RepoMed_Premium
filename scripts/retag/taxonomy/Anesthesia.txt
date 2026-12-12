@@ -1,0 +1,20 @@
+; Anaesthesiology - topics follow Ajay Yadav / Morgan and NMC AS competencies. Questions move here from General Surgery.
+# Preoperative Assessment & Premedication
+Pre-anaesthetic Evaluation & Premedication: pre.?anaesthetic | pre.?anesthetic | preoperative assessment | pre.?operative evaluation | ASA (grade|grading|classification|physical status) | premedication | NPO | nil by mouth | fasting guidelines | airway assessment | mallampati
+* Preoperative - General: anaesthesia risk | anesthesia risk
+# General Anaesthesia
+General Anaesthesia & Agents: general anaesthe | general anesthe | GA | inhalational agent | halothane | isoflurane | sevoflurane | nitrous oxide | thiopentone | propofol | ketamine | induction agent | stages of anaesthesia | balanced anaesthesia | MAC
+Muscle Relaxants & Reversal: muscle relaxant | neuromuscular block | succinylcholine | suxamethonium | vecuronium | atracurium | rocuronium | neostigmine reversal | malignant hyperthermia
+Airway Management & Intubation: endotracheal | intubation | laryngoscop | LMA | laryngeal mask | difficult airway | rapid sequence | RSI | airway management | cricoid pressure | sellick
+* General Anaesthesia - Other: anaesthesia | anesthesia | anaesthetic | anesthetic
+# Regional & Local Anaesthesia
+Local Anaesthetics & Nerve Blocks: local anaesthe | local anesthe | lignocaine | lidocaine | bupivacaine | nerve block | field block | bier'?s block | IVRA | brachial plexus block | digital block | ring block | LA toxicity
+Spinal & Epidural Anaesthesia: spinal anaesthe | spinal anesthe | subarachnoid block | SAB | epidural | caudal | post.?dural puncture | PDPH | spinal headache | combined spinal
+* Regional Anaesthesia - Other: regional anaesthe | regional anesthe
+# Monitoring, Complications & Postoperative Care
+Monitoring & Anaesthesia Equipment: monitoring | pulse oximet | capnograph | ETCO2 | boyle | anaesthesia machine | anesthesia machine | breathing circuit | mapleson | bain | oxygen cylinder | colour cod | color cod
+Postoperative Care & Pain Management: postoperative pain | post.?operative pain | acute pain | analgesia | PCA | patient controlled | PACU | recovery room | PONV | postoperative nausea | postoperative complication
+* Perioperative - Other: perioperative | intraoperative
+# Critical Care & Resuscitation
+CPR & Critical Care: CPR | cardiopulmonary resuscitation | BLS | ACLS | basic life support | cardiac arrest | defibrillat | mechanical ventilation | ventilator | ICU | intensive care | oxygen therapy | shock management | fluid resuscitation
+* Critical Care - Other: resuscitation

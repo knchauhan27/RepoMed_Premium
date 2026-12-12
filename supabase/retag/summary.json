@@ -1,0 +1,1095 @@
+{
+ "Anatomy": {
+  "questions_before": 1627,
+  "questions_after": 1627,
+  "topics_before": 12,
+  "topics_after": 10,
+  "subtopics_before": 606,
+  "subtopics_after": 63,
+  "topic_changed": 520,
+  "subtopic_changed": 1542,
+  "moved_out": {},
+  "low_confidence": 158,
+  "topic_counts": [
+   [
+    "Head & Neck",
+    221
+   ],
+   [
+    "Abdomen & Pelvis",
+    209
+   ],
+   [
+    "General Anatomy",
+    192
+   ],
+   [
+    "Embryology",
+    189
+   ],
+   [
+    "Thorax",
+    176
+   ],
+   [
+    "Neuroanatomy",
+    171
+   ],
+   [
+    "Histology",
+    162
+   ],
+   [
+    "Upper Limb",
+    147
+   ],
+   [
+    "Lower Limb",
+    130
+   ],
+   [
+    "Genetics",
+    30
+   ]
+  ]
+ },
+ "Anesthesia": {
+  "questions_before": 0,
+  "questions_after": 9,
+  "topics_before": 0,
+  "topics_after": 4,
+  "subtopics_before": 0,
+  "subtopics_after": 5,
+  "topic_changed": 0,
+  "subtopic_changed": 0,
+  "moved_out": {},
+  "low_confidence": 0,
+  "topic_counts": [
+   [
+    "Regional & Local Anaesthesia",
+    4
+   ],
+   [
+    "Critical Care & Resuscitation",
+    2
+   ],
+   [
+    "General Anaesthesia",
+    2
+   ],
+   [
+    "Preoperative Assessment & Premedication",
+    1
+   ]
+  ]
+ },
+ "Biochemistry": {
+  "questions_before": 1387,
+  "questions_after": 1387,
+  "topics_before": 19,
+  "topics_after": 10,
+  "subtopics_before": 479,
+  "subtopics_after": 51,
+  "topic_changed": 1281,
+  "subtopic_changed": 1364,
+  "moved_out": {},
+  "low_confidence": 84,
+  "topic_counts": [
+   [
+    "Cell, Biomolecules & Enzymes",
+    211
+   ],
+   [
+    "Nucleotides & Molecular Biology",
+    179
+   ],
+   [
+    "Proteins & Amino Acids",
+    170
+   ],
+   [
+    "Carbohydrates & Their Metabolism",
+    162
+   ],
+   [
+    "Lipids & Their Metabolism",
+    155
+   ],
+   [
+    "Vitamins & Nutrition",
+    117
+   ],
+   [
+    "Organ Function Tests & Clinical Biochemistry",
+    114
+   ],
+   [
+    "Minerals, Water & Acid-Base Balance",
+    104
+   ],
+   [
+    "Hormones, Immunology & Miscellaneous",
+    88
+   ],
+   [
+    "Haemoglobin, Heme & Blood",
+    87
+   ]
+  ]
+ },
+ "Dermatology": {
+  "questions_before": 0,
+  "questions_after": 64,
+  "topics_before": 0,
+  "topics_after": 5,
+  "subtopics_before": 0,
+  "subtopics_after": 12,
+  "topic_changed": 0,
+  "subtopic_changed": 0,
+  "moved_out": {},
+  "low_confidence": 0,
+  "topic_counts": [
+   [
+    "Pigmentary, Appendageal & Other Disorders",
+    19
+   ],
+   [
+    "Infections of Skin",
+    17
+   ],
+   [
+    "Papulosquamous & Inflammatory Disorders",
+    14
+   ],
+   [
+    "Leprosy",
+    13
+   ],
+   [
+    "Sexually Transmitted Infections",
+    1
+   ]
+  ]
+ },
+ "ENT": {
+  "questions_before": 982,
+  "questions_after": 982,
+  "topics_before": 8,
+  "topics_after": 6,
+  "subtopics_before": 143,
+  "subtopics_after": 53,
+  "topic_changed": 282,
+  "subtopic_changed": 894,
+  "moved_out": {},
+  "low_confidence": 15,
+  "topic_counts": [
+   [
+    "Ear",
+    331
+   ],
+   [
+    "Nose & Paranasal Sinuses",
+    256
+   ],
+   [
+    "Pharynx & Oral Cavity",
+    152
+   ],
+   [
+    "Larynx & Trachea",
+    140
+   ],
+   [
+    "Head & Neck",
+    74
+   ],
+   [
+    "General ENT & Miscellaneous",
+    29
+   ]
+  ]
+ },
+ "FMT": {
+  "questions_before": 630,
+  "questions_after": 630,
+  "topics_before": 7,
+  "topics_after": 9,
+  "subtopics_before": 153,
+  "subtopics_after": 31,
+  "topic_changed": 523,
+  "subtopic_changed": 608,
+  "moved_out": {},
+  "low_confidence": 31,
+  "topic_counts": [
+   [
+    "General Toxicology",
+    177
+   ],
+   [
+    "Forensic Traumatology",
+    114
+   ],
+   [
+    "Legal Procedures & Medical Jurisprudence",
+    90
+   ],
+   [
+    "Sexual Jurisprudence & Infanticide",
+    74
+   ],
+   [
+    "Forensic Thanatology",
+    71
+   ],
+   [
+    "Identification",
+    36
+   ],
+   [
+    "Forensic Psychiatry",
+    33
+   ],
+   [
+    "Asphyxial Deaths",
+    31
+   ],
+   [
+    "Forensic Science & Laboratory Methods",
+    4
+   ]
+  ]
+ },
+ "Gynaecology": {
+  "questions_before": 629,
+  "questions_after": 629,
+  "topics_before": 15,
+  "topics_after": 10,
+  "subtopics_before": 205,
+  "subtopics_after": 37,
+  "topic_changed": 488,
+  "subtopic_changed": 607,
+  "moved_out": {},
+  "low_confidence": 33,
+  "topic_counts": [
+   [
+    "Menstrual Disorders",
+    102
+   ],
+   [
+    "Contraception & Family Planning",
+    96
+   ],
+   [
+    "Benign Diseases of Uterus, Ovary & Tubes",
+    77
+   ],
+   [
+    "Operative Gynaecology & Drugs",
+    77
+   ],
+   [
+    "Anatomy, Physiology & Development",
+    75
+   ],
+   [
+    "Infections of Genital Tract",
+    67
+   ],
+   [
+    "Infertility & Reproductive Endocrinology",
+    61
+   ],
+   [
+    "Gynaecological Oncology",
+    50
+   ],
+   [
+    "Displacements & Pelvic Floor Disorders",
+    17
+   ],
+   [
+    "Menopause",
+    7
+   ]
+  ]
+ },
+ "Medicine": {
+  "questions_before": 2213,
+  "questions_after": 2074,
+  "topics_before": 20,
+  "topics_after": 12,
+  "subtopics_before": 891,
+  "subtopics_after": 69,
+  "topic_changed": 1757,
+  "subtopic_changed": 2118,
+  "moved_out": {
+   "Dermatology": 60,
+   "Psychiatry": 65,
+   "Anesthesia": 2,
+   "Radiology": 12
+  },
+  "low_confidence": 126,
+  "topic_counts": [
+   [
+    "Cardiovascular System",
+    252
+   ],
+   [
+    "Respiratory System",
+    239
+   ],
+   [
+    "Gastroenterology & Hepatology",
+    232
+   ],
+   [
+    "Infectious Diseases",
+    192
+   ],
+   [
+    "Neurology",
+    189
+   ],
+   [
+    "Haematology",
+    181
+   ],
+   [
+    "Clinical Pharmacology & Therapeutics",
+    161
+   ],
+   [
+    "Endocrinology & Metabolism",
+    152
+   ],
+   [
+    "Nephrology",
+    147
+   ],
+   [
+    "Nutrition, Toxicology & Environmental Medicine",
+    114
+   ],
+   [
+    "Geriatrics, Oncology & General Medicine",
+    112
+   ],
+   [
+    "Rheumatology & Immunology",
+    103
+   ]
+  ]
+ },
+ "Microbiology": {
+  "questions_before": 2171,
+  "questions_after": 2171,
+  "topics_before": 12,
+  "topics_after": 8,
+  "subtopics_before": 527,
+  "subtopics_after": 47,
+  "topic_changed": 995,
+  "subtopic_changed": 2110,
+  "moved_out": {},
+  "low_confidence": 101,
+  "topic_counts": [
+   [
+    "Systemic Bacteriology",
+    430
+   ],
+   [
+    "Virology",
+    324
+   ],
+   [
+    "Parasitology",
+    308
+   ],
+   [
+    "Immunology",
+    302
+   ],
+   [
+    "General Microbiology",
+    263
+   ],
+   [
+    "Clinical & Applied Microbiology",
+    239
+   ],
+   [
+    "Mycology",
+    193
+   ],
+   [
+    "Sterilisation, Disinfection & Infection Control",
+    112
+   ]
+  ]
+ },
+ "Obstetrics": {
+  "questions_before": 577,
+  "questions_after": 577,
+  "topics_before": 13,
+  "topics_after": 11,
+  "subtopics_before": 209,
+  "subtopics_after": 35,
+  "topic_changed": 486,
+  "subtopic_changed": 572,
+  "moved_out": {},
+  "low_confidence": 24,
+  "topic_counts": [
+   [
+    "Complications of Pregnancy",
+    102
+   ],
+   [
+    "Normal Labour",
+    83
+   ],
+   [
+    "Complications of Early Pregnancy",
+    82
+   ],
+   [
+    "Basic Obstetrics: Anatomy, Physiology & Diagnosis",
+    81
+   ],
+   [
+    "Newborn & Neonatology",
+    42
+   ],
+   [
+    "Abnormalities of Third Stage & Puerperium",
+    42
+   ],
+   [
+    "Abnormal Labour",
+    40
+   ],
+   [
+    "Drugs, Safe Motherhood & Public Health in Obstetrics",
+    33
+   ],
+   [
+    "Antenatal Care",
+    29
+   ],
+   [
+    "Operative Obstetrics",
+    22
+   ],
+   [
+    "Medical Disorders in Pregnancy",
+    21
+   ]
+  ]
+ },
+ "Ophthalmology": {
+  "questions_before": 468,
+  "questions_after": 468,
+  "topics_before": 15,
+  "topics_after": 13,
+  "subtopics_before": 150,
+  "subtopics_after": 44,
+  "topic_changed": 232,
+  "subtopic_changed": 430,
+  "moved_out": {},
+  "low_confidence": 16,
+  "topic_counts": [
+   [
+    "Systemic, Community & Paediatric Ophthalmology",
+    63
+   ],
+   [
+    "Eyelids, Lacrimal Apparatus & Orbit",
+    62
+   ],
+   [
+    "Cornea & Sclera",
+    54
+   ],
+   [
+    "Optics & Refraction",
+    50
+   ],
+   [
+    "Anatomy, Physiology & Examination of Eye",
+    46
+   ],
+   [
+    "Lens & Cataract",
+    42
+   ],
+   [
+    "Conjunctiva",
+    41
+   ],
+   [
+    "Glaucoma",
+    35
+   ],
+   [
+    "Neuro-ophthalmology",
+    25
+   ],
+   [
+    "Uveal Tract",
+    21
+   ],
+   [
+    "Retina & Vitreous",
+    17
+   ],
+   [
+    "Strabismus",
+    6
+   ],
+   [
+    "Ocular Trauma",
+    6
+   ]
+  ]
+ },
+ "Orthopedics": {
+  "questions_before": 0,
+  "questions_after": 341,
+  "topics_before": 0,
+  "topics_after": 7,
+  "subtopics_before": 0,
+  "subtopics_after": 20,
+  "topic_changed": 0,
+  "subtopic_changed": 0,
+  "moved_out": {},
+  "low_confidence": 0,
+  "topic_counts": [
+   [
+    "Joint, Spine & Regional Disorders",
+    105
+   ],
+   [
+    "Fractures - General Principles",
+    55
+   ],
+   [
+    "Injuries of Upper Limb",
+    52
+   ],
+   [
+    "Bone Tumours & Metabolic Bone Disease",
+    50
+   ],
+   [
+    "Injuries of Lower Limb, Pelvis & Spine",
+    34
+   ],
+   [
+    "Infections of Bones & Joints",
+    29
+   ],
+   [
+    "Peripheral Nerve Injuries",
+    16
+   ]
+  ]
+ },
+ "PSM": {
+  "questions_before": 2301,
+  "questions_after": 2301,
+  "topics_before": 23,
+  "topics_after": 21,
+  "subtopics_before": 529,
+  "subtopics_after": 90,
+  "topic_changed": 2057,
+  "subtopic_changed": 2213,
+  "moved_out": {},
+  "low_confidence": 90,
+  "topic_counts": [
+   [
+    "Epidemiology of Communicable Diseases",
+    290
+   ],
+   [
+    "Principles of Epidemiology & Screening",
+    253
+   ],
+   [
+    "Nutrition & Health",
+    249
+   ],
+   [
+    "Environment & Health",
+    249
+   ],
+   [
+    "Preventive Medicine in Obstetrics, Paediatrics & Geriatrics",
+    185
+   ],
+   [
+    "Man & Medicine, Concept of Health & Disease",
+    131
+   ],
+   [
+    "Non-Communicable Diseases",
+    125
+   ],
+   [
+    "Demography & Family Planning",
+    118
+   ],
+   [
+    "Health Information & Biostatistics",
+    112
+   ],
+   [
+    "Occupational Health",
+    108
+   ],
+   [
+    "Medicine & Social Sciences",
+    82
+   ],
+   [
+    "Health Care of the Community",
+    70
+   ],
+   [
+    "National Health Programmes",
+    57
+   ],
+   [
+    "Genetics & Health",
+    56
+   ],
+   [
+    "Immunization & Vaccines",
+    54
+   ],
+   [
+    "Communication for Health Education",
+    40
+   ],
+   [
+    "Health Planning & Management",
+    30
+   ],
+   [
+    "Mental Health",
+    26
+   ],
+   [
+    "Disaster Management",
+    25
+   ],
+   [
+    "Hospital Waste Management",
+    23
+   ],
+   [
+    "International Health",
+    18
+   ]
+  ]
+ },
+ "Pathology": {
+  "questions_before": 2584,
+  "questions_after": 2584,
+  "topics_before": 16,
+  "topics_after": 17,
+  "subtopics_before": 476,
+  "subtopics_after": 68,
+  "topic_changed": 2584,
+  "subtopic_changed": 2492,
+  "moved_out": {},
+  "low_confidence": 177,
+  "topic_counts": [
+   [
+    "General Pathology: Cell Injury & Adaptation",
+    255
+   ],
+   [
+    "General Pathology: Immunopathology & Genetics",
+    221
+   ],
+   [
+    "Systemic Pathology: Gastrointestinal & Hepatobiliary System",
+    217
+   ],
+   [
+    "Systemic Pathology: Cardiovascular System",
+    209
+   ],
+   [
+    "Haematology: Red Cell Disorders",
+    207
+   ],
+   [
+    "General Pathology: Neoplasia",
+    203
+   ],
+   [
+    "Systemic Pathology: Renal & Urinary System",
+    150
+   ],
+   [
+    "Clinical Pathology & Laboratory Techniques",
+    132
+   ],
+   [
+    "Haematology: White Cell & Lymphoid Disorders",
+    125
+   ],
+   [
+    "Systemic Pathology: Respiratory System",
+    119
+   ],
+   [
+    "General Pathology: Haemodynamic Disorders",
+    115
+   ],
+   [
+    "General Pathology: Inflammation & Repair",
+    113
+   ],
+   [
+    "Haematology: Haemostasis & Transfusion",
+    111
+   ],
+   [
+    "Systemic Pathology: Endocrine System",
+    110
+   ],
+   [
+    "Infectious Diseases",
+    106
+   ],
+   [
+    "Systemic Pathology: Reproductive System & Breast",
+    104
+   ],
+   [
+    "Systemic Pathology: Musculoskeletal, Skin & CNS",
+    87
+   ]
+  ]
+ },
+ "Pediatrics": {
+  "questions_before": 675,
+  "questions_after": 675,
+  "topics_before": 16,
+  "topics_after": 10,
+  "subtopics_before": 118,
+  "subtopics_after": 30,
+  "topic_changed": 307,
+  "subtopic_changed": 648,
+  "moved_out": {},
+  "low_confidence": 22,
+  "topic_counts": [
+   [
+    "Neonatology",
+    131
+   ],
+   [
+    "Nutrition",
+    116
+   ],
+   [
+    "Infectious Diseases",
+    78
+   ],
+   [
+    "Systemic Paediatrics: GI, Liver & Renal",
+    73
+   ],
+   [
+    "Systemic Paediatrics: Respiratory & Cardiovascular",
+    66
+   ],
+   [
+    "Immunization",
+    59
+   ],
+   [
+    "Systemic Paediatrics: Haematology & Oncology",
+    49
+   ],
+   [
+    "Growth, Development & Adolescent Health",
+    45
+   ],
+   [
+    "Systemic Paediatrics: Neurology",
+    36
+   ],
+   [
+    "Endocrinology, Genetics & Miscellaneous",
+    22
+   ]
+  ]
+ },
+ "Pharmacology": {
+  "questions_before": 5385,
+  "questions_after": 5385,
+  "topics_before": 21,
+  "topics_after": 14,
+  "subtopics_before": 668,
+  "subtopics_after": 75,
+  "topic_changed": 4789,
+  "subtopic_changed": 5006,
+  "moved_out": {},
+  "low_confidence": 51,
+  "topic_counts": [
+   [
+    "Antimicrobial Drugs",
+    1005
+   ],
+   [
+    "Hormones & Related Drugs",
+    722
+   ],
+   [
+    "General Pharmacology",
+    695
+   ],
+   [
+    "Cardiovascular Drugs",
+    554
+   ],
+   [
+    "Central Nervous System Drugs",
+    537
+   ],
+   [
+    "Autonomic Nervous System",
+    442
+   ],
+   [
+    "Autacoids & Anti-inflammatory Drugs",
+    338
+   ],
+   [
+    "Blood & Haematinics",
+    257
+   ],
+   [
+    "Gastrointestinal Drugs",
+    225
+   ],
+   [
+    "Respiratory System Drugs",
+    175
+   ],
+   [
+    "Miscellaneous Drugs",
+    172
+   ],
+   [
+    "Drugs Acting on Kidney",
+    156
+   ],
+   [
+    "Anaesthetics",
+    80
+   ],
+   [
+    "Anticancer & Immunomodulators",
+    27
+   ]
+  ]
+ },
+ "Physiology": {
+  "questions_before": 1628,
+  "questions_after": 1628,
+  "topics_before": 12,
+  "topics_after": 12,
+  "subtopics_before": 474,
+  "subtopics_after": 68,
+  "topic_changed": 856,
+  "subtopic_changed": 1520,
+  "moved_out": {},
+  "low_confidence": 77,
+  "topic_counts": [
+   [
+    "Nervous System",
+    322
+   ],
+   [
+    "Blood & Immunity",
+    170
+   ],
+   [
+    "Cardiovascular System",
+    146
+   ],
+   [
+    "Endocrine System",
+    145
+   ],
+   [
+    "Gastrointestinal System",
+    136
+   ],
+   [
+    "Respiratory System",
+    136
+   ],
+   [
+    "Nerve & Muscle Physiology",
+    122
+   ],
+   [
+    "Special Senses",
+    115
+   ],
+   [
+    "Renal Physiology & Body Fluids",
+    115
+   ],
+   [
+    "Reproductive Physiology",
+    110
+   ],
+   [
+    "General Physiology",
+    74
+   ],
+   [
+    "Integrated & Applied Physiology",
+    37
+   ]
+  ]
+ },
+ "Psychiatry": {
+  "questions_before": 0,
+  "questions_after": 65,
+  "topics_before": 0,
+  "topics_after": 7,
+  "subtopics_before": 0,
+  "subtopics_after": 7,
+  "topic_changed": 0,
+  "subtopic_changed": 0,
+  "moved_out": {},
+  "low_confidence": 0,
+  "topic_counts": [
+   [
+    "Mood Disorders",
+    21
+   ],
+   [
+    "Psychotic Disorders",
+    17
+   ],
+   [
+    "Anxiety, Stress-related & Somatoform Disorders",
+    15
+   ],
+   [
+    "Organic & Substance Use Disorders",
+    6
+   ],
+   [
+    "Personality, Sleep, Sexual & Childhood Disorders",
+    3
+   ],
+   [
+    "Introduction, Classification & Mental Status Examination",
+    2
+   ],
+   [
+    "Treatment in Psychiatry",
+    1
+   ]
+  ]
+ },
+ "Radiology": {
+  "questions_before": 0,
+  "questions_after": 12,
+  "topics_before": 0,
+  "topics_after": 2,
+  "subtopics_before": 0,
+  "subtopics_after": 2,
+  "topic_changed": 0,
+  "subtopic_changed": 0,
+  "moved_out": {},
+  "low_confidence": 0,
+  "topic_counts": [
+   [
+    "Radiodiagnosis",
+    11
+   ],
+   [
+    "Radiotherapy & Radiation Safety",
+    1
+   ]
+  ]
+ },
+ "Surgery": {
+  "questions_before": 1871,
+  "questions_after": 1519,
+  "topics_before": 16,
+  "topics_after": 13,
+  "subtopics_before": 494,
+  "subtopics_after": 51,
+  "topic_changed": 1552,
+  "subtopic_changed": 1699,
+  "moved_out": {
+   "Orthopedics": 341,
+   "Anesthesia": 7,
+   "Dermatology": 4
+  },
+  "low_confidence": 175,
+  "topic_counts": [
+   [
+    "General Surgical Principles",
+    399
+   ],
+   [
+    "Urology",
+    264
+   ],
+   [
+    "Small & Large Intestine",
+    202
+   ],
+   [
+    "Hepatobiliary, Pancreas & Spleen",
+    176
+   ],
+   [
+    "Head, Neck & Endocrine Surgery",
+    85
+   ],
+   [
+    "Oesophagus & Stomach",
+    74
+   ],
+   [
+    "Abdominal Wall, Hernia & Peritoneum",
+    70
+   ],
+   [
+    "Arterial, Venous & Lymphatic Disorders",
+    66
+   ],
+   [
+    "Breast",
+    41
+   ],
+   [
+    "Plastic Surgery & Surgical Oncology",
+    41
+   ],
+   [
+    "Paediatric Surgery",
+    37
+   ],
+   [
+    "Neurosurgery",
+    34
+   ],
+   [
+    "Thorax & Cardiothoracic Surgery",
+    30
+   ]
+  ]
+ }
+}

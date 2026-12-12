@@ -1,0 +1,50 @@
+; Obstetrics - chapter order follows D C Dutta's Textbook of Obstetrics and NMC OG competencies.
+# Basic Obstetrics: Anatomy, Physiology & Diagnosis <= Basic Obstetrics (Physiology & Diagnosis) | Anatomy
+Anatomy of Pelvis & Fetal Skull: pelvis | pelvic inlet | pelvic outlet | diameters | fetal skull | fontanel | moulding | conjugate | caldwell.?moloy | gynaecoid | android | platypelloid
+Fertilisation, Placenta & Fetus: fertili[sz]ation | implantation | placenta | amniotic fluid | liquor | umbilical cord | fetal circulation | fetal membranes | decidua | hCG | human placental lactogen | fetal physiology
+Maternal Physiology in Pregnancy: changes (in|during) (normal )?pregnancy | physiological changes | maternal physiology | changes in pregnancy | cardiovascular changes | haematological changes
+Diagnosis of Pregnancy & Fetal Wellbeing: diagnosis of pregnancy | signs of pregnancy | pregnancy test | hegar | chadwick | gestational age | fetal wellbeing | fetal well.?being | NST | non.?stress | CTG | cardiotocograph | biophysical profile | BPP | kick count | doppler | USG | ultrasound | amniocentesis | CVS | chorionic villus | prenatal diagnosis | antenatal screening | double marker | triple marker | NT scan
+* Basic Obstetrics - Other: obstetric | pregnancy
+# Antenatal Care <= Antenatal care
+Antenatal Care & Nutrition: antenatal care | ANC | antenatal visit | prenatal care | iron and folic | IFA | tetanus toxoid | TT | nutrition in pregnancy | weight gain | minor ailments | hyperemesis | nausea and vomiting | preconception
+* Antenatal Care - Other: antenatal
+# Complications of Early Pregnancy <= Abortion & MTP | GTN
+Abortion & MTP: abortion | miscarriage | threatened | inevitable | incomplete abortion | missed abortion | septic abortion | recurrent pregnancy loss | habitual | cervical incompetence | cerclage | MTP | medical termination | mifepristone | misoprostol
+Ectopic Pregnancy: ectopic | tubal pregnancy
+Gestational Trophoblastic Disease: hydatidiform | molar pregnancy | vesicular mole | H\.? mole | GTN | GTD | choriocarcinoma | trophoblastic | invasive mole
+* Early Pregnancy - Other: first trimester | 1st trimester | early pregnancy | bleeding in (early|first)
+# Complications of Pregnancy <= Complications of Pregnancy
+Hypertensive Disorders of Pregnancy: pre.?eclampsia | eclampsia | PIH | pregnancy induced hypertension | gestational hypertension | HELLP | magnesium sulphate | MgSO4 | antihypertensive in pregnancy
+Antepartum Haemorrhage: antepartum haemorrhage | antepartum hemorrhage | APH | placenta praevia | placenta previa | abruptio | abruption | accidental haemorrhage | couvelaire | vasa praevia
+Multiple Pregnancy & Amniotic Fluid Disorders: twin | multiple pregnancy | polyhydramnios | hydramnios | oligohydramnios
+Preterm Labour, PROM & Post-term Pregnancy: preterm | premature labour | PROM | PPROM | premature rupture | post.?term | post.?dated | prolonged pregnancy | tocolytic | antenatal corticosteroid
+IUGR, IUFD & Rh Isoimmunisation: IUGR | FGR | fetal growth restriction | small for gestational | IUD | IUFD | intrauterine death | still ?birth | Rh | isoimmuni[sz]ation | alloimmuni | anti.?D | erythroblastosis | hydrops
+* Pregnancy Complications - Other: high risk pregnancy | complication
+# Medical Disorders in Pregnancy
+Anaemia in Pregnancy: anaemia | anemia | iron deficiency | iron sucrose | blood transfusion in pregnancy
+Diabetes, Heart & Thyroid Disease in Pregnancy: diabet | GDM | gestational diabetes | OGTT | heart disease | cardiac disease | thyroid | epilepsy | jaundice in pregnancy | liver disease | renal disease | asthma
+Infections in Pregnancy: HIV | PPTCT | hepatitis | TORCH | rubella | syphilis | malaria | tuberculosis | urinary tract infection | UTI | COVID | infection
+* Medical Disorders - Other: medical disorder
+# Normal Labour <= Labour & Delivery
+Physiology & Mechanism of Normal Labour: normal labour | normal labor | onset of labour | stages of labour | mechanism of labour | mechanism of normal labour | cardinal movements | engagement | lie | presentation | position | attitude | station | effacement | dilatation | bishop
+Management of Labour & Partograph: partograph | partogram | management of (normal )?labour | active management | AMTSL | third stage | episiotomy | perineal tear | perineal care | analgesia in labour | epidural | intrapartum monitoring | fetal heart
+* Normal Labour - Other: labour | labor | delivery
+# Abnormal Labour <= Labour & Delivery
+Malpresentations & Malpositions: breech | face presentation | brow | transverse lie | shoulder presentation | occipito.?posterior | OP position | compound presentation | unstable lie | cord prolapse | cord presentation | ECV | external cephalic
+Abnormal Uterine Action & Obstructed Labour: prolonged labour | obstructed labour | CPD | cephalopelvic | contracted pelvis | uterine inertia | incoordinate | precipitate labour | trial of labour | shoulder dystocia | rupture uterus | uterine rupture
+Induction of Labour: induction of labour | induction of labor | augmentation | ARM | artificial rupture | oxytocin | prostaglandin | dinoprostone | cervical ripening
+* Abnormal Labour - Other: abnormal labour | dystocia
+# Abnormalities of Third Stage & Puerperium <= Postpartum Period
+Postpartum Haemorrhage & Third Stage Complications: postpartum haemorrhage | postpartum hemorrhage | PPH | atonic | traumatic PPH | retained placenta | placenta accreta | inversion of uterus | uterine inversion | B.?lynch | carboprost | methylergometrine | ergometrine
+Normal & Abnormal Puerperium: puerperium | puerperal | involution | lochia | lactation | breast feeding | breastfeeding | puerperal sepsis | puerperal pyrexia | subinvolution | thrombophlebitis | postpartum depression | postpartum psychosis | mastitis | postnatal care
+* Puerperium - Other: postpartum | postnatal
+# Operative Obstetrics <= Operative Obstetrics
+Caesarean Section & Instrumental Delivery: instrumental | caesarean | cesarean | LSCS | VBAC | TOLAC | forceps | vacuum | ventouse | destructive operation | symphysiotomy | obstetric hysterectomy
+* Operative Obstetrics - Other: operative | procedure
+# Newborn & Neonatology <= Neonatology
+Care of the Newborn: newborn | neonat | APGAR | resuscitation | birth asphyxia | jaundice | LBW | low birth weight | preterm baby | kangaroo | breast feeding | birth injur | cephalhaematoma | caput
+* Neonatology - Other: baby | infant
+# Drugs, Safe Motherhood & Public Health in Obstetrics <= Drugs Obstetrics | Drugs Gynaecology | Public health in Obstetrics
+Drugs in Obstetrics: drug | oxytocic | tocolytic | teratogen | uterotonic | magnesium sulphate | anticonvulsant | antihypertensive
+Maternal Mortality & Safe Motherhood: maternal mortality | MMR | maternal death | safe motherhood | JSY | JSSK | PMSMA | LaQshya | referral | perinatal mortality | PNMR | high risk | obstetric audit | near miss | respectful maternity
+* Public Health in Obstetrics - Other: public health | programme | ethics | consent

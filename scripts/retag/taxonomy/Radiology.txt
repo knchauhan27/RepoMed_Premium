@@ -1,0 +1,9 @@
+; Radiodiagnosis & Radiotherapy - topics follow NMC RD competencies. Questions move here from General Medicine / Surgery.
+# Radiodiagnosis
+Imaging Modalities & Contrast: imaging modalit | contrast (media|agent|reaction) | barium (meal|swallow|enema) | IVU | IVP | intravenous urogra | HSG | hysterosalpingogra | MCU | micturating | RGU | angiogra | mammogra | ultrasonograph | doppler | CT scan | MRI | PET | nuclear medicine | scintigra | isotope scan | radiological investigation | radiograph
+Radiological Signs: radiological sign | X.?ray (finding|sign|feature)s? | sign on X.?ray | chest X.?ray | erect X.?ray | gas under (the )?diaphragm | air.?fluid level | string sign | claw sign | coffee bean | bird.?beak | sunray | onion peel | codman | rugger jersey | bat.?wing | ground glass
+* Radiodiagnosis - Other: radiolog | X.?ray | radiodiagnosis
+# Radiotherapy & Radiation Safety
+Radiotherapy: radiotherapy | radiation therapy | brachytherapy | teletherapy | external beam | gamma knife | radiosensiti | radioresist | fractionation | radiation oncology | radioactive iodine therapy | cobalt
+Radiation Protection & Effects: radiation protection | radiation safety | radiation hazard | ALARA | dosimeter | lead apron | radiation injur | radiation effect | radiation sickness
+* Radiotherapy - Other: radiation

@@ -1,0 +1,49 @@
+; Pediatrics - chapter order follows Ghai Essential Pediatrics / O P Ghai and NMC PE competencies.
+# Growth, Development & Adolescent Health <= Growth & Development
+Normal Growth & Its Disorders: growth | anthropometr | growth chart | WHO growth | short stature | failure to thrive | head circumference | microcephaly | macrocephaly | puberty | bone age
+Development & Developmental Delay: development | milestone | developmental delay | global developmental | autism | ADHD | learning disabilit | intellectual disabilit | cerebral palsy | behaviour problem | enuresis | temper tantrum | breath holding | pica | thumb sucking
+* Growth & Development - Other: adolescent | child
+# Nutrition <= Nutrition
+Infant & Young Child Feeding: breast feed | breastfeed | breast milk | colostrum | exclusive breast | complementary feeding | weaning | IYCF | formula | lactation | baby friendly | BFHI
+Malnutrition: malnutrition | SAM | severe acute malnutrition | MAM | PEM | kwashiorkor | marasmus | wasting | stunting | underweight | F.?75 | F.?100 | RUTF | NRC | obesity
+Micronutrient Deficiencies: vitamin | rickets | scurvy | xerophthalmia | iodine | zinc | iron deficiency | micronutrient | beri.?beri | pellagra
+* Nutrition - Other: nutrition | diet | feeding
+# Immunization <= Immunization
+Immunization Schedule & Vaccines: vaccine | vaccination | immuni[sz]ation | schedule | BCG | OPV | IPV | DPT | pentavalent | MMR | measles | hepatitis b vaccine | rotavirus vaccine | PCV | cold chain | AEFI | mission indradhanush
+* Immunization - Other: immun
+# Neonatology <= Neonatology
+Neonatal Resuscitation & Care: resuscitation | NRP | APGAR | essential newborn | newborn care | thermoregulation | hypothermia | kangaroo | KMC | cord care | vitamin k | normal newborn | newborn reflexes | primitive reflex
+Preterm & Low Birth Weight: preterm | premature | LBW | low birth weight | SGA | IUGR | RDS | respiratory distress syndrome | surfactant | hyaline membrane | NEC | necrotising enterocolitis | ROP | apnoea of prematurity
+Neonatal Jaundice: jaundice | hyperbilirubin | phototherapy | exchange transfusion | kernicterus | physiological jaundice
+Neonatal Infections & Sepsis: sepsis | neonatal infection | omphalitis | ophthalmia neonatorum | TORCH | congenital infection
+Birth Asphyxia & Other Neonatal Problems: birth asphyxia | HIE | hypoxic ischaemic | neonatal seizure | hypoglycaemia | hypoglycemia | hypocalcaemia | birth injur | cephalhaematoma | caput | erb | meconium aspiration | MAS | TTN | transient tachypnoea | polycythaemia | congenital anomal | tracheo.?oesophageal | diaphragmatic hernia
+* Neonatology - Other: neonat | newborn
+# Infectious Diseases <= Infectious Diseases
+Viral Exanthems & Common Viral Infections: measles | rubella | chickenpox | varicella | mumps | dengue | polio | AFP | acute flaccid | HFMD | hand foot mouth | roseola | erythema infectiosum | exanthem | rash | hepatitis | HIV | COVID
+Bacterial & Other Infections: tuberculosis | TB | typhoid | enteric fever | diphtheria | pertussis | whooping | tetanus | malaria | kala.?azar | worm | helminth | meningitis | encephalitis | septic | fever | PUO | scrub typhus | leptospir
+* Infectious Diseases - Other: infection | infectious
+# Systemic Paediatrics: Respiratory & Cardiovascular <= Respiratory System | Cardiovascular System
+Respiratory Disorders: pneumonia | ARI | acute respiratory | bronchiolitis | asthma | croup | stridor | wheez | cough | foreign body | cystic fibrosis | bronchiectasis | IMNCI | fast breathing | chest indrawing | tonsil | otitis | pharyngitis | URTI | empyema
+Congenital & Acquired Heart Disease: congenital heart | CHD | VSD | ASD | PDA | TOF | tetralogy | cyanotic | acyanotic | tet spell | cyanotic spell | coarctation | TGA | eisenmenger | rheumatic fever | rheumatic heart | heart failure | CCF | myocarditis | kawasaki | infective endocarditis
+* Respiratory & CVS - Other: heart | respiratory | lung
+# Systemic Paediatrics: GI, Liver & Renal <= Gastroenterology | Renal System
+Diarrhoea & Dehydration: diarrh | dehydration | ORS | oral rehydration | zinc | dysentery | persistent diarrhoea | cholera | gastroenteritis | plan (a|b|c)
+GI & Liver Disorders: vomiting | constipation | abdominal pain | GERD | celiac | coeliac | malabsorption | hepatitis | liver | hepatomegaly | jaundice | wilson | portal hypertension | GI bleed | intussusception | worm
+Renal Disorders: nephrotic | nephritic | glomerulonephritis | AGN | PSGN | post.?streptococcal | UTI | urinary tract infection | VUR | vesicoureteric | hydronephrosis | AKI | acute kidney | CKD | haematuria | hematuria | proteinuria | renal | posterior urethral valve | HUS | wilms
+* GI & Renal - Other: gastro | kidney
+# Systemic Paediatrics: Neurology <= Central Nervous System
+Seizures & Epilepsy: seizure | convulsion | febrile convulsion | febrile seizure | epilep | status epilepticus | infantile spasm
+CNS Infections & Other Neurological Disorders: meningitis | encephalitis | TBM | tuberculous meningitis | hydrocephalus | neural tube | spina bifida | cerebral palsy | GBS | guillain | AFP | floppy infant | muscular dystrophy | DMD | raised ICP | headache | head injur | coma
+* Neurology - Other: neuro | brain
+# Systemic Paediatrics: Haematology & Oncology <= Hematology | Oncology
+Anaemias & Haemoglobinopathies: anaemia | anemia | iron deficiency | thalass | sickle | haemoly | hemoly | G6PD | aplastic | transfusion
+Bleeding Disorders: bleeding | haemophilia | hemophilia | ITP | thrombocytopenia | purpura | HSP | henoch | DIC | von willebrand
+Childhood Malignancies: leuk(a)?emia | ALL | lymphoma | wilms | neuroblastoma | retinoblastoma | brain tumou?r | malignan | cancer
+* Haematology - Other: blood
+# Endocrinology, Genetics & Miscellaneous <= Endocrinology | Genetics | Toxicology | Dermatology | AETCOM
+Endocrine Disorders: hypothyroid | congenital hypothyroidism | cretinism | thyroid | diabet | DKA | short stature | CAH | congenital adrenal | precocious | ambiguous genitalia | rickets
+Genetic Disorders: genetic | down syndrome | trisomy | turner | klinefelter | chromosom | inborn error | metabolic disorder | phenylketonuria | genetic counsel
+Poisoning, Accidents & Emergencies: poison | kerosene | organophosphate | paracetamol | snake | scorpion | drowning | accident | injury | shock | emergency | PALS | CPR | anaphylaxis
+Child Rights, Ethics & Social Paediatrics: child abuse | child labour | rights | POCSO | adoption | AETCOM | ethics | consent | IMR | infant mortality | child mortality | RBSK | ICDS | school health
+Paediatric Skin Disorders: skin | eczema | scabies | dermatitis | impetigo
+* Miscellaneous Paediatrics - Other: pediatric | paediatric

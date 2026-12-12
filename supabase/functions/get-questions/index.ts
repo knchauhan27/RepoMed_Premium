@@ -46,6 +46,11 @@ const subjectMap: Record<string, string> = {
   Surgery: "Surgery",
   Obstetrics: "Obstetrics",
   Gynaecology: "Gynaecology",
+  Orthopedics: "Orthopedics",
+  Anesthesia: "Anesthesia",
+  Dermatology: "Dermatology",
+  Psychiatry: "Psychiatry",
+  Radiology: "Radiology",
 };
 
 function corsHeaders(request: Request) {

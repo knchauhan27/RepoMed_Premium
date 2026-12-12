@@ -1,0 +1,31 @@
+; Dermatology, Venereology & Leprosy - chapter order follows IADVL textbook / Neena Khanna and NMC DR competencies.
+# Basics of Dermatology
+Structure of Skin & Lesions: structure of skin | layers of skin | primary lesion | secondary lesion | skin lesion | macule | papule | vesicle | bulla | pustule | nikolsky | auspitz | koebner | dermatolog
+* Dermatology - General: skin | cutaneous
+# Infections of Skin
+Bacterial Skin Infections: impetigo | cellulitis | erysipelas | furuncle | carbuncle | folliculitis | pyoderma | SSSS | scalded skin | cutaneous tuberculosis | lupus vulgaris | scrofuloderma
+Fungal Skin Infections: tinea | dermatophyt | ringworm | pityriasis versicolor | tinea versicolor | candidiasis of skin | intertrigo | onychomycosis
+Viral Skin Infections: wart | verruca | molluscum | herpes zoster | herpes simplex | varicella
+Parasitic Infestations: scabies | pediculosis | lice | permethrin
+* Skin Infections - Other: skin infection
+# Leprosy
+Leprosy: leprosy | hansen | lepra reaction | ENL | erythema nodosum leprosum | lepromatous | tuberculoid | borderline leprosy | MDT | multidrug therapy | NLEP | slit skin smear | M\.? leprae | nerve thickening
+* Leprosy - Other: lepr
+# Sexually Transmitted Infections
+STIs & Genital Ulcer Disease: penile ulcer | syphilis | chancre | chancroid | donovanosis | granuloma inguinale | LGV | lymphogranuloma | gonorrh | urethral discharge | genital ulcer | sexually transmitted | STI | STD | syndromic management | genital wart | VDRL
+* STI - Other: venereal
+# Papulosquamous & Inflammatory Disorders
+Psoriasis & Lichen Planus: psoria | lichen planus | pityriasis rosea | papulosquamous
+Eczema & Dermatitis: eczema | dermatitis | atopic | contact dermatitis | seborrh | photodermatitis
+Urticaria & Drug Reactions: rash | urticaria | angioedema | drug eruption | fixed drug | SJS | stevens.?johnson | TEN | toxic epidermal | erythema multiforme | DRESS
+* Inflammatory - Other: erythroderma | exfoliative
+# Vesiculobullous & Connective Tissue Disorders
+Vesiculobullous Disorders: pemphigus | pemphigoid | bullous | dermatitis herpetiformis | vesiculobullous | tzanck
+Cutaneous Connective Tissue Disease: discoid lupus | DLE | cutaneous lupus | morphoea | morphea | scleroderma skin | dermatomyositis
+* Bullous - Other: blister
+# Pigmentary, Appendageal & Other Disorders
+Pigmentary Disorders: acanthosis nigricans | vitiligo | leucoderma | leukoderma | melasma | hyperpigmentation | hypopigmentation | albinism | freckles
+Acne & Appendageal Disorders: acne | rosacea | alopecia | hair loss | hirsutism | nail | sweat gland | hyperhidrosis
+Skin Tumours & Nutritional Dermatoses: skin tumou?r | basal cell carcinoma | squamous cell carcinoma of skin | melanoma | naevus | nevus | keratosis | pellagra | phrynoderma | genodermatoses | ichthyosis | neurofibromatosis
+Dermatological Therapy: topical steroid | topical therapy | phototherapy | PUVA | isotretinoin | dermatological drug | cryotherapy
+* Other Skin Disorders - Other: pruritus | itching

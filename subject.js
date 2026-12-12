@@ -225,6 +225,7 @@ const PremiumPayment = (() => {
     Patho: "SYNAPSE", Pharmac: "SYNAPSE", Micro: "SYNAPSE",
     "PSM/CM": "NEXUS", FM: "NEXUS", ENT: "NEXUS", Ophthal: "NEXUS",
     Medicine: "APEX", Surgery: "APEX", Obstetrics: "APEX", Gynaecology: "APEX", Pediatrics: "APEX",
+    Orthopedics: "APEX", Anesthesia: "APEX", Dermatology: "APEX", Psychiatry: "APEX", Radiology: "APEX",
   };
   async function validateReferral() {
     const input = DOM.get("referral-code");
@@ -255,7 +256,7 @@ const PremiumPayment = (() => {
       EMBRYO: "Anatomy • Physiology • Biochemistry",
       SYNAPSE: "Pathology • Pharmacology • Microbiology",
       NEXUS: "PSM • FMT • ENT • Ophthalmology",
-      APEX: "Medicine • Surgery • OBGY • Pediatrics",
+      APEX: "Medicine • Surgery • OBGY • Pediatrics • Ortho • Anaesthesia • Derm • Psychiatry • Radiology",
     };
     DOM.get("preview-cta-title").textContent = `Unlock all ${State.get("subject")} PYQs with RepoMed ${product}.`;
     DOM.get("preview-cta-detail").textContent = `Includes ${planSubjects[product]} · ₹249/year`;
@@ -1032,6 +1033,11 @@ const SUBJECT_INFO = {
   Obstetrics: { name: "Obstetrics", phase: "final year MBBS" },
   Gynaecology: { name: "Gynaecology", phase: "final year MBBS" },
   Pediatrics: { name: "Pediatrics", phase: "final year MBBS" },
+  Orthopedics: { name: "Orthopaedics", phase: "final year MBBS" },
+  Anesthesia: { name: "Anaesthesiology", phase: "final year MBBS" },
+  Dermatology: { name: "Dermatology, Venereology & Leprosy", phase: "final year MBBS" },
+  Psychiatry: { name: "Psychiatry", phase: "final year MBBS" },
+  Radiology: { name: "Radiodiagnosis & Radiotherapy", phase: "final year MBBS" },
 };
 
 function setMeta(selector, attribute, value) {
