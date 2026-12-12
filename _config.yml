@@ -4,11 +4,13 @@
 # is ever set to "Deploy from a branch", this keeps the branch build from
 # publishing private files (migrations with coupon codes and customer data,
 # server code, tests, docs).
+# Folders end in "/": Jekyll treats a bare name as a prefix, so "supabase"
+# would also drop supabase-config.js, which every page needs.
 exclude:
-  - supabase
-  - tests
-  - scripts
-  - .github
+  - supabase/
+  - tests/
+  - scripts/
+  - .github/
   - deno.json
   - .env.example
   - README.md
