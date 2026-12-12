@@ -867,15 +867,94 @@ async function updateEntitlementBadge(session) {
 }
 
 /* ============================================================
+   SEO: per-subject metadata
+   Keys are the ?name= values used in links and by the question service.
+   ============================================================ */
+const SUBJECT_INFO = {
+  Anatomy: { name: "Anatomy", phase: "1st year MBBS" },
+  Physiology: { name: "Physiology", phase: "1st year MBBS" },
+  Biochemistry: { name: "Biochemistry", phase: "1st year MBBS" },
+  Patho: { name: "Pathology", phase: "2nd year MBBS" },
+  Pharmac: { name: "Pharmacology", phase: "2nd year MBBS" },
+  Micro: { name: "Microbiology", phase: "2nd year MBBS" },
+  "PSM/CM": { name: "Community Medicine (PSM)", phase: "3rd year MBBS" },
+  FM: { name: "Forensic Medicine & Toxicology", phase: "3rd year MBBS" },
+  ENT: { name: "ENT (Otorhinolaryngology)", phase: "3rd year MBBS" },
+  Ophthal: { name: "Ophthalmology", phase: "3rd year MBBS" },
+  Medicine: { name: "General Medicine", phase: "final year MBBS" },
+  Surgery: { name: "General Surgery", phase: "final year MBBS" },
+  Obstetrics: { name: "Obstetrics", phase: "final year MBBS" },
+  Gynaecology: { name: "Gynaecology", phase: "final year MBBS" },
+  Pediatrics: { name: "Pediatrics", phase: "final year MBBS" },
+};
+
+function setMeta(selector, attribute, value) {
+  const element = document.head.querySelector(selector);
+  if (element) element.setAttribute(attribute, value);
+}
+
+function applySubjectSeo(subjectKey, info) {
+  const url = `https://repomed.in/subject.html?name=${subjectKey}`;
+  const title = `${info.name} PYQs – GMERS Gotri & BMC | RepoMed`;
+  const description =
+    `${info.name} previous year questions (PYQs) for ${info.phase} from GMERS Gotri and BMC ` +
+    `university and prelim exams. Filter by year, topic, marks and question type on RepoMed.`;
+  document.title = title;
+  setMeta('meta[name="description"]', "content", description);
+  setMeta('link[rel="canonical"]', "href", url);
+  setMeta('meta[property="og:title"]', "content", title);
+  setMeta('meta[property="og:description"]', "content", description);
+  setMeta('meta[property="og:url"]', "content", url);
+}
+
+// Signed-out visitors (and search engines) get a crawlable subject landing
+// view instead of a redirect. Questions are only returned by the server to
+// signed-in users, so nothing protected is shown here.
+function renderGuestView(info) {
+  DOM.get("loading-state").hidden = true;
+  const topBar = document.querySelector(".top-bar");
+  if (topBar) topBar.style.display = "none";
+  const filtersButton = DOM.get("btn-toggle-filters");
+  if (filtersButton) filtersButton.style.display = "none";
+
+  const panel = document.createElement("section");
+  panel.className = "preview-cta";
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "preview-cta-eyebrow";
+  eyebrow.textContent = `${info.phase} · GMERS Gotri & BMC`;
+  const heading = document.createElement("h2");
+  heading.textContent = `${info.name} previous year questions`;
+  const detail = document.createElement("p");
+  detail.textContent =
+    `Browse ${info.name} PYQs from university and prelim exams, organised by year, topic, ` +
+    `marks and question type. Sign in with a free RepoMed account to start with preview questions.`;
+  const signIn = document.createElement("button");
+  signIn.type = "button";
+  signIn.className = "btn-dark";
+  signIn.textContent = `Sign in to view ${info.name} PYQs`;
+  signIn.addEventListener("click", () => DOM.get("sign-in-btn")?.click());
+  const plans = document.createElement("p");
+  plans.style.marginTop = "14px";
+  const plansLink = document.createElement("a");
+  plansLink.href = "pricing.html";
+  plansLink.textContent = "See RepoMed plans";
+  plans.append(plansLink);
+  panel.append(eyebrow, heading, detail, signIn, plans);
+  DOM.get("questions-list").after(panel);
+}
+
+/* ============================================================
    BOOT
    ============================================================ */
 async function init() {
   const params = new URLSearchParams(window.location.search);
-  const subject = params.get("name") || "Anatomy";
+  const requested = params.get("name");
+  const subject = SUBJECT_INFO[requested] ? requested : "Anatomy";
+  const info = SUBJECT_INFO[subject];
   State.set("subject", subject);
 
-  document.title = `${subject} – RepoMed PYQs`;
-  DOM.get("subject-title").textContent = subject;
+  applySubjectSeo(subject, info);
+  DOM.get("subject-title").textContent = info.name;
 
   DOM.get("loading-state").hidden = false;
   DOM.get("questions-list").innerHTML = "";
@@ -884,11 +963,19 @@ async function init() {
   // Check and update authentication status UI
   await updateAuthUI();
 
-  // Listen for auth state changes
-  if (typeof supabaseClient !== "undefined") {
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-      updateAuthUI();
-    });
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  const signedIn = Boolean(session?.user && session.user.is_anonymous !== true);
+
+  // Reload on sign-in/sign-out so the page switches between guest and question views.
+  supabaseClient.auth.onAuthStateChange((event) => {
+    updateAuthUI();
+    if (event === "SIGNED_OUT" && signedIn) window.location.reload();
+    if (event === "SIGNED_IN" && !signedIn) window.location.reload();
+  });
+
+  if (!signedIn) {
+    renderGuestView(info);
+    return;
   }
 
   try {

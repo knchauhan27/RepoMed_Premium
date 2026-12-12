@@ -281,6 +281,19 @@ body {
   letter-spacing: -0.5px;
 }
 
+.section-heading:has(+ .section-intro) {
+  margin-bottom: 10px;
+}
+
+.section-intro {
+  max-width: 620px;
+  margin: 0 auto 32px;
+  text-align: center;
+  color: var(--gray-500);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
 /* ===========================
    SUBJECT GRID
    =========================== */

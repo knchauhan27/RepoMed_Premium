@@ -41,9 +41,10 @@ jobs:
           set -euo pipefail
           rm -rf _site
           mkdir -p _site/quiz-arena
-          cp CNAME index.html subject.html pricing.html checkout.html \
+          cp CNAME robots.txt sitemap.xml \
+             index.html subject.html pricing.html checkout.html \
              index.css subject.css plans.css \
-             auth.js auth-protect.js plans.js subject.js supabase-config.js \
+             analytics.js auth.js plans.js subject.js supabase-config.js \
              _site/
           cp -R favicon_io libs _site/
           cp quiz-arena/index.html quiz-arena/app.js quiz-arena/styles.css \

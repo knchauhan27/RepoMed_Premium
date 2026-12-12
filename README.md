@@ -34,7 +34,6 @@ RepoMed is a comprehensive web platform providing Previous Year Questions (PYQs)
 ├── checkout.html             # Payment checkout page
 │
 ├── auth.js                   # Authentication UI & logic
-├── auth-protect.js           # Page access protection
 ├── subject.js                # Subject page business logic
 ├── plans.js                  # Pricing & checkout logic
 ├── supabase-config.js        # Supabase client initialization
