@@ -33,11 +33,30 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Stage public site files
+        # Allowlist only. Never publish the repo root: supabase/ (migrations with
+        # coupon codes and customer data), tests/, scripts/ and docs stay private.
+        # A missing file fails the build instead of silently shipping a broken site.
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/quiz-arena
+          cp CNAME index.html subject.html pricing.html checkout.html \
+             index.css subject.css plans.css \
+             auth.js auth-protect.js plans.js subject.js supabase-config.js \
+             _site/
+          cp -R favicon_io libs _site/
+          cp quiz-arena/index.html quiz-arena/app.js quiz-arena/styles.css \
+             quiz-arena/admin.html quiz-arena/admin.js \
+             _site/quiz-arena/
+          if [ -f quiz-arena/question-upload-template.csv ]; then
+            cp quiz-arena/question-upload-template.csv _site/quiz-arena/
+          fi
+          find _site -type f | sort
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
