@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { resolveOffset, resolveResultLimit, scopeQueryToAccess } from "../_shared/question-access.mjs";
+import { computeFacetOptions } from "../_shared/filter-facets.mjs";
 
 type RequestBody = {
   subject?: unknown;
@@ -181,31 +182,23 @@ async function validatePremiumDevice(admin: any, userId: string, deviceToken: st
   return { allowed: true };
 }
 
-async function subjectOptions(admin: any, subject: string) {
+// Filter options narrowed to values that still have questions given the other
+// selected filters (see _shared/filter-facets.mjs). Search text is not used
+// for narrowing; it only affects the question list.
+async function subjectOptions(admin: any, filters: ReturnType<typeof normalizeRequest>) {
   const rows: any[] = [];
   const pageSize = 1000;
   for (let start = 0; ; start += pageSize) {
     const { data, error } = await admin
       .from("questions")
       .select("year, topic, subtopic, exam, marks, type")
-      .eq("subject", subject)
+      .eq("subject", filters.subject)
       .range(start, start + pageSize - 1);
     if (error) throw error;
     rows.push(...data);
     if (data.length < pageSize) break;
   }
-  const unique = (field: string, numeric = false) =>
-    [...new Set(rows.map((row) => row[field]).filter((value) => value !== null && value !== ""))].sort(
-      numeric ? (a, b) => Number(a) - Number(b) : (a, b) => String(a).localeCompare(String(b)),
-    );
-  return {
-    years: unique("year", true).reverse(),
-    topics: unique("topic"),
-    subtopics: unique("subtopic"),
-    exams: unique("exam"),
-    marks: unique("marks", true),
-    types: unique("type"),
-  };
+  return computeFacetOptions(rows, filters);
 }
 
 async function handleRequest(request: Request) {
@@ -299,7 +292,7 @@ async function handleRequest(request: Request) {
   const matchCountPromise = !isPremium && filters.includeTotal
     ? applyFilters(admin.from("questions").select("id", { count: "exact", head: true }), filters)
     : Promise.resolve(null);
-  const optionsPromise = filters.includeOptions ? subjectOptions(admin, filters.subject) : Promise.resolve(undefined);
+  const optionsPromise = filters.includeOptions ? subjectOptions(admin, filters) : Promise.resolve(undefined);
   const [result, matchCount, options] = await Promise.all([resultPromise, matchCountPromise, optionsPromise]);
 
   if (result.error || matchCount?.error) return json(request, { error: "Unable to load questions" }, 500);

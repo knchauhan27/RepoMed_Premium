@@ -462,6 +462,10 @@ const Renderer = (() => {
 
     DOM.buildChipGroup(DOM.get("filter-exam"), options.exams, filters.exams);
 
+    // Options are narrowed server-side to values that still have questions
+    // given the other selected filters, so types re-render with the rest.
+    renderTypeChips(options.types);
+
     // Dim subtopic group if no topic selected
     const subWrap = DOM.get("filter-subtopic");
     subWrap.style.opacity = filters.topics.size === 0 ? "0.45" : "1";
@@ -472,7 +476,7 @@ const Renderer = (() => {
     DOM.get("filter-marks").value = filters.marks;
   }
 
-  /** Render type chips (static after load) */
+  /** Render type chips */
   function renderTypeChips(allTypes) {
     DOM.buildChipGroup(
       DOM.get("filter-type"),
@@ -516,7 +520,6 @@ const Renderer = (() => {
    MODULE: Event Handlers
    ============================================================ */
 const Events = (() => {
-  let _allTypes = [];
 
   function wireAll() {
     // ── Filter panel toggle ──
@@ -577,7 +580,7 @@ const Events = (() => {
       const chip = e.target.closest(".type-chip");
       if (!chip) return;
       State.toggleSetFilter("types", chip.dataset.value);
-      Renderer.renderTypeChips(_allTypes);
+      Renderer.renderTypeChips(State.get("filterOptions").types);
       applyAndRender();
     });
 
@@ -634,7 +637,7 @@ const Events = (() => {
       DOM.get("sort-order").value = "desc";
       State.setSort("by", "year");
       State.setSort("order", "desc");
-      Renderer.renderTypeChips(_allTypes);
+      Renderer.renderTypeChips(State.get("filterOptions").types);
       applyAndRender();
     };
     DOM.get("btn-reset-filters").addEventListener("click", doReset);
@@ -662,11 +665,8 @@ const Events = (() => {
     });
   }
 
-  function setAllTypes(types) {
-    _allTypes = types;
-  }
 
-  return { wireAll, setAllTypes };
+  return { wireAll };
 })();
 
 /* ============================================================
@@ -1002,9 +1002,6 @@ async function init() {
   try {
     await applyAndRender();
 
-    const allTypes = State.get("filterOptions").types;
-    Events.setAllTypes(allTypes);
-    Renderer.renderTypeChips(allTypes);
 
     Events.wireAll();
     PremiumPayment.wire();
