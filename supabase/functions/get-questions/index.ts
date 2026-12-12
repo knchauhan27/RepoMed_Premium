@@ -5,6 +5,7 @@ import { computeFacetOptions } from "../_shared/filter-facets.mjs";
 type RequestBody = {
   subject?: unknown;
   years?: unknown;
+  parts?: unknown;
   topics?: unknown;
   subtopics?: unknown;
   exams?: unknown;
@@ -128,6 +129,7 @@ function normalizeRequest(body: RequestBody) {
   return {
     subject,
     years: integerArray(body.years, "years"),
+    parts: integerArray(body.parts, "parts", 5),
     topics: stringArray(body.topics, "topics"),
     subtopics: stringArray(body.subtopics, "subtopics"),
     exams: stringArray(body.exams, "exams"),
@@ -146,6 +148,7 @@ function normalizeRequest(body: RequestBody) {
 function applyFilters(query: any, filters: ReturnType<typeof normalizeRequest>) {
   query = query.eq("subject", filters.subject);
   if (filters.years.length) query = query.in("year", filters.years);
+  if (filters.parts.length) query = query.in("part", filters.parts);
   if (filters.topics.length) query = query.in("topic", filters.topics);
   if (filters.subtopics.length) query = query.in("subtopic", filters.subtopics);
   if (filters.exams.length) query = query.in("exam", filters.exams);
@@ -191,7 +194,7 @@ async function subjectOptions(admin: any, filters: ReturnType<typeof normalizeRe
   for (let start = 0; ; start += pageSize) {
     const { data, error } = await admin
       .from("questions")
-      .select("year, topic, subtopic, exam, marks, type")
+      .select("year, part, topic, subtopic, exam, marks, type")
       .eq("subject", filters.subject)
       .range(start, start + pageSize - 1);
     if (error) throw error;

@@ -204,6 +204,22 @@
               </div>
             </div>
 
+            <!-- PAPER — multi-chip, shown only for subjects with 2+ papers -->
+            <div class="filter-group filter-group--full" id="filter-paper-group" hidden>
+              <span class="filter-label"
+                >Paper
+                <span class="filter-label-hint">(multi-select)</span></span
+              >
+              <div class="chip-scroll-wrap">
+                <div
+                  class="type-chips"
+                  id="filter-paper"
+                  role="group"
+                  aria-label="Filter by paper"
+                ></div>
+              </div>
+            </div>
+
             <!-- TOPIC — multi-chip -->
             <div class="filter-group filter-group--full">
               <span class="filter-label"
@@ -556,6 +572,6 @@
     </script>
 
     <!-- Subject Page Script -->
-    <script src="subject.js?v=facets-20261212"></script>
+    <script src="subject.js?v=paper-filter-20261212"></script>
   </body>
 </html>

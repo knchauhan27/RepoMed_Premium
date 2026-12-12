@@ -30,11 +30,12 @@ const State = (() => {
     allQuestions: [],
     totalQuestions: 0,
     pagination: { page: 0, limit: 250, hasMore: false },
-    filterOptions: { years: [], topics: [], subtopics: [], exams: [], marks: [], types: [] },
+    filterOptions: { years: [], parts: [], subjectParts: [], topics: [], subtopics: [], exams: [], marks: [], types: [] },
     access: { isPremium: false, previewLimit: 10 },
     searchQuery: "",
     filters: {
       years: new Set(), // ← now multi-select Set
+      parts: new Set(), // paper 1 / paper 2 (questions.part)
       topics: new Set(), // ← now multi-select Set
       subtopics: new Set(), // ← now multi-select Set
       exams: new Set(), // new exam filter
@@ -69,6 +70,7 @@ const State = (() => {
     resetFilters: () => {
       _state.filters = {
         years: new Set(),
+        parts: new Set(),
         topics: new Set(),
         subtopics: new Set(),
         exams: new Set(),
@@ -91,6 +93,7 @@ function buildQuestionRequest({ page = 0, pageSize = 250, includeOptions = true 
   return {
     subject: State.get("subject"),
     years: [...filters.years],
+    parts: [...filters.parts],
     topics: [...filters.topics],
     subtopics: [...filters.subtopics],
     exams: [...filters.exams],
@@ -452,6 +455,13 @@ const Renderer = (() => {
       String(v),
     );
 
+    // Paper chips only for subjects that have more than one paper.
+    const paperGroup = DOM.get("filter-paper-group");
+    if (paperGroup) {
+      paperGroup.hidden = (options.subjectParts ?? []).length < 2;
+      DOM.buildChipGroup(DOM.get("filter-paper"), options.parts ?? [], filters.parts, (v) => `Paper ${v}`);
+    }
+
     DOM.buildChipGroup(DOM.get("filter-topic"), options.topics, filters.topics);
 
     DOM.buildChipGroup(
@@ -491,6 +501,7 @@ const Renderer = (() => {
     const s = State.get("searchQuery");
     let count =
       f.years.size +
+      f.parts.size +
       f.topics.size +
       f.subtopics.size +
       f.exams.size +
@@ -538,6 +549,16 @@ const Events = (() => {
       const val = Number(chip.dataset.value);
       State.toggleSetFilter("years", val);
       // Cascade: reset topics + subtopics when year selection changes
+      State.setSetFilter("topics", []);
+      State.setSetFilter("subtopics", []);
+      applyAndRender();
+    });
+
+    // ── PAPER chips ── topics differ by paper, so reset them like year does
+    DOM.get("filter-paper").addEventListener("click", (e) => {
+      const chip = e.target.closest(".type-chip");
+      if (!chip) return;
+      State.toggleSetFilter("parts", Number(chip.dataset.value));
       State.setSetFilter("topics", []);
       State.setSetFilter("subtopics", []);
       applyAndRender();

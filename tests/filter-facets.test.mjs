@@ -48,3 +48,35 @@ test("selected values stay visible even when other filters exclude them", () => 
 test("year values from the request are compared as numbers", () => {
   assert.deepEqual(computeFacetOptions(rows, { years: ["2020"] }).topics, ["Upper Limb"]);
 });
+
+const paperRows = [
+  { year: 2019, part: 1, topic: "Cardiology", subtopic: "MI", exam: "Uni", marks: 5, type: "SAQ" },
+  { year: 2019, part: 2, topic: "Neurology", subtopic: "Stroke", exam: "Uni", marks: 10, type: "LAQ" },
+  { year: 2020, part: 2, topic: "Neurology", subtopic: "Epilepsy", exam: "Pre", marks: 5, type: "SAQ" },
+  { year: 2021, part: null, topic: "Cardiology", subtopic: "Heart Failure", exam: "Uni", marks: 5, type: "SAQ" },
+];
+
+test("papers are offered as a facet and subjectParts lists every paper of the subject", () => {
+  const o = computeFacetOptions(paperRows, {});
+  assert.deepEqual(o.parts, [1, 2]);
+  assert.deepEqual(o.subjectParts, [1, 2]);
+});
+
+test("selecting a paper narrows topics and years; the paper group does not narrow itself", () => {
+  const o = computeFacetOptions(paperRows, { parts: [2] });
+  assert.deepEqual(o.topics, ["Neurology"]);
+  assert.deepEqual(o.years, [2020, 2019]);
+  assert.deepEqual(o.parts, [1, 2]);
+});
+
+test("a year with only one paper narrows the paper chips but subjectParts stays complete", () => {
+  const o = computeFacetOptions(paperRows, { years: [2020] });
+  assert.deepEqual(o.parts, [2]);
+  assert.deepEqual(o.subjectParts, [1, 2]);
+});
+
+test("single-paper subjects report one paper so the page can hide the filter", () => {
+  const o = computeFacetOptions([{ year: 2020, part: 1, topic: "Ear", subtopic: "Otitis", exam: "Uni", marks: 5, type: "SAQ" }], {});
+  assert.deepEqual(o.subjectParts, [1]);
+  assert.deepEqual(computeFacetOptions([{ year: 2020, part: null, topic: "CNS", subtopic: "Opioids", exam: "Uni", marks: 5, type: "SAQ" }], {}).subjectParts, []);
+});

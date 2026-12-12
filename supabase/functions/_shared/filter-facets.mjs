@@ -8,6 +8,7 @@
 
 const FACETS = [
   { key: "years", field: "year", numeric: true },
+  { key: "parts", field: "part", numeric: true },
   { key: "topics", field: "topic" },
   { key: "subtopics", field: "subtopic" },
   { key: "exams", field: "exam" },
@@ -56,5 +57,9 @@ export function computeFacetOptions(rows, filters = {}) {
     );
   }
   options.years.reverse(); // newest first, as the page expects
+  // Every paper the subject has, ignoring filters: the page only shows the
+  // Paper filter for subjects with more than one paper.
+  options.subjectParts = [...new Set(rows.map((row) => row.part).filter((part) => !isBlank(part)).map(Number))]
+    .sort((a, b) => a - b);
   return options;
 }

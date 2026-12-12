@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { PDFDocument, StandardFonts, rgb } from "https://esm.sh/pdf-lib@1.17.1";
 
 type RequestBody = {
-  subject?: unknown; years?: unknown; topics?: unknown; subtopics?: unknown;
+  subject?: unknown; years?: unknown; parts?: unknown; topics?: unknown; subtopics?: unknown;
   exams?: unknown; marks?: unknown; types?: unknown; search?: unknown;
   sortBy?: unknown; sortOrder?: unknown;
 };
@@ -56,7 +56,7 @@ function normalizeRequest(body: RequestBody) {
   const marks = body.marks === undefined || body.marks === null || body.marks === "" ? null : Number(body.marks);
   if (marks !== null && (!Number.isFinite(marks) || marks < 0)) throw new Error("marks is invalid");
   return {
-    subject, years: integerArray(body.years, "years"), topics: stringArray(body.topics, "topics"),
+    subject, years: integerArray(body.years, "years"), parts: integerArray(body.parts, "parts"), topics: stringArray(body.topics, "topics"),
     subtopics: stringArray(body.subtopics, "subtopics"), exams: stringArray(body.exams, "exams"),
     types: stringArray(body.types, "types"), marks,
     search: body.search === undefined || body.search === null || body.search === "" ? "" : requiredString(body.search, "search", 200),
@@ -67,6 +67,7 @@ function normalizeRequest(body: RequestBody) {
 function applyFilters(query: any, filters: ReturnType<typeof normalizeRequest>) {
   query = query.eq("subject", filters.subject);
   if (filters.years.length) query = query.in("year", filters.years);
+  if (filters.parts.length) query = query.in("part", filters.parts);
   if (filters.topics.length) query = query.in("topic", filters.topics);
   if (filters.subtopics.length) query = query.in("subtopic", filters.subtopics);
   if (filters.exams.length) query = query.in("exam", filters.exams);
@@ -108,7 +109,7 @@ async function buildPdf(questions: Question[], subject: string, filters: ReturnT
   cover.drawText(cleanText(subject), { x: 205, y: y + 4, size: 17, font: bold, color: rgb(1, 1, 1) }); y -= 45;
   cover.drawText(`Downloaded by: ${cleanText(email ?? "Premium member")}`, { x: margin, y, size: 10, font: regular, color: dark }); y -= 30;
   cover.drawText("Applied Filters", { x: margin, y, size: 14, font: bold, color: dark }); y -= 22;
-  const rows = [["Years", filters.years.join(", ") || "All"], ["Topics", filters.topics.join(", ") || "All"], ["Subtopics", filters.subtopics.join(", ") || "All"], ["Exams", filters.exams.join(", ") || "All"], ["Marks", filters.marks === null ? "All" : `${filters.marks}m`], ["Types", filters.types.join(", ") || "All"], ["Search", filters.search || "All"]];
+  const rows = [["Years", filters.years.join(", ") || "All"], ["Papers", filters.parts.map((part) => `Paper ${part}`).join(", ") || "All"], ["Topics", filters.topics.join(", ") || "All"], ["Subtopics", filters.subtopics.join(", ") || "All"], ["Exams", filters.exams.join(", ") || "All"], ["Marks", filters.marks === null ? "All" : `${filters.marks}m`], ["Types", filters.types.join(", ") || "All"], ["Search", filters.search || "All"]];
   for (const [label, value] of rows) { cover.drawText(`${label}:`, { x: margin, y, size: 10, font: bold, color: dark }); const lines = wrap(cleanText(value), regular, 10, 380); lines.forEach((line, index) => cover.drawText(line, { x: 135, y: y - index * 14, size: 10, font: regular, color: dark })); y -= Math.max(18, lines.length * 14); }
   cover.drawText("Generated for academic use only. Not for commercial redistribution.", { x: 110, y: 60, size: 9, font: regular, color: rgb(.48, .48, .52) });
   cover.drawText("brainspirebaroda@gmail.com  |  www.repomed.in", { x: 160, y: 43, size: 9, font: regular, color: rgb(.48, .48, .52) });
