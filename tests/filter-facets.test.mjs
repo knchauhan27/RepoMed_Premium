@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { computeFacetOptions } from "../supabase/functions/_shared/filter-facets.mjs";
+import { computeFacetOptions, filterAndSortQuestions } from "../supabase/functions/_shared/filter-facets.mjs";
 
 const rows = [
   { year: 2019, topic: "Upper Limb", subtopic: "Brachial Plexus", exam: "Uni", marks: 5, type: "SAQ" },
@@ -79,4 +79,28 @@ test("single-paper subjects report one paper so the page can hide the filter", (
   const o = computeFacetOptions([{ year: 2020, part: 1, topic: "Ear", subtopic: "Otitis", exam: "Uni", marks: 5, type: "SAQ" }], {});
   assert.deepEqual(o.subjectParts, [1]);
   assert.deepEqual(computeFacetOptions([{ year: 2020, part: null, topic: "CNS", subtopic: "Opioids", exam: "Uni", marks: 5, type: "SAQ" }], {}).subjectParts, []);
+});
+
+const questionRows = [
+  { id: "a", year: 2019, part: 1, topic: "Thorax", subtopic: "Heart", exam: "Uni", marks: 5, type: "SAQ", question: "Describe the Heart valves" },
+  { id: "b", year: 2021, part: 2, topic: "Upper Limb", subtopic: "Axilla", exam: "Pre", marks: 10, type: "LAQ", question: "Axilla boundaries" },
+  { id: "c", year: null, part: null, topic: "Thorax", subtopic: "Lungs", exam: "Uni", marks: 2, type: "VSQ", question: "lung root 100%_done" },
+  { id: "d", year: 2021, part: 1, topic: "Thorax", subtopic: "Heart", exam: "Uni", marks: 5, type: "SAQ", question: "Coronary circulation of heart" },
+];
+
+test("local filtering ANDs every group and matches search case-insensitively", () => {
+  const ids = (request) => filterAndSortQuestions(questionRows, request).map((q) => q.id);
+  assert.deepEqual(ids({ topics: ["Thorax"], search: "HEART" }), ["d", "a"]);
+  assert.deepEqual(ids({ years: [2021], parts: [1] }), ["d"]);
+  assert.deepEqual(ids({ marks: "5", types: ["SAQ"], exams: ["Uni"] }), ["d", "a"]);
+  assert.deepEqual(ids({ search: "100%_" }), ["c"]);
+  assert.deepEqual(ids({ parts: [1, 2] }), ["b", "d", "a"]);
+});
+
+test("local sorting puts missing values last in both directions and ties break by id", () => {
+  const ids = (request) => filterAndSortQuestions(questionRows, request).map((q) => q.id);
+  assert.deepEqual(ids({ sortBy: "year", sortOrder: "desc" }), ["b", "d", "a", "c"]);
+  assert.deepEqual(ids({ sortBy: "year", sortOrder: "asc" }), ["a", "b", "d", "c"]);
+  assert.deepEqual(ids({ sortBy: "marks", sortOrder: "asc" }), ["c", "a", "d", "b"]);
+  assert.deepEqual(ids({ sortBy: "topic", sortOrder: "asc" }), ["a", "c", "d", "b"]);
 });

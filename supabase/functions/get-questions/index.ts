@@ -18,6 +18,7 @@ type RequestBody = {
   pageSize?: unknown;
   includeOptions?: unknown;
   includeTotal?: unknown;
+  loadAll?: unknown;
 };
 
 const defaultAllowedOrigins =
@@ -142,6 +143,7 @@ function normalizeRequest(body: RequestBody) {
     pageSize: body.pageSize,
     includeOptions: body.includeOptions !== false,
     includeTotal: body.includeTotal !== false,
+    loadAll: body.loadAll === true,
   };
 }
 
@@ -185,23 +187,41 @@ async function validatePremiumDevice(admin: any, userId: string, deviceToken: st
   return { allowed: true };
 }
 
-// Filter options narrowed to values that still have questions given the other
-// selected filters (see _shared/filter-facets.mjs). Search text is not used
-// for narrowing; it only affects the question list.
-async function subjectOptions(admin: any, filters: ReturnType<typeof normalizeRequest>) {
-  const rows: any[] = [];
+const QUESTION_COLUMNS = "id, college, subject, part, year, exam, marks, type, topic, subtopic, question";
+const FACET_COLUMNS = "year, part, topic, subtopic, exam, marks, type";
+
+// Reads every row of a subject: one count, then all 1000-row pages in parallel.
+async function fetchSubjectRows(admin: any, subject: string, columns: string) {
+  const { count, error } = await admin.from("questions").select("id", { count: "exact", head: true }).eq("subject", subject);
+  if (error) throw error;
   const pageSize = 1000;
-  for (let start = 0; ; start += pageSize) {
-    const { data, error } = await admin
-      .from("questions")
-      .select("year, part, topic, subtopic, exam, marks, type")
-      .eq("subject", filters.subject)
-      .range(start, start + pageSize - 1);
-    if (error) throw error;
-    rows.push(...data);
-    if (data.length < pageSize) break;
+  const pages = Math.ceil((count ?? 0) / pageSize);
+  const results = await Promise.all(
+    Array.from({ length: pages }, (_, index) =>
+      admin.from("questions").select(columns).eq("subject", subject).order("id")
+        .range(index * pageSize, index * pageSize + pageSize - 1)
+    ),
+  );
+  const rows: any[] = [];
+  for (const result of results) {
+    if (result.error) throw result.error;
+    rows.push(...result.data);
   }
-  return computeFacetOptions(rows, filters);
+  return rows;
+}
+
+// Filter-option rows per subject, kept in this function instance's memory so a
+// filter click does not re-read the whole subject. Options can lag a question
+// import by up to the TTL.
+const FACET_CACHE_TTL_MS = 5 * 60 * 1000;
+const facetRowCache = new Map<string, { at: number; rows: Promise<any[]> }>();
+function cachedFacetRows(admin: any, subject: string) {
+  const hit = facetRowCache.get(subject);
+  if (hit && Date.now() - hit.at < FACET_CACHE_TTL_MS) return hit.rows;
+  const rows = fetchSubjectRows(admin, subject, FACET_COLUMNS);
+  facetRowCache.set(subject, { at: Date.now(), rows });
+  rows.catch(() => facetRowCache.delete(subject));
+  return rows;
 }
 
 async function handleRequest(request: Request) {
@@ -216,15 +236,23 @@ async function handleRequest(request: Request) {
 
   const admin = createClient(url, serverApiKey, { auth: { persistSession: false } });
   const token = authorization.slice("Bearer ".length);
-  const { data: userData, error: userError } = await admin.auth.getUser(token);
+  const [{ data: userData, error: userError }, body] = await Promise.all([
+    admin.auth.getUser(token),
+    request.json().catch(() => null),
+  ]);
   if (userError || !userData.user) return json(request, { error: "Invalid session" }, 401);
 
   let filters;
   try {
-    filters = normalizeRequest(await request.json());
+    filters = normalizeRequest(body ?? {});
   } catch (error) {
     return json(request, { error: error instanceof Error ? error.message : "Invalid request" }, 400);
   }
+
+  // Start reading filter-option rows now (usually a cache hit) so it overlaps
+  // the entitlement checks below.
+  const facetRowsPromise = filters.includeOptions ? cachedFacetRows(admin, filters.subject) : null;
+  facetRowsPromise?.catch(() => {});
 
   // Do not put an RPC in the request hot path. The service-role Edge Function
   // can safely evaluate normalized entitlements with ordinary read queries.
@@ -250,30 +278,37 @@ async function handleRequest(request: Request) {
   const productIds = (entitlementRows ?? []).map((row: { product_id: string }) => row.product_id);
   let isPremium = false;
   if (productIds.length) {
+    // One query for active products and the subjects each one covers.
     const { data: products, error: productsError } = await admin
       .from("products")
-      .select("id, all_access")
+      .select("id, all_access, product_subjects(subject_key)")
       .in("id", productIds)
       .eq("active", true);
     if (productsError) return json(request, { error: "Unable to check access" }, 500);
-    if ((products ?? []).some((product: { all_access: boolean }) => product.all_access)) {
-      isPremium = true;
-    } else {
-      const activeProductIds = (products ?? []).map((product: { id: string }) => product.id);
-      if (activeProductIds.length) {
-        const { data: mappings, error: mappingError } = await admin
-          .from("product_subjects")
-          .select("product_id")
-          .in("product_id", activeProductIds)
-          .eq("subject_key", filters.subject);
-        if (mappingError) return json(request, { error: "Unable to check access" }, 500);
-        isPremium = (mappings ?? []).length > 0;
-      }
-    }
+    isPremium = (products ?? []).some((product: { all_access: boolean; product_subjects?: { subject_key: string }[] }) =>
+      product.all_access || (product.product_subjects ?? []).some((mapping) => mapping.subject_key === filters.subject)
+    );
   }
   if (isPremium) {
     const device = await validatePremiumDevice(admin, userData.user.id, request.headers.get("x-repomed-device") ?? "");
     if (!device.allowed) return json(request, { error: device.error }, device.status);
+  }
+
+  // Premium users can load the whole subject once and filter in the browser.
+  // They already have access to every row; free users never take this path.
+  if (isPremium && filters.loadAll) {
+    const rows = await fetchSubjectRows(admin, filters.subject, QUESTION_COLUMNS);
+    return json(request, {
+      mode: "all",
+      questions: rows,
+      total: rows.length,
+      limit: rows.length,
+      offset: 0,
+      page: 0,
+      hasMore: false,
+      access: { isPremium: true, previewLimit: null, freeSampleOnly: false },
+      options: computeFacetOptions(rows, filters),
+    });
   }
   const pageSize = resolveResultLimit(isPremium, filters.pageSize);
   const offset = resolveOffset(isPremium, filters.page, pageSize);
@@ -282,7 +317,7 @@ async function handleRequest(request: Request) {
   const resultPromise = scopeQueryToAccess(
     applyFilters(
       admin.from("questions").select(
-        "id, college, subject, part, year, exam, marks, type, topic, subtopic, question",
+        QUESTION_COLUMNS,
         isPremium && filters.includeTotal ? { count: "exact" } : undefined,
       ),
       filters,
@@ -295,7 +330,9 @@ async function handleRequest(request: Request) {
   const matchCountPromise = !isPremium && filters.includeTotal
     ? applyFilters(admin.from("questions").select("id", { count: "exact", head: true }), filters)
     : Promise.resolve(null);
-  const optionsPromise = filters.includeOptions ? subjectOptions(admin, filters) : Promise.resolve(undefined);
+  const optionsPromise = facetRowsPromise
+    ? facetRowsPromise.then((rows) => computeFacetOptions(rows, filters))
+    : Promise.resolve(undefined);
   const [result, matchCount, options] = await Promise.all([resultPromise, matchCountPromise, optionsPromise]);
 
   if (result.error || matchCount?.error) return json(request, { error: "Unable to load questions" }, 500);

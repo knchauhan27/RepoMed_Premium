@@ -63,3 +63,45 @@ export function computeFacetOptions(rows, filters = {}) {
     .sort((a, b) => a - b);
   return options;
 }
+
+// Filters and sorts a subject's questions in the browser, matching what
+// get-questions does on the server: every filter group is ANDed, search is a
+// case-insensitive substring of the question text, and sorting puts missing
+// values last, then breaks ties by id.
+export function filterAndSortQuestions(rows, request = {}) {
+  const years = new Set((request.years ?? []).map(Number));
+  const parts = new Set((request.parts ?? []).map(Number));
+  const topics = new Set(request.topics ?? []);
+  const subtopics = new Set(request.subtopics ?? []);
+  const exams = new Set(request.exams ?? []);
+  const types = new Set(request.types ?? []);
+  const marks = isBlank(request.marks) ? null : Number(request.marks);
+  const search = (request.search ?? "").trim().toLowerCase();
+
+  const matches = rows.filter((row) =>
+    (!years.size || (!isBlank(row.year) && years.has(Number(row.year)))) &&
+    (!parts.size || (!isBlank(row.part) && parts.has(Number(row.part)))) &&
+    (!topics.size || topics.has(row.topic)) &&
+    (!subtopics.size || subtopics.has(row.subtopic)) &&
+    (!exams.size || exams.has(row.exam)) &&
+    (!types.size || types.has(row.type)) &&
+    (marks === null || Number(row.marks) === marks) &&
+    (!search || String(row.question ?? "").toLowerCase().includes(search))
+  );
+
+  const sortBy = ["year", "marks", "topic", "subtopic"].includes(request.sortBy) ? request.sortBy : "year";
+  const direction = request.sortOrder === "asc" ? 1 : -1;
+  const numeric = sortBy === "year" || sortBy === "marks";
+  return matches.sort((a, b) => {
+    const aMissing = isBlank(a[sortBy]);
+    const bMissing = isBlank(b[sortBy]);
+    if (aMissing !== bMissing) return aMissing ? 1 : -1;
+    if (!aMissing) {
+      const order = numeric
+        ? Number(a[sortBy]) - Number(b[sortBy])
+        : String(a[sortBy]).localeCompare(String(b[sortBy]));
+      if (order) return order * direction;
+    }
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
+}

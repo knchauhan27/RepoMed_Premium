@@ -47,6 +47,10 @@ jobs:
              analytics.js auth.js plans.js subject.js supabase-config.js \
              _site/
           cp -R favicon_io libs _site/
+          # Shared filter logic: the subject page imports this same file the
+          # server uses, so it is published at the same path (logic only).
+          mkdir -p _site/supabase/functions/_shared
+          cp supabase/functions/_shared/filter-facets.mjs _site/supabase/functions/_shared/
           find _site -type f | sort
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

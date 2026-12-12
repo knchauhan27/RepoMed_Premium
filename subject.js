@@ -87,7 +87,7 @@ const State = (() => {
   };
 })();
 
-function buildQuestionRequest({ page = 0, pageSize = 250, includeOptions = true } = {}) {
+function buildQuestionRequest({ page = 0, pageSize = 250, includeOptions = true, loadAll = false } = {}) {
   const filters = State.get("filters");
   const sort = State.getSort();
   return {
@@ -105,6 +105,7 @@ function buildQuestionRequest({ page = 0, pageSize = 250, includeOptions = true 
     page,
     pageSize,
     includeOptions,
+    loadAll,
   };
 }
 
@@ -125,19 +126,85 @@ const DeviceIdentity = (() => {
    MODULE: Data Loader
    ============================================================ */
 const DataLoader = (() => {
+  // Recent server responses by request, so returning to a filter combination
+  // is instant. Only server-filtered (free-user) responses are cached; a
+  // full-subject load is kept by LocalQuestions instead.
+  const CACHE_TTL_MS = 5 * 60 * 1000;
+  const CACHE_MAX = 60;
+  const cache = new Map();
+
   async function loadData(paging) {
+    const body = buildQuestionRequest(paging);
+    const key = JSON.stringify(body);
+    const hit = cache.get(key);
+    if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.data;
+
     const { data, error } = await supabaseClient.functions.invoke(
       "get-questions",
-      { body: buildQuestionRequest(paging), headers: { "x-repomed-device": DeviceIdentity.token() } },
+      { body, headers: { "x-repomed-device": DeviceIdentity.token() } },
     );
     if (error) throw error;
     if (!data || !Array.isArray(data.questions) || typeof data.total !== "number") {
       throw new Error("Question service returned an invalid response");
     }
+    if (data.mode !== "all") {
+      cache.set(key, { at: Date.now(), data });
+      if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
+    }
     return data;
   }
 
-  return { loadData };
+  function clearCache() {
+    cache.clear();
+  }
+
+  return { loadData, clearCache };
+})();
+
+/* ============================================================
+   MODULE: Local questions (premium)
+   Premium users receive the whole subject once; after that every filter,
+   search and sort change is computed in the browser with the same logic the
+   server uses (supabase/functions/_shared/filter-facets.mjs).
+   ============================================================ */
+const LocalQuestions = (() => {
+  let facets = null;
+  let rows = null;
+  let rowsSubject = null;
+
+  async function loadModule() {
+    if (!facets) facets = await import("./supabase/functions/_shared/filter-facets.mjs?v=20261212");
+    return facets;
+  }
+
+  function isReady() {
+    return Boolean(facets) && rows !== null && rowsSubject === State.get("subject");
+  }
+
+  function setRows(questions) {
+    rows = questions;
+    rowsSubject = State.get("subject");
+  }
+
+  function clear() {
+    rows = null;
+    rowsSubject = null;
+  }
+
+  function query(request) {
+    const questions = facets.filterAndSortQuestions(rows, request);
+    return {
+      questions,
+      total: questions.length,
+      page: 0,
+      limit: questions.length,
+      hasMore: false,
+      access: { isPremium: true, previewLimit: null, freeSampleOnly: false },
+      options: facets.computeFacetOptions(rows, request),
+    };
+  }
+
+  return { loadModule, isReady, setRows, clear, query };
 })();
 
 async function getFunctionErrorMessage(error, fallback) {
@@ -212,6 +279,7 @@ const PremiumPayment = (() => {
       if (referral?.finalAmount === 0) {
         const { data, error } = await supabaseClient.functions.invoke("redeem-free-referral", { body: { referralCode: referral.code } });
         if (error || !data?.premium) throw new Error(await getFunctionErrorMessage(error, "Unable to redeem referral code"));
+        DataLoader.clearCache();
         await applyAndRender();
         alert("Referral redeemed. Premium access is now active.");
         return;
@@ -250,6 +318,7 @@ const PremiumPayment = (() => {
             if (verificationError || !verification?.premium) {
               throw new Error(await getFunctionErrorMessage(verificationError, "Payment verification failed"));
             }
+            DataLoader.clearCache();
             await applyAndRender();
             alert("Payment verified. Premium access is now active.");
           } catch (error) {
@@ -362,7 +431,27 @@ const DOM = (() => {
    MODULE: Renderer
    ============================================================ */
 const Renderer = (() => {
+  // Large result sets render in batches: the first screenful synchronously,
+  // the rest in later tasks, so a filter click paints immediately. A newer
+  // render cancels any batches still pending.
+  const FIRST_BATCH = 40;
+  const LATER_BATCH = 300;
+  let renderToken = 0;
+
+  function appendCards(list, questions, searchQuery) {
+    const frag = document.createDocumentFragment();
+    questions.forEach((q) => {
+      const article = document.createElement("article");
+      article.className = "q-card";
+      article.setAttribute("role", "listitem");
+      article.innerHTML = buildCardHTML(q, searchQuery);
+      frag.appendChild(article);
+    });
+    list.appendChild(frag);
+  }
+
   function renderCards(questions, searchQuery) {
+    const token = ++renderToken;
     const list = DOM.get("questions-list");
     const empty = DOM.get("empty-state");
     const meta = DOM.get("results-meta");
@@ -393,17 +482,16 @@ const Renderer = (() => {
 
     empty.hidden = true;
 
-    const frag = document.createDocumentFragment();
-    questions.forEach((q) => {
-      const article = document.createElement("article");
-      article.className = "q-card";
-      article.setAttribute("role", "listitem");
-      article.innerHTML = buildCardHTML(q, searchQuery);
-      frag.appendChild(article);
-    });
-
     list.innerHTML = "";
-    list.appendChild(frag);
+    appendCards(list, questions.slice(0, FIRST_BATCH), searchQuery);
+    let next = FIRST_BATCH;
+    const appendNextBatch = () => {
+      if (token !== renderToken || next >= questions.length) return;
+      appendCards(list, questions.slice(next, next + LATER_BATCH), searchQuery);
+      next += LATER_BATCH;
+      setTimeout(appendNextBatch, 0);
+    };
+    setTimeout(appendNextBatch, 0);
 
     if (freeSample) {
       const n = questions.length;
@@ -775,7 +863,23 @@ function triggerCSVExport() {
 let latestRequest = 0;
 async function applyAndRender() {
   const requestId = ++latestRequest;
-  const response = await DataLoader.loadData({ page: 0, pageSize: 250, includeOptions: true });
+  let response;
+  if (LocalQuestions.isReady()) {
+    response = LocalQuestions.query(buildQuestionRequest());
+  } else {
+    // Ask for the whole subject; the server only honours this for premium
+    // users. Without the shared filter module, fall back to server paging.
+    const canFilterLocally = await LocalQuestions.loadModule().then(() => true, (error) => {
+      console.warn("Local filtering unavailable; using server filtering", error);
+      return false;
+    });
+    response = await DataLoader.loadData({ page: 0, pageSize: 250, includeOptions: true, loadAll: canFilterLocally });
+    if (response.mode === "all") {
+      LocalQuestions.setRows(response.questions);
+      if (requestId !== latestRequest) return;
+      response = LocalQuestions.query(buildQuestionRequest());
+    }
+  }
   if (requestId !== latestRequest) return;
 
   State.set("allQuestions", response.questions);
