@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  FREE_PREVIEW_COLUMN,
   PREVIEW_LIMIT,
   PREMIUM_PAGE_LIMIT,
   hasActiveEntitlement,
   resolveOffset,
   resolveResultLimit,
+  scopeQueryToAccess,
 } from "../supabase/functions/_shared/question-access.mjs";
 
 test("a missing or expired entitlement remains on the 10-question preview", () => {
@@ -31,4 +33,23 @@ test("revoked entitlements never grant premium access", () => {
     hasActiveEntitlement({ status: "revoked", expires_at: null, revoked_at: "2026-09-01T00:00:00Z" }),
     false,
   );
+});
+
+function fakeQuery() {
+  const calls = [];
+  const query = { calls, eq(column, value) { calls.push(["eq", column, value]); return query; } };
+  return query;
+}
+
+test("free users are always restricted to the fixed preview sample", () => {
+  const query = fakeQuery();
+  assert.equal(scopeQueryToAccess(query, false), query);
+  assert.deepEqual(query.calls, [["eq", FREE_PREVIEW_COLUMN, true]]);
+  assert.equal(FREE_PREVIEW_COLUMN, "is_free_preview");
+});
+
+test("premium users are not restricted to the preview sample", () => {
+  const query = fakeQuery();
+  assert.equal(scopeQueryToAccess(query, true), query);
+  assert.deepEqual(query.calls, []);
 });

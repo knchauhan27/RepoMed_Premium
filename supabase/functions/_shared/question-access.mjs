@@ -23,3 +23,12 @@ export function resolveOffset(isPremium, page, pageSize) {
   if (!Number.isInteger(parsed) || parsed < 0) return 0;
   return parsed * pageSize;
 }
+
+// Free users only ever see the fixed preview sample of a subject
+// (questions.is_free_preview, see migration 20261212000000). Filters narrow
+// that sample; they can never reach other questions.
+export const FREE_PREVIEW_COLUMN = "is_free_preview";
+
+export function scopeQueryToAccess(query, isPremium) {
+  return isPremium ? query : query.eq(FREE_PREVIEW_COLUMN, true);
+}

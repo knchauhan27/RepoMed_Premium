@@ -1,5 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { resolveOffset, resolveResultLimit } from "../_shared/question-access.mjs";
+import { resolveOffset, resolveResultLimit, scopeQueryToAccess } from "../_shared/question-access.mjs";
 
 type RequestBody = {
   subject?: unknown;
@@ -281,23 +281,31 @@ async function handleRequest(request: Request) {
   }
   const pageSize = resolveResultLimit(isPremium, filters.pageSize);
   const offset = resolveOffset(isPremium, filters.page, pageSize);
-  const resultPromise = applyFilters(
-    admin.from("questions").select(
-      "id, college, subject, part, year, exam, marks, type, topic, subtopic, question",
-      filters.includeTotal ? { count: "exact" } : undefined,
+  // Free users: rows come only from the fixed preview sample, while the total
+  // still counts every match so the page can show what Premium unlocks.
+  const resultPromise = scopeQueryToAccess(
+    applyFilters(
+      admin.from("questions").select(
+        "id, college, subject, part, year, exam, marks, type, topic, subtopic, question",
+        isPremium && filters.includeTotal ? { count: "exact" } : undefined,
+      ),
+      filters,
     ),
-    filters,
+    isPremium,
   )
     .order(filters.sortBy, { ascending: filters.ascending, nullsFirst: false })
     .order("id", { ascending: true })
     .range(offset, offset + pageSize - 1);
+  const matchCountPromise = !isPremium && filters.includeTotal
+    ? applyFilters(admin.from("questions").select("id", { count: "exact", head: true }), filters)
+    : Promise.resolve(null);
   const optionsPromise = filters.includeOptions ? subjectOptions(admin, filters.subject) : Promise.resolve(undefined);
-  const [result, options] = await Promise.all([resultPromise, optionsPromise]);
+  const [result, matchCount, options] = await Promise.all([resultPromise, matchCountPromise, optionsPromise]);
 
-  if (result.error) return json(request, { error: "Unable to load questions" }, 500);
+  if (result.error || matchCount?.error) return json(request, { error: "Unable to load questions" }, 500);
 
   const questions = result.data ?? [];
-  const total = filters.includeTotal ? result.count ?? 0 : null;
+  const total = !filters.includeTotal ? null : isPremium ? result.count ?? 0 : matchCount?.count ?? 0;
   const page = isPremium ? Math.floor(offset / pageSize) : 0;
   const hasMore = isPremium && (filters.includeTotal
     ? offset + questions.length < (total ?? 0)
@@ -312,6 +320,7 @@ async function handleRequest(request: Request) {
     access: {
       isPremium,
       previewLimit: isPremium ? null : pageSize,
+      freeSampleOnly: !isPremium,
     },
   };
 

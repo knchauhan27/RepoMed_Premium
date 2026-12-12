@@ -364,10 +364,27 @@ const Renderer = (() => {
     const empty = DOM.get("empty-state");
     const meta = DOM.get("results-meta");
 
+    const total = State.get("totalQuestions");
+    const access = State.get("access");
+    const freeSample = !access.isPremium && access.freeSampleOnly === true;
+    const emptyTitle = empty.querySelector(".empty-title");
+    const emptyDesc = empty.querySelector(".empty-desc");
+
     if (questions.length === 0) {
       list.innerHTML = "";
       empty.hidden = false;
       meta.innerHTML = "";
+      // Free users only see a fixed sample, so "no results" may still mean
+      // there are premium questions for these filters.
+      if (freeSample && total > 0) {
+        emptyTitle.textContent = "No free sample questions match these filters";
+        emptyDesc.textContent =
+          `${total} question${total === 1 ? "" : "s"} match in Premium. ` +
+          "Reset filters to see the free sample, or unlock Premium for every question.";
+      } else {
+        emptyTitle.textContent = "No questions found";
+        emptyDesc.textContent = "Try adjusting your filters or search query.";
+      }
       return;
     }
 
@@ -385,12 +402,16 @@ const Renderer = (() => {
     list.innerHTML = "";
     list.appendChild(frag);
 
-    const total = State.get("totalQuestions");
-    const access = State.get("access");
-    const previewMessage = access.isPremium
-      ? ""
-      : ` · Preview mode: unlock Premium to view more than ${access.previewLimit} questions`;
-    meta.innerHTML = `Showing <strong>${questions.length}</strong> of <strong>${total}</strong> questions${previewMessage}`;
+    if (freeSample) {
+      const n = questions.length;
+      meta.innerHTML =
+        `Showing <strong>${n}</strong> free sample question${n === 1 ? "" : "s"} · ` +
+        `<strong>${total}</strong> question${total === 1 ? "" : "s"} match your filters in Premium`;
+    } else if (!access.isPremium) {
+      meta.innerHTML = `Showing <strong>${questions.length}</strong> of <strong>${total}</strong> questions · Preview mode: unlock Premium to view more than ${access.previewLimit} questions`;
+    } else {
+      meta.innerHTML = `Showing <strong>${questions.length}</strong> of <strong>${total}</strong> questions`;
+    }
   }
 
   function buildCardHTML(q, searchQuery) {
