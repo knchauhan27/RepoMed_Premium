@@ -1,0 +1,21 @@
+# Safety net for GitHub Pages' built-in branch build ("pages build and
+# deployment"). The site is meant to be published only by
+# .github/workflows/static.yml, which copies an allowlist of files. If Pages
+# is ever set to "Deploy from a branch", this keeps the branch build from
+# publishing private files (migrations with coupon codes and customer data,
+# server code, tests, docs).
+exclude:
+  - supabase
+  - tests
+  - scripts
+  - .github
+  - deno.json
+  - .env.example
+  - README.md
+  - API_DOCS.md
+  - CHANGELOG.md
+  - CONTRIBUTING.md
+  - DEPLOYMENT.md
+  - REVIEW_SUMMARY.md
+  - SECURITY.md
+  - SUPABASE_SETUP.md
