@@ -855,14 +855,28 @@ async function triggerPDFExport() {
   }
 }
 
-// Subjects with a published PYT list (public.pyt_lists). Add a subject here
-// after publishing its first version with scripts/pyt/publish-pyt-list.mjs.
-const PYT_LIST_SUBJECTS = new Set(["Anatomy"]);
+// Whether a subject has a current published PYT list (public.pyt_lists), asked
+// once per subject, so publishing with scripts/pyt/publish-pyt-list.mjs is
+// enough to show the button.
+const pytListAvailable = new Map();
 
-function updatePytButton(access) {
+async function hasPytList(subject) {
+  if (!pytListAvailable.has(subject)) {
+    pytListAvailable.set(subject, supabaseClient
+      .rpc("pyt_list_summary", { p_subject: subject })
+      .then(({ data, error }) => !error && Boolean(data))
+      .catch(() => false));
+  }
+  return pytListAvailable.get(subject);
+}
+
+async function updatePytButton(access) {
   const button = DOM.get("btn-pyt-download");
   if (!button) return;
-  button.hidden = !PYT_LIST_SUBJECTS.has(State.get("subject"));
+  const subject = State.get("subject");
+  const available = await hasPytList(subject);
+  if (subject !== State.get("subject")) return;
+  button.hidden = !available;
   if (button.dataset.busy === "true") return;
   button.disabled = !access?.isPremium;
   button.title = access?.isPremium
