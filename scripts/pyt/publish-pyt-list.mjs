@@ -80,14 +80,15 @@ async function askHidden(question) {
     process.stdin.on("data", onData);
   });
 }
-const url = process.env.SUPABASE_URL ?? "";
+// Public project URL (same as supabase-config.js); override with SUPABASE_URL.
+const url = process.env.SUPABASE_URL || "https://hkludzlqmousehefgnrt.supabase.co";
 let key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
 if (APPLY && !key) key = await askHidden("Service role key (hidden): ");
 // Newer "sb_secret_..." keys go only in the apikey header; legacy service_role JWTs also go in Authorization.
 const headers = { apikey: key, "Content-Type": "application/json", ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }) };
 let version = 1;
 if (APPLY) {
-  if (!url || !key) throw new Error("--apply needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the environment");
+  if (!url || !key) throw new Error("--apply needs the service role key");
   const res = await fetch(`${url}/rest/v1/pyt_lists?select=version&subject=eq.${encodeURIComponent(subject)}&order=version.desc&limit=1`, { headers });
   if (!res.ok) throw new Error(`Could not read existing versions: ${res.status} ${await res.text()}`);
   version = ((await res.json())[0]?.version ?? 0) + 1;
