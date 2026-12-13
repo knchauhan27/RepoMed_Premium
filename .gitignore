@@ -73,3 +73,7 @@ ehthumbs.db
 supabase/retag/questions.json
 # Contains paid question text; never commit (the repository is public)
 supabase/retag/diff-with-questions.csv
+# Full question bank export with paid question text; never commit (the repository is public)
+Question_RepoMed.xls
+# Analysis outputs; PYT workbooks contain paid question text
+analysis/

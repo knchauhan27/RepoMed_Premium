@@ -765,6 +765,8 @@ const Events = (() => {
         DOM.get("export-modal").classList.remove("open");
     });
 
+    DOM.get("btn-pyt-download").addEventListener("click", triggerPytDownload);
+
     DOM.get("btn-export-pdf").addEventListener("click", () => {
       DOM.get("export-modal").classList.remove("open");
       triggerPDFExport();
@@ -853,6 +855,77 @@ async function triggerPDFExport() {
   }
 }
 
+// Subjects with a published PYT list (public.pyt_lists). Add a subject here
+// after publishing its first version with scripts/pyt/publish-pyt-list.mjs.
+const PYT_LIST_SUBJECTS = new Set(["Anatomy"]);
+
+function updatePytButton(access) {
+  const button = DOM.get("btn-pyt-download");
+  if (!button) return;
+  button.hidden = !PYT_LIST_SUBJECTS.has(State.get("subject"));
+  if (button.dataset.busy === "true") return;
+  button.disabled = !access?.isPremium;
+  button.title = access?.isPremium
+    ? "Download the Gold / Silver / Bronze PYT list for this subject"
+    : "Premium access is required to download the PYT list";
+}
+
+async function triggerPytDownload() {
+  const button = DOM.get("btn-pyt-download");
+  const label = button.querySelector(".btn-pyt-label");
+  try {
+    button.dataset.busy = "true";
+    button.disabled = true;
+    label.textContent = "Preparing…";
+
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session?.access_token) throw new Error("Please sign in to download the PYT list");
+
+    // The Edge Function checks the plan and device, then stamps the stored
+    // list with this account's name and email; nothing else leaves the browser.
+    const response = await fetch(`${SUPABASE_URL}/functions/v1/export-pyt`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+        apikey: SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+        "x-repomed-device": DeviceIdentity.token(),
+      },
+      body: JSON.stringify({ subject: State.get("subject") }),
+    });
+
+    if (!response.ok) {
+      let message = "Unable to download the PYT list";
+      try {
+        const payload = await response.json();
+        if (typeof payload?.error === "string") message = payload.error;
+      } catch (_) {
+        // Keep the safe fallback for a malformed error response.
+      }
+      throw new Error(message);
+    }
+
+    const blob = await response.blob();
+    if (!blob.size) throw new Error("The PYT list PDF was empty");
+    const fromHeader = /filename="([^"]+)"/.exec(response.headers.get("content-disposition") || "")?.[1];
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fromHeader || `${State.get("subject").replace(/[^A-Za-z0-9_-]/g, "_")}_PYT_List_RepoMed.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    console.error("PYT list download failed:", error);
+    alert(error instanceof Error ? error.message : "Unable to download the PYT list");
+  } finally {
+    delete button.dataset.busy;
+    label.textContent = "PYT List";
+    updatePytButton(State.get("access"));
+  }
+}
+
 function triggerCSVExport() {
   // A client-side CSV would evade the server's entitlement and quota checks.
   alert("CSV export is not available. Use the secure PDF export instead.");
@@ -904,6 +977,7 @@ async function applyAndRender() {
   exportButton.title = response.access.isPremium
     ? "Export the current filtered results"
     : "Premium access is required to export questions";
+  updatePytButton(response.access);
   Renderer.renderCards(State.get("allQuestions"), State.get("searchQuery"));
   Renderer.renderFilterDropdowns();
   Renderer.renderFilterBadge();

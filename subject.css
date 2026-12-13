@@ -1675,3 +1675,7 @@ body {
     font-size: 14px;
   }
 }
+
+/* PYT list download: gold star marks the curated list */
+.btn-pyt svg { color: #f5c451; }
+.btn-pyt:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
