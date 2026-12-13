@@ -859,11 +859,17 @@ async function triggerPDFExport() {
 // once per subject, so publishing with scripts/pyt/publish-pyt-list.mjs is
 // enough to show the button.
 const pytListAvailable = new Map();
+// Site subject keys that differ from the subject names stored in pyt_lists
+// (same mapping as subjectMap in supabase/functions/export-pyt).
+const PYT_SUBJECT_NAMES = {
+  Patho: "Pathology", Pharmac: "Pharmacology", Micro: "Microbiology",
+  "PSM/CM": "PSM", FM: "FMT", Ophthal: "Ophthalmology",
+};
 
 async function hasPytList(subject) {
   if (!pytListAvailable.has(subject)) {
     pytListAvailable.set(subject, supabaseClient
-      .rpc("pyt_list_summary", { p_subject: subject })
+      .rpc("pyt_list_summary", { p_subject: PYT_SUBJECT_NAMES[subject] ?? subject })
       .then(({ data, error }) => !error && Boolean(data))
       .catch(() => false));
   }
