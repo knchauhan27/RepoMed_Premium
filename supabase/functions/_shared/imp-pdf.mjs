@@ -11,7 +11,8 @@
 //     basis: "count" | "stars", rule: string, analysed: number|null,
 //     db: { marks, questions, topics, subtopics, years: [a, b], treemap: [{ name, children: [{ name, marks }] }] },
 //     sections: [{ name, questions, tip, cases?: string[],
-//                  topics: [{ name, tier, details, asked?, stars? }] }],
+//                  topics: [{ name, tier, details, asked?, stars?, types? }] }],
+//   types: question formats the topic was asked in (LAQ, SAQ, VSQ, MCQ, Case), drawn as pills
 //   }
 //
 // Layout (A4 portrait):
@@ -31,11 +32,25 @@ const TIERS = {
 };
 const CASE = { label: "CLINICAL CASES", text: [0.36, 0.30, 0.96], line: [0.78, 0.75, 0.99], col: [0.95, 0.94, 1], dot: [0.36, 0.30, 0.96] };
 const ORDER = ["Gold", "Silver", "Bronze"];
+// Question-format pills on each topic card: [fill, text]
+const TYPE_PILL = {
+  LAQ: [[0.88, 0.91, 0.99], [0.20, 0.32, 0.80]], SAQ: [[0.86, 0.96, 0.88], [0.13, 0.50, 0.25]],
+  VSQ: [[0.86, 0.95, 0.96], [0.05, 0.45, 0.50]], MCQ: [[0.92, 0.93, 0.95], [0.35, 0.40, 0.48]],
+  Case: [[0.99, 0.89, 0.93], [0.75, 0.15, 0.38]],
+};
 const PALETTE = ["#4c5bd4", "#8b5cf6", "#0ea5e9", "#14b8a6", "#22a35a", "#e0a526", "#ef6c3c", "#e24d7a", "#6b7a99", "#a16207", "#3f8f8a", "#b45309", "#7c3aed", "#475569"];
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dateLabel = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+// Download date and time in Indian time, whatever the server's own time zone: "13 Dec 2026, 4:35 PM IST".
+function downloadLabel(d) {
+  const part = Object.fromEntries(new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true })
+    .formatToParts(d).map((x) => [x.type, x.value]));
+  return `${part.day} ${MONTHS[Number(part.month) - 1]} ${part.year}, ${part.hour}:${part.minute} ${String(part.dayPeriod).toUpperCase()} IST`;
+}
+const WARNING = "This PYT list is the property of RepoMed. Unauthorised distribution could lead to suspension of your account.";
+const USE_NOTE = "Use this PYT list together with the RepoMed dataset. Students should also read the PYQs themselves, to get a holistic idea of how the questions were actually asked.";
 // Where the stamp writes on the cover; the base build leaves these lines empty.
 const STAMP_NAME_Y = H - 196, STAMP_EMAIL_Y = H - 213, STAMP_DATE_Y = H - 243;
 const MAP = { "–": "-", "—": "-", "→": "->", "★": "*", "≤": "<=", "≥": ">=", "α": "alpha", "β": "beta", "γ": "gamma", "₂": "2" };
@@ -92,7 +107,12 @@ export async function buildImpBasePdf(PDFLib, data) {
   // "Downloaded by" and "Email" go at STAMP_NAME_Y / STAMP_EMAIL_Y, added per download.
   center(p, `Version ${data.version}  |  Analysis of ${dateLabel(data.analysedAt)}`, H - 230, 9, reg, MUTED);
 
-  let y = H - 284;
+  // Ownership warning, in red, just under the title band.
+  const RED = C([0.80, 0.11, 0.11]);
+  box(p, M, H - 262, CW, 26, 6, { fill: C([0.996, 0.93, 0.93]), border: C([0.95, 0.60, 0.60]) });
+  text(p, fit(WARNING, bold, 9.2, CW - 24), M + 12, H - 278.5, 9.2, bold, RED);
+
+  let y = H - 318;
   text(p, "Metrics", M, y, 15, bold); y -= 14;
   const db = data.db;
   const stats = [[fmt(db.questions), "questions in bank"], [fmt(db.marks), "marks asked"], [String(data.sections.filter((s) => s.topics.length).length), "broad sections"], [String(allTopics.length), "important topics"], [`${db.years[0]}-${db.years[1]}`, "years covered"]];
@@ -114,7 +134,13 @@ export async function buildImpBasePdf(PDFLib, data) {
   y -= 114;
   text(p, safe(data.rule), M, y, 8.5, reg, MUTED); y -= 12;
   if (counted) text(p, "Topics asked only once are left out of this list.", M, y, 8.5, reg, MUTED);
-  y -= 24;
+  y -= 14;
+  // How to use the list alongside the dataset.
+  const note = wrap(USE_NOTE, reg, 8.8, CW - 24, 3); const nh = 22 + note.length * 11;
+  box(p, M, y, CW, nh, 7, { fill: SURFACE, border: BORDER });
+  text(p, "HOW TO USE THIS LIST", M + 12, y - 14, 7.5, bold, PURPLE);
+  note.forEach((l, i) => text(p, l, M + 12, y - 26 - i * 11, 8.8, reg, BODY));
+  y -= nh + 22;
   const contentsTop = y; // contents is drawn once page numbers are known
 
   // ---------- page 2: treemap ----------
@@ -149,9 +175,12 @@ export async function buildImpBasePdf(PDFLib, data) {
     const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r;
     return `${i ? "L" : "M"} ${(r + rr * Math.cos(a)).toFixed(2)} ${(r + rr * Math.sin(a)).toFixed(2)}`;
   }).join(" ") + " Z";
+  const pillTypes = (t) => (t.types ?? []).filter((k) => TYPE_PILL[k]);
+  const pillW = (k, sc) => width(k.toUpperCase(), bold, 6.4 * sc) + 9 * sc;
+  const pillsWidth = (t, sc) => pillTypes(t).reduce((a, k) => a + pillW(k, sc) + 3 * sc, 0);
   function measure(t, sc) {
-    const nf = 9.4 * sc, df = 7.9 * sc, tagW = tagWidth(t, sc) + 4 * sc;
-    const nl = wrap(t.name, bold, nf, cardW - 14 - tagW, 2);
+    const nf = 9.4 * sc, df = 7.9 * sc, pw = pillsWidth(t, sc), tagW = tagWidth(t, sc) + 4 * sc + (pw ? pw + 2 * sc : 0);
+    const nl = wrap(t.name, bold, nf, cardW - 14 - tagW, pw ? 3 : 2);
     const dl = t.details ? wrap(t.details, reg, df, cardW - 14, 5) : [];
     return { t, nl, dl, nf, df, sc, h: (7 + nl.length * 11 + (dl.length ? 3 + dl.length * 9.6 : 0) + 5) * sc };
   }
@@ -212,6 +241,13 @@ export async function buildImpBasePdf(PDFLib, data) {
             let ty = ry - (7 + 7.4) * sc;
             m.nl.forEach((l) => { text(p, l, x + 7, ty, m.nf, bold); ty -= 11 * sc; });
             const tg = tag(m.t);
+            let px = x + cardW - 6 - (tg ? tagWidth(m.t, sc) + 4 * sc : 0);
+            for (const k of pillTypes(m.t).slice().reverse()) {
+              const w = pillW(k, sc); px -= w; const [fill, ink] = TYPE_PILL[k];
+              box(p, px, ry - 5 * sc, w, 12 * sc, 6 * sc, { fill: C(fill) });
+              text(p, k.toUpperCase(), px + 4.5 * sc, ry - 13.4 * sc, 6.4 * sc, bold, C(ink));
+              px -= 3 * sc;
+            }
             if (tg) {
               const tgw = tagWidth(m.t, sc), tx = x + cardW - 6 - tgw;
               box(p, tx, ry - 5 * sc, tgw, 12 * sc, 6 * sc, { fill: C(st.col) });
@@ -265,7 +301,7 @@ export async function stampImpPdf(PDFLib, baseBytes, { subject, user, downloaded
   const cover = pages[0];
   centered(cover, `Downloaded by: ${name}`, STAMP_NAME_Y, 12, bold, PURPLE);
   centered(cover, `Email: ${email}`, STAMP_EMAIL_Y, 12, bold, PURPLE);
-  centered(cover, `Downloaded ${dateLabel(downloadedAt)}`, STAMP_DATE_Y, 9, reg, MUTED);
+  centered(cover, `Downloaded on ${downloadLabel(downloadedAt)}`, STAMP_DATE_Y, 9, reg, MUTED);
   const ws = 30, diag = bold.widthOfTextAtSize(email, ws) * 0.707;
   const foot = `${safe(subject)} PYT List  |  Downloaded by ${email}  |  repomed.in`;
   pages.forEach((pg, i) => {
