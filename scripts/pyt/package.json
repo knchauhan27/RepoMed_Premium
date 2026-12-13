@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Tools for building and publishing RepoMed PYT lists",
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}

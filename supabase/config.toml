@@ -35,3 +35,8 @@ verify_jwt = false
 # errors while preserving the two-active-device cap.
 [functions.replace-premium-device]
 verify_jwt = false
+
+# Validates the caller manually (like export-questions) so CORS headers are
+# returned on authentication and limit errors too.
+[functions.export-pyt]
+verify_jwt = false
