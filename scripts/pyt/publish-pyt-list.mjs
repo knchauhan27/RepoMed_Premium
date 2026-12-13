@@ -57,8 +57,34 @@ const metrics = {
 const content = { basis: data.basis, rule: data.rule, analysed: data.analysed ?? null, sections: data.sections, dropped: data.dropped ?? [] };
 
 // ---- next version number ----
-const url = process.env.SUPABASE_URL ?? "", key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
-const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
+// Asks for the key without echoing it, so it never lands in shell history.
+async function askHidden(question) {
+  if (!process.stdin.isTTY) return "";
+  process.stdout.write(question);
+  process.stdin.setRawMode(true); process.stdin.resume(); process.stdin.setEncoding("utf8");
+  return await new Promise((resolve) => {
+    let value = "";
+    const onData = (chunk) => {
+      for (const ch of chunk) {
+        if (ch === "\r" || ch === "\n") {
+          // Drop bracketed-paste markers (ESC[200~ / ESC[201~) some terminals wrap pastes in.
+          const clean = value.replace(/\u001b\[20[01]~/g, "").trim();
+          if (!clean) { value = ""; continue; } // ignore an Enter before anything was pasted
+          process.stdin.setRawMode(false); process.stdin.pause(); process.stdin.off("data", onData);
+          process.stdout.write(`\n(received ${clean.length} characters)\n`); resolve(clean); return;
+        }
+        if (ch === "\u0003") { process.stdout.write("\n"); process.exit(1); }
+        if (ch === "\u007f") value = value.slice(0, -1); else value += ch;
+      }
+    };
+    process.stdin.on("data", onData);
+  });
+}
+const url = process.env.SUPABASE_URL ?? "";
+let key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
+if (APPLY && !key) key = await askHidden("Service role key (hidden): ");
+// Newer "sb_secret_..." keys go only in the apikey header; legacy service_role JWTs also go in Authorization.
+const headers = { apikey: key, "Content-Type": "application/json", ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }) };
 let version = 1;
 if (APPLY) {
   if (!url || !key) throw new Error("--apply needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the environment");
