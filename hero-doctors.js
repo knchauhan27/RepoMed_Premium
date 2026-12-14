@@ -42,7 +42,7 @@
       '<circle cx="50" cy="25" r="7" fill="#eef1ff" stroke="#8d97bb" stroke-width="2"/><circle cx="50" cy="25" r="2" fill="#8d97bb"/>',
     glasses:
       '<g fill="none" stroke="' + INK + '" stroke-width="1.8"><circle cx="41" cy="45" r="6"/><circle cx="59" cy="45" r="6"/><path d="M47 45h6"/></g>',
-    mask: '<path d="M36 50Q50 47 64 50L62 60Q50 65 38 60Z" fill="#cfeee6" stroke="#8cc9ba" stroke-width="1.4"/>',
+    mask: '<path class="doc-mask" d="M36 50Q50 47 64 50L62 60Q50 65 38 60Z" fill="#cfeee6" stroke="#8cc9ba" stroke-width="1.4"/>',
     clipboard:
       '<g class="doc-prop"><rect x="66" y="92" width="16" height="21" rx="2.5" fill="#c98b4f"/><rect x="68.5" y="95.5" width="11" height="15" rx="1" fill="#fff"/>' +
       '<rect x="71" y="90" width="6" height="4" rx="1" fill="#8d97bb"/><path d="M70.5 100h7M70.5 104h7M70.5 108h5" stroke="#b3bad3" stroke-width="1.3"/></g>'
@@ -64,8 +64,10 @@
       '<g class="doc-head">' +
       '<circle cx="26" cy="46" r="5" fill="' + skin + '"/><circle cx="74" cy="46" r="5" fill="' + skin + '"/>' +
       '<circle cx="50" cy="43" r="24" fill="' + skin + '"/>' +
+      '<circle class="doc-green" cx="50" cy="43" r="24" fill="#7ed38f"/>' +
       HAIR[o.hair](o.hairColor) +
       '<g class="doc-eyes"><ellipse cx="41" cy="45" rx="2.8" ry="3.4" fill="' + INK + '"/><ellipse cx="59" cy="45" rx="2.8" ry="3.4" fill="' + INK + '"/></g>' +
+      '<path class="doc-xeyes" d="M38 42l6 6M44 42l-6 6M56 42l6 6M62 42l-6 6" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>' +
       '<circle cx="35" cy="53" r="3.6" fill="#ff8fa3" opacity=".45"/><circle cx="65" cy="53" r="3.6" fill="#ff8fa3" opacity=".45"/>' +
       '<path class="doc-smile" d="M44 54Q50 59.5 56 54" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
       '<path class="doc-grin" d="M43 53Q50 64 57 53Z" fill="' + INK + '"/>' +
@@ -75,10 +77,10 @@
   }
 
   var DOCTORS = [
-    { cls: "hero-doc--a", coat: "#ffffff", trim: "#d5daf0", shirt: "#7aa2ff", skin: SKIN[0], hair: "short", hairColor: "#3b2a24", neck: EXTRA.stethoscope },
-    { cls: "hero-doc--b", coat: "#ffffff", trim: "#d5daf0", shirt: "#ff9ec4", skin: SKIN[1], hair: "bun", hairColor: "#2a1d1a", face: EXTRA.mirror + EXTRA.glasses, prop: EXTRA.clipboard },
-    { cls: "hero-doc--c", coat: "#58c3ab", trim: "#3f9c88", shirt: "#3f9c88", skin: SKIN[3], hair: "cap", hairColor: "#3f9c88", face: EXTRA.mask },
-    { cls: "hero-doc--d", coat: "#ffffff", trim: "#d5daf0", shirt: "#ffd166", skin: SKIN[2], hair: "curly", hairColor: "#1f1716", neck: EXTRA.stethoscope }
+    { cls: "hero-doc--a", coat: "#ffffff", trim: "#d5daf0", shirt: "#7aa2ff", skin: SKIN[0], hair: "short", hairColor: "#3b2a24", neck: EXTRA.stethoscope, fx: "dizzy" },
+    { cls: "hero-doc--b", coat: "#ffffff", trim: "#d5daf0", shirt: "#ff9ec4", skin: SKIN[1], hair: "bun", hairColor: "#2a1d1a", face: EXTRA.mirror + EXTRA.glasses, prop: EXTRA.clipboard, fx: "vomit" },
+    { cls: "hero-doc--c", coat: "#58c3ab", trim: "#3f9c88", shirt: "#3f9c88", skin: SKIN[3], hair: "cap", hairColor: "#3f9c88", face: EXTRA.mask, fx: "sneeze" },
+    { cls: "hero-doc--d", coat: "#ffffff", trim: "#d5daf0", shirt: "#ffd166", skin: SKIN[2], hair: "curly", hairColor: "#1f1716", neck: EXTRA.stethoscope, fx: "heart" }
   ];
 
   var LINES = [
@@ -87,6 +89,13 @@
     "One more topic! ✨", "Hi, future Dr! 👋"
   ];
   var DRAG_LINES = ["Wheee! 🎢", "Careful! 😵", "Put me down! 😆"];
+  // Shake hard (or tap fast) and each doctor has their own overload gag.
+  var FX = {
+    dizzy:  { line: "Room's spinning 😵‍💫", ms: 2200, n: 3,  cls: "fx-star",  glyph: "💫" },
+    vomit:  { line: "Bleurgh… 🤢",          ms: 2000, n: 12, cls: "fx-puke" },
+    sneeze: { line: "ACHOO! 🤧",            ms: 1500, n: 14, cls: "fx-drop" },
+    heart:  { line: "My heart! 💓",         ms: 2000, n: 5,  cls: "fx-love", glyph: "❤️" }
+  };
   var REACTIONS = ["is-jump", "is-wave", "is-spin", "is-wiggle"];
 
   var layer = document.createElement("div");
@@ -100,7 +109,7 @@
       '<div class="hero-doc-bob">' + doctorSVG(d) + "</div>" +
       '<span class="hero-doc-bubble"></span>';
     layer.appendChild(el);
-    wire(el);
+    wire(el, d.fx);
   });
 
   hero.insertBefore(layer, hero.firstChild);
@@ -120,20 +129,50 @@
     return LINES[i];
   }
 
-  function wire(el) {
+  function wire(el, fxName) {
     var bubble = el.querySelector(".hero-doc-bubble");
     var dx = 0, dy = 0;
     var drag = null;
     var bubbleTimer = 0, reactTimer = 0;
+    var taps = [], busyUntil = 0;
 
-    function say(text) {
+    // One short burst of particles; spans are removed when it ends.
+    function overload() {
+      var fx = FX[fxName];
+      var now = Date.now();
+      if (!fx || now < busyUntil) return;
+      busyUntil = now + fx.ms + 600;
+      taps = [];
+      REACTIONS.concat("is-land", "is-happy").forEach(function (r) { el.classList.remove(r); });
+      el.classList.add("is-fx", "fx-" + fxName);
+      say(fx.line, fx.ms);
+      var frag = document.createDocumentFragment(), bits = [];
+      for (var i = 0; i < fx.n; i++) {
+        var b = document.createElement("span");
+        b.className = "fx-bit " + fx.cls + (i === 0 ? " fx-main" : "");
+        if (fx.glyph) b.textContent = fx.glyph;
+        b.style.setProperty("--i", i);
+        b.style.setProperty("--r", Math.random().toFixed(2));
+        b.style.setProperty("--r2", Math.random().toFixed(2));
+        frag.appendChild(b);
+        bits.push(b);
+      }
+      el.appendChild(frag);
+      setTimeout(function () {
+        bits.forEach(function (b) { b.remove(); });
+        el.classList.remove("is-fx", "fx-" + fxName);
+      }, fx.ms);
+    }
+
+    function say(text, ms) {
       bubble.textContent = text;
       el.classList.add("is-talking");
       clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(function () { el.classList.remove("is-talking"); }, 1800);
+      bubbleTimer = setTimeout(function () { el.classList.remove("is-talking"); }, ms || 1800);
     }
 
     function react(name) {
+      if (Date.now() < busyUntil) return;
       REACTIONS.concat("is-land").forEach(function (r) { el.classList.remove(r); });
       void el.offsetWidth; // restart the CSS animation
       el.classList.add(name, "is-happy");
@@ -147,6 +186,7 @@
       var box = hero.getBoundingClientRect();
       drag = {
         id: e.pointerId, x: e.clientX, y: e.clientY, dx: dx, dy: dy, moved: false,
+        sx: 0, sy: 0, lx: e.clientX, ly: e.clientY, flips: [],
         minX: box.left - rect.left + dx, maxX: box.right - rect.right + dx,
         minY: box.top - rect.top + dy, maxY: box.bottom - rect.bottom + dy
       };
@@ -165,6 +205,19 @@
       dx = Math.min(drag.maxX, Math.max(drag.minX, drag.dx + mx));
       dy = Math.min(drag.maxY, Math.max(drag.minY, drag.dy + my));
       el.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
+
+      // Shake detection: count sharp direction reversals in the last second.
+      var vx = e.clientX - drag.lx, vy = e.clientY - drag.ly;
+      drag.lx = e.clientX; drag.ly = e.clientY;
+      var t = Date.now();
+      [["sx", vx], ["sy", vy]].forEach(function (a) {
+        if (Math.abs(a[1]) < 4) return;
+        var sign = a[1] > 0 ? 1 : -1;
+        if (drag[a[0]] && sign !== drag[a[0]]) drag.flips.push(t);
+        drag[a[0]] = sign;
+      });
+      while (drag.flips.length && t - drag.flips[0] > 1000) drag.flips.shift();
+      if (drag.flips.length >= 6) { drag.flips = []; overload(); }
     });
 
     function end(e) {
@@ -175,6 +228,11 @@
       if (wasDrag) {
         react("is-land");
       } else {
+        var t = Date.now();
+        taps.push(t);
+        while (taps.length && t - taps[0] > 1600) taps.shift();
+        if (taps.length >= 5) return overload();
+        if (t < busyUntil) return;
         react(REACTIONS[Math.floor(Math.random() * REACTIONS.length)]);
         say(pickLine());
       }
