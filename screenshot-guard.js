@@ -58,7 +58,7 @@
     #sg-watermark {
       position: fixed; inset: 0; z-index: 2147483000;
       pointer-events: none; user-select: none;
-      background-repeat: repeat; background-size: 320px 200px;
+      background-repeat: repeat; background-size: 560px 400px; background-position: center;
     }
   `;
   document.head.appendChild(style);
@@ -225,9 +225,9 @@
     const date = new Date().toISOString().slice(0, 10);
     const line = escapeXml(`${email} · ${date}`);
     const svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200">' +
-      '<text x="160" y="100" text-anchor="middle" dominant-baseline="middle" ' +
-      'transform="rotate(-28 160 100)" fill="rgba(15,23,42,0.09)" ' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="400">' +
+      '<text x="280" y="200" text-anchor="middle" dominant-baseline="middle" ' +
+      'transform="rotate(-28 280 200)" fill="rgba(15,23,42,0.07)" ' +
       'font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">' +
       line +
       "</text></svg>";
