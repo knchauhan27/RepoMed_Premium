@@ -45,6 +45,7 @@ jobs:
              index.html subject.html pricing.html checkout.html \
              index.css subject.css plans.css \
              analytics.js auth.js plans.js subject.js supabase-config.js \
+             screenshot-guard.js \
              _site/
           cp -R favicon_io libs _site/
           # Shared filter logic: the subject page imports this same file the
