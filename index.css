@@ -1026,3 +1026,182 @@ body {
     max-width: calc(100% - 40px);
   }
 }
+
+/* ===========================
+   HERO DOCTOR MASCOTS (hero-doctors.js)
+   Transform/opacity-only animations; paused off screen.
+   =========================== */
+
+.hero-docs {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.hero-doc {
+  --s: 104px;
+  position: absolute;
+  width: var(--s);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-doc svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(20, 10, 60, 0.18));
+}
+
+.hero-doc--a { left: 8%;  top: 34%; }
+.hero-doc--b { left: 19%; bottom: 8%; --s: 88px; }
+.hero-doc--c { right: 8%; top: 32%; }
+.hero-doc--d { right: 19%; bottom: 7%; --s: 88px; }
+
+.hero-doc-bob {
+  transform-origin: 50% 100%;
+  animation: hero-doc-bob 3.2s ease-in-out infinite;
+}
+.hero-doc--b .hero-doc-bob { animation-delay: -0.8s; animation-duration: 3.6s; }
+.hero-doc--c .hero-doc-bob { animation-delay: -1.6s; animation-duration: 3.4s; }
+.hero-doc--d .hero-doc-bob { animation-delay: -2.4s; animation-duration: 3s; }
+
+.doc-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-doc-blink 4.5s infinite;
+}
+.hero-doc--c .doc-eyes { animation-delay: -1.3s; }
+.hero-doc--d .doc-eyes { animation-delay: -2.7s; }
+
+.doc-arm {
+  transform-box: fill-box;
+  transform-origin: 50% 8%;
+}
+
+.doc-grin { opacity: 0; }
+.hero-doc.is-happy .doc-grin,
+.hero-doc.is-dragging .doc-grin { opacity: 1; }
+.hero-doc.is-happy .doc-smile,
+.hero-doc.is-dragging .doc-smile { opacity: 0; }
+
+/* Reactions */
+.hero-doc.is-jump .hero-doc-bob   { animation: hero-doc-jump 0.7s cubic-bezier(0.3, 0.7, 0.4, 1); }
+.hero-doc.is-spin .hero-doc-bob   { animation: hero-doc-spin 0.75s ease-in-out; transform-origin: 50% 55%; }
+.hero-doc.is-wiggle .hero-doc-bob { animation: hero-doc-wiggle 0.6s ease-in-out; }
+.hero-doc.is-land .hero-doc-bob   { animation: hero-doc-land 0.45s ease-out; }
+.hero-doc.is-wave .doc-arm-r      { animation: hero-doc-wave 0.8s ease-in-out; }
+.hero-doc.is-wave .hero-doc-bob   { animation: none; }
+
+.hero-doc.is-dragging { cursor: grabbing; z-index: 2; }
+.hero-doc.is-dragging .hero-doc-bob {
+  animation: hero-doc-dangle 0.5s ease-in-out infinite alternate;
+  transform-origin: 50% 0%;
+}
+.hero-doc.is-dragging .doc-arm-l { transform: rotate(35deg); }
+.hero-doc.is-dragging .doc-arm-r { transform: rotate(-35deg); }
+
+/* Speech bubble */
+.hero-doc-bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 4px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff;
+  color: #2b2d42;
+  font: 600 12px/1.2 var(--font-body, system-ui, sans-serif);
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(20, 10, 60, 0.2);
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(0.9);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.hero-doc-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: #fff;
+}
+.hero-doc.is-talking .hero-doc-bubble {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Off screen or reduced motion: no idle loops */
+.hero-docs.is-paused .hero-doc-bob,
+.hero-docs.is-paused .doc-eyes {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-doc-bob,
+  .doc-eyes,
+  .hero-doc.is-dragging .hero-doc-bob { animation: none; }
+}
+
+@keyframes hero-doc-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+@keyframes hero-doc-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.1); }
+}
+@keyframes hero-doc-jump {
+  0%   { transform: translateY(0) scale(1, 1); }
+  15%  { transform: translateY(0) scale(1.1, 0.88); }
+  45%  { transform: translateY(-34px) scale(0.94, 1.08); }
+  75%  { transform: translateY(0) scale(1.08, 0.92); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes hero-doc-spin {
+  0%   { transform: rotate(0) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.08); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes hero-doc-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20%      { transform: rotate(-10deg); }
+  40%      { transform: rotate(9deg); }
+  60%      { transform: rotate(-6deg); }
+  80%      { transform: rotate(4deg); }
+}
+@keyframes hero-doc-land {
+  0%   { transform: scale(1.12, 0.84); }
+  60%  { transform: scale(0.95, 1.05); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes hero-doc-wave {
+  0%, 100% { transform: rotate(0); }
+  20%, 60% { transform: rotate(-150deg); }
+  40%, 80% { transform: rotate(-120deg); }
+}
+@keyframes hero-doc-dangle {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(6deg); }
+}
+
+@media (max-width: 1100px) {
+  .hero-doc--b,
+  .hero-doc--d { display: none; }
+  .hero-doc--a { left: 4%; top: auto; bottom: 6%; --s: 84px; }
+  .hero-doc--c { right: 4%; top: auto; bottom: 6%; --s: 84px; }
+}
+
+@media (max-width: 520px) {
+  .hero-doc--a { left: 2%; bottom: 10px; --s: 56px; }
+  .hero-doc--c { right: 2%; bottom: 10px; --s: 56px; }
+  .hero-doc-bubble { font-size: 11px; }
+}
