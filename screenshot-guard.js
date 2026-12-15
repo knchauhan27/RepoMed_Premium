@@ -18,6 +18,12 @@
     "Capturing, recording or sharing RepoMed content is against our terms of use. " +
     "Repeated attempts may lead to suspension of your account.";
   const TOUCH_NOTICE_KEY = "repomed-screenshot-notice-shown";
+  // Phones and tablets blur the window for ordinary things (address bar,
+  // keyboard, notification shade, app switcher) and often never send focus
+  // back, which left real readers stuck on the curtain. Screenshots on those
+  // devices give no signal anyway, so the focus curtain is desktop-only.
+  const IS_TOUCH =
+    window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 1;
 
   const style = document.createElement("style");
   style.textContent = `
@@ -68,7 +74,11 @@
   function buildUi() {
     curtain = document.createElement("div");
     curtain.id = "sg-curtain";
-    curtain.textContent = "Content hidden. Return to this window to continue.";
+    curtain.textContent = "Content hidden. Tap or click to continue.";
+    // A tap or click means the reader is here: always let them back in.
+    curtain.addEventListener("pointerdown", () => {
+      if (!modal || !modal.classList.contains("sg-open")) showContent();
+    });
 
     modal = document.createElement("div");
     modal.id = "sg-modal";
@@ -174,6 +184,7 @@
 
   // Snipping tools and screen recorders usually take focus from the page.
   window.addEventListener("blur", () => {
+    if (IS_TOUCH) return;
     // Focus moving into an iframe on this page (e.g. the payment checkout)
     // also blurs the window; that is not a capture attempt.
     setTimeout(() => {
@@ -187,16 +198,25 @@
     if (!modal || !modal.classList.contains("sg-open")) showContent();
   });
 
+  function restoreIfNoWarning() {
+    if (!modal || !modal.classList.contains("sg-open")) showContent();
+  }
+
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") hideContent();
+    if (document.visibilityState === "hidden") {
+      if (!IS_TOUCH) hideContent();
+    } else {
+      restoreIfNoWarning();
+    }
   });
+
+  // Pages restored from the back/forward cache keep their old classes.
+  window.addEventListener("pageshow", restoreIfNoWarning);
 
   window.addEventListener("beforeprint", () => showWarning("print"));
 
   function showTouchNotice() {
-    const isTouch =
-      window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 1;
-    if (!isTouch) return;
+    if (!IS_TOUCH) return;
     try {
       if (sessionStorage.getItem(TOUCH_NOTICE_KEY)) return;
       sessionStorage.setItem(TOUCH_NOTICE_KEY, "1");
