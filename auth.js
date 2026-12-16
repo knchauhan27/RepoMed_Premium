@@ -164,8 +164,10 @@ function initializeAuth() {
       try {
         signupSubmitBtn.disabled = true;
         signupSubmitBtn.textContent = "Creating account...";
-        const { error } = await supabaseClient.auth.signUp({ email, password, options: { data: { full_name: fullName }, emailRedirectTo: window.location.href } });
+        const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { full_name: fullName }, emailRedirectTo: window.location.href } });
         if (error) throw error;
+        // Supabase returns a user with no identities when the email already has an account.
+        if (data?.user?.identities?.length) window.RepoMedAnalytics?.trackSignUpOnce(data.user.id, "email");
         alert("Account created! Check your email to verify your account.");
         signUpForm.classList.remove("active");
         signInForm.classList.add("active");
@@ -204,6 +206,7 @@ function initializeAuth() {
 
   supabaseClient.auth.onAuthStateChange((event, session) => {
     setAuthUi(session);
+    if (session?.user) window.RepoMedAnalytics?.trackNewGoogleUser(session.user);
     if (event === "SIGNED_IN" && session?.user?.is_anonymous !== true) finishPendingReturn(session);
   });
   refreshSessionUi();

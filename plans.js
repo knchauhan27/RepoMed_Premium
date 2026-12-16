@@ -241,6 +241,21 @@ async function applyReferralCode(referralCode, productCode) {
 }
 
 /**
+ * Send a GA4 purchase event. transaction_id lets GA drop duplicates.
+ * @param {Object} p - { transactionId, amountPaise, currency, productCode, productName, coupon }
+ */
+function trackPurchase(p) {
+  const value = (Number(p.amountPaise) || 0) / 100;
+  window.RepoMedAnalytics?.track("purchase", {
+    transaction_id: String(p.transactionId),
+    value,
+    currency: p.currency || "INR",
+    coupon: p.coupon || undefined,
+    items: [{ item_id: p.productCode, item_name: p.productName || p.productCode, price: value, quantity: 1 }],
+  });
+}
+
+/**
  * Proceed to Razorpay payment
  * Creates payment order and initializes Razorpay checkout
  * @param {Object} productData - Product being purchased
@@ -255,6 +270,13 @@ async function proceedToPayment(productData, referralCode, userToken, quote = nu
         body: { referralCode: quote.code, productCode: productData.code },
       });
       if (error || !data?.premium) throw new Error(data?.error || "Unable to activate this referral plan");
+      trackPurchase({
+        transactionId: `referral-${quote.code}-${productData.code}-${Date.now()}`,
+        amountPaise: 0,
+        productCode: productData.code,
+        productName: productData.name,
+        coupon: quote.code,
+      });
       alert("Referral redeemed. Your plan is now active.");
       location.href = "index.html";
       return;
@@ -288,7 +310,13 @@ async function proceedToPayment(productData, referralCode, userToken, quote = nu
       description: `${data.productName} - ${data.productCode}`,
       image: "./favicon_io/favicon-32x32.png",
       handler: async (response) => {
-        verifyPayment(response, data.paymentOrderId, userToken);
+        verifyPayment(response, data.paymentOrderId, userToken, {
+          amountPaise: data.amount,
+          currency: data.currency,
+          productCode: data.productCode || productData.code,
+          productName: data.productName || productData.name,
+          coupon: referralCode ? referralCode.trim().toUpperCase() : undefined,
+        });
       },
       prefill: {
         email: sessionStorage.getItem("userEmail") || "",
@@ -313,7 +341,7 @@ async function proceedToPayment(productData, referralCode, userToken, quote = nu
  * @param {string} paymentOrderId - Local payment order ID
  * @param {string} userToken - User's JWT auth token
  */
-async function verifyPayment(response, paymentOrderId, userToken) {
+async function verifyPayment(response, paymentOrderId, userToken, purchase = null) {
   try {
     const { data, error } = await supabaseClient.functions.invoke(
       "verify-razorpay-payment",
@@ -333,6 +361,8 @@ async function verifyPayment(response, paymentOrderId, userToken) {
     if (error) {
       throw error;
     }
+
+    if (purchase) trackPurchase({ ...purchase, transactionId: response.razorpay_payment_id || paymentOrderId });
 
     alert("Payment verified. Premium access is now active.");
     setTimeout(() => {
