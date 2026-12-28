@@ -2,7 +2,7 @@
    RepoMed - Global Styles
    =========================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=League+Gothic&display=swap");
 
 *,
 *::before,
@@ -1322,4 +1322,122 @@ body {
   .hero-doc--a { left: 2%; bottom: 10px; --s: 56px; }
   .hero-doc--c { right: 2%; bottom: 10px; --s: 56px; }
   .hero-doc-bubble { font-size: 11px; }
+}
+
+/* ===========================
+   MEDOCURIOUS PROMO (home and About pages)
+   =========================== */
+
+/* MedoCurious promo: uses that brand's own colours and type, not RepoMed's. */
+.medo {
+  background: radial-gradient(ellipse at 70% 45%, #1663d1 0%, #004aad 55%, #003a8c 100%);
+  color: var(--white);
+}
+
+.medo-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 72px 24px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 48px;
+  align-items: end;
+}
+
+.medo-copy {
+  padding-bottom: 72px;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.medo-copy h2 img {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+}
+
+.medo-line {
+  margin: 16px 0;
+  font-family: "League Gothic", "Arial Narrow", sans-serif;
+  font-size: clamp(38px, 6vw, 54px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.medo-line span {
+  color: #ffde59;
+}
+
+.medo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.medo-link {
+  padding: 11px 22px;
+  border: 2px solid var(--white);
+  border-radius: var(--radius-pill);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.medo-link--main {
+  background: #ffde59;
+  border-color: #ffde59;
+  color: #00265c;
+}
+
+.medo-link:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: #00265c;
+}
+
+.medo-link:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.medo-mascot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The band runs straight into the footer, so the footer loses its rounded top. */
+main:has(> .medo) + .footer {
+  border-radius: 0;
+}
+
+@media (max-width: 720px) {
+  .medo-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 56px;
+  }
+
+  .medo-copy {
+    padding-bottom: 32px;
+  }
+
+  .medo-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .medo-link {
+    min-width: 240px;
+    text-align: center;
+  }
+
+  .medo-mascot {
+    width: 190px;
+    margin: 0 auto;
+  }
 }
