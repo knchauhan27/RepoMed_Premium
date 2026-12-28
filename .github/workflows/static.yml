@@ -42,12 +42,12 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp CNAME robots.txt sitemap.xml \
-             index.html subject.html pricing.html checkout.html \
-             index.css subject.css plans.css \
+             index.html subject.html pricing.html checkout.html about.html \
+             index.css subject.css plans.css about.css \
              analytics.js auth.js plans.js subject.js supabase-config.js \
              screenshot-guard.js hero-doctors.js \
              _site/
-          cp -R favicon_io libs _site/
+          cp -R favicon_io libs images _site/
           # Shared filter logic: the subject page imports this same file the
           # server uses, so it is published at the same path (logic only).
           mkdir -p _site/supabase/functions/_shared

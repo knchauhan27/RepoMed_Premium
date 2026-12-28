@@ -105,10 +105,6 @@ function initializeAuth() {
   const signupEmail = document.getElementById("signup-email");
   const signupPassword = document.getElementById("signup-password");
   const signupSubmitBtn = document.getElementById("signup-submit");
-  const aboutBtn = document.getElementById("about-btn");
-  const aboutModal = document.getElementById("about-modal");
-  const closeAboutModalBtn = document.getElementById("close-about-modal");
-  const closeAboutBtn = document.getElementById("close-about-btn");
 
   if (signInBtn) {
     signInBtn.addEventListener("click", () => {
@@ -121,10 +117,6 @@ function initializeAuth() {
   if (authModal) authModal.addEventListener("click", (event) => { if (event.target === authModal) authModal.classList.remove("active"); });
   if (switchToSignupBtn && signInForm && signUpForm) switchToSignupBtn.addEventListener("click", () => { signInForm.classList.remove("active"); signUpForm.classList.add("active"); });
   if (switchToSigninBtn && signInForm && signUpForm) switchToSigninBtn.addEventListener("click", () => { signUpForm.classList.remove("active"); signInForm.classList.add("active"); });
-  if (aboutBtn && aboutModal) aboutBtn.addEventListener("click", () => aboutModal.classList.add("active"));
-  if (closeAboutModalBtn && aboutModal) closeAboutModalBtn.addEventListener("click", () => aboutModal.classList.remove("active"));
-  if (closeAboutBtn && aboutModal) closeAboutBtn.addEventListener("click", () => aboutModal.classList.remove("active"));
-  if (aboutModal) aboutModal.addEventListener("click", (event) => { if (event.target === aboutModal) aboutModal.classList.remove("active"); });
 
   const startGoogle = async () => {
     try { await beginGoogleAuth(); }
