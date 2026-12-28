@@ -262,6 +262,16 @@
     padding-bottom: 32px;
   }
 
+  .medo-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .medo-link {
+    min-width: 240px;
+    text-align: center;
+  }
+
   .medo-mascot {
     width: 190px;
     margin: 0 auto;
