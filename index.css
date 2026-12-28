@@ -1337,15 +1337,14 @@ body {
 .medo-inner {
   max-width: 980px;
   margin: 0 auto;
-  padding: 72px 24px 0;
+  padding: 72px 24px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
   gap: 48px;
-  align-items: end;
+  align-items: center;
 }
 
 .medo-copy {
-  padding-bottom: 72px;
   font-size: 18px;
   line-height: 1.65;
 }
@@ -1419,7 +1418,7 @@ main:has(> .medo) + .footer {
   .medo-inner {
     grid-template-columns: 1fr;
     gap: 0;
-    padding-top: 56px;
+    padding-block: 56px 0;
   }
 
   .medo-copy {
